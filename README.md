@@ -158,7 +158,13 @@ file, what it is, when the game plays it and how to make it again.
 
 `bash test/run-all.sh` runs everything and prints one line per check (about a quarter of an hour;
 `QUICK=1 bash test/run-all.sh` leaves out the extra full games). It needs Node, Python 3 and Google Chrome.
-The browser tests drive a hidden Chrome that draws with this Mac's graphics chip.
+The browser tests drive a hidden Chrome that draws with this Mac's graphics chip. `run-all.sh` starts this folder's
+own server for them and reuses a running one only if it serves this same folder, so a second copy of the project
+is always tested against its own files.
+
+To run one check by itself, start the server in a second Terminal window (`python3 tools/serve.py --no-open`; it
+prints its address), then for example `node tools/drive.mjs test/title-shot.mjs test/shots`. A check looks for the
+game at `http://127.0.0.1:8770`; if the server printed another address, put `URL=that-address` in front.
 
 | Check | What it proves |
 |---|---|

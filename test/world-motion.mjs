@@ -10,7 +10,7 @@ const sheet = (name, n) => { try {
 
 export default async page => {
   const only = (process.env.ONLY || 'arrive,march,fight,die,swallow').split(',');
-  await page.goto((process.env.URL || 'http://127.0.0.1:8765') + '/world.html?age=0&pieces=14');
+  await page.goto((process.env.URL || 'http://127.0.0.1:8770') + '/world.html?age=0&pieces=14');
   await page.until('window.__worldReady === true || !!window.__worldError', 30000);
   const err = await page.eval('window.__worldError || ""');
   if (err) { console.log('WORLD ERROR: ' + err); return; }

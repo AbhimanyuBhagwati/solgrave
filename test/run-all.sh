@@ -4,8 +4,8 @@
 #   bash test/run-all.sh           everything
 #   QUICK=1 bash test/run-all.sh   leaves out the three extra real-click games (about six minutes)
 #
-# It starts Solgrave's own small server (tools/serve.py, this Mac only) unless one is already running; that server
-# stops by itself when it has been idle. The full output of each check is kept in test/shots/logs/.
+# It starts Solgrave's own small server (tools/serve.py, this Mac only) unless one for this folder is already running;
+# that server stops by itself when it has been idle. The full output of each check is kept in test/shots/logs/.
 cd "$(dirname "$0")/.." || exit 1
 PY=""
 for P in /opt/homebrew/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do [ -x "$P" ] && PY="$P" && break; done

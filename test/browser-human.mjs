@@ -1,9 +1,9 @@
 // Plays a whole game the way a person does: every move of the human house is made with real mouse clicks
 // on the page (cards, reserve pieces, provinces and pieces in the 3D land, buttons). The computer brain only decides WHAT to click.
 // Run: node tools/drive.mjs test/browser-human.mjs <shots-folder>      (the game must be served, see README)
-// Env: URL (default http://127.0.0.1:8765), HOUSE (0-3, default 2), SEED (default 11), SLOW=1 for real speed,
+// Env: URL (default http://127.0.0.1:8770), HOUSE (0-3, default 2), SEED (default 11), SLOW=1 for real speed,
 //      MARCH=1 to make the human gather two pieces and march with one left behind (the computer brain seldom does), Q=low|med|high.
-const BASE = process.env.URL || 'http://127.0.0.1:8765';
+const BASE = process.env.URL || 'http://127.0.0.1:8770';
 const HOUSE = +(process.env.HOUSE ?? 2);
 const SEED = +(process.env.SEED ?? 11);
 const FAST = process.env.SLOW ? '' : '&fast';

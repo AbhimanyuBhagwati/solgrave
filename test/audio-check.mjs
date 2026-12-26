@@ -1,7 +1,7 @@
 // Checks every sound and music file: it must load, decode, last a sensible time and not be silent.
 // (A machine cannot say whether it SOUNDS good; this only proves the files play.)
 // Usage: node tools/drive.mjs test/audio-check.mjs test/shots
-const BASE = process.env.URL || 'http://127.0.0.1:8765';
+const BASE = process.env.URL || 'http://127.0.0.1:8770';
 export default async page => {
   await page.goto(BASE + '/index.html?seed=3');
   await page.until('window.FX && FX.Snd', 20000);

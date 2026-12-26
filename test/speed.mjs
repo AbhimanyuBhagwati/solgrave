@@ -2,7 +2,7 @@
 // computer has played until the board is well filled and that is then held still between two moves (pieces standing, world alive).
 // Usage: W=1728 H=1117 DPR=2 node tools/drive.mjs test/speed.mjs test/shots      (a 16-inch MacBook Pro's default screen)
 // Env: Q=low|med|high (default: the game's own default), SEED, PIECES (how many pieces must stand before measuring).
-const BASE = process.env.URL || 'http://127.0.0.1:8765';
+const BASE = process.env.URL || 'http://127.0.0.1:8770';
 export default async page => {
   const q = process.env.Q ? '&q=' + process.env.Q : '';
   await page.goto(`${BASE}/index.html?auto&fast&seed=${process.env.SEED || 3}${q}`);       // the computer plays all four houses, quickly, so the board fills

@@ -15,7 +15,7 @@ const VIEWS = {
 };
 export default async page => {
   const age = process.env.AGE || '0', which = (process.env.SHOTS || 'play,overview,well').split(',');
-  await page.goto((process.env.URL || 'http://127.0.0.1:8765') + '/world.html?age=' + age + '&pieces=' + (process.env.PIECES || 16) + (process.env.Q ? '&q=' + process.env.Q : ''));
+  await page.goto((process.env.URL || 'http://127.0.0.1:8770') + '/world.html?age=' + age + '&pieces=' + (process.env.PIECES || 16) + (process.env.Q ? '&q=' + process.env.Q : ''));
   try { await page.until('window.__worldReady === true || !!window.__worldError', 30000); } catch (e) { console.log('world did not become ready'); }
   const err = await page.eval('window.__worldError || ""');
   if (err) { console.log('WORLD ERROR: ' + err); return; }

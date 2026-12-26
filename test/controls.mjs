@@ -1,7 +1,7 @@
 // Checks that the map can be moved with the mouse and keys the way the rules page says:
 // drag to move, scroll to zoom, right-drag (or Shift-drag) to turn, H to come back, clicks reach provinces and pieces.
 // Usage: node tools/drive.mjs test/controls.mjs test/shots
-const BASE = process.env.URL || 'http://127.0.0.1:8765';
+const BASE = process.env.URL || 'http://127.0.0.1:8770';
 export default async page => {
   const fails = [];
   const ok = (name, pass, detail) => { console.log((pass ? 'ok   ' : 'FAIL ') + name + (detail ? '  (' + detail + ')' : '')); if (!pass) fails.push(name); };
