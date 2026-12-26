@@ -245,7 +245,7 @@ def build():
           <li>The easiest: tell Claude <q>make the Solgrave repository public</q>.</li>
           <li>Or on the website: open the link above, then <b>Settings</b>, scroll to the bottom to <b>Danger Zone</b>,
               <b>Change visibility</b>, <b>Change to public</b>.</li>
-          <li>Or in the Terminal:<br><code>gh repo edit {e(repo["nameWithOwner"])} --visibility public --accept-visibility-change-consequences</code></li>
+          <li>Or in the Terminal:<br><code class="cmd">gh repo edit {e(repo["nameWithOwner"])} --visibility public --accept-visibility-change-consequences</code></li>
         </ol>''' if private else ''
     else:
         private, gh_state, public_steps = True, '<p>GitHub did not answer when this page was built.</p>', ''
@@ -371,7 +371,8 @@ button { font: 600 14px/1 'Cinzel', serif; letter-spacing: .12em; color: #1a1206
          margin: 8px 0 4px; }
 button:active { transform: translateY(1px); }
 code { background: #0d0a16; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 14px;
-       word-break: break-all; }
+       overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+code.cmd { white-space: nowrap; font-size: 13px; }                /* one line: a command is copied whole */
 .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
 .clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; align-items: start; }
 .clips video { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #000; display: block; }

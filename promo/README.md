@@ -42,4 +42,5 @@ were not written for Solgrave: they come from the same author's Blender video sk
 
 For each film, its length, picture size and loudness were measured, sheets of still frames from start to end were
 looked at, and every spoken line was read against its source. The agents that made the films could not listen to
-them or watch them move; that was left to a person.
+them or watch them move; that was left to a person. The full list, with what was not checked, is
+[`checked.json`](checked.json).

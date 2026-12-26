@@ -1,6 +1,6 @@
 {
   "checked": [
-    "The game's own 11 checks all passed on a fresh copy taken from GitHub (26 December, 03:07 to 03:11): the rules by 500 whole games, the land's shape, 77 model files, 23 sounds, the map controls, a whole computer-played game, a whole game by real mouse clicks, the title screen, the world pictures, the animations and the speed. Since then nothing of the game was changed: only the README, pictures and the films' scripts were added.",
+    "The game's own 11 checks all passed on a fresh copy of the final state taken from GitHub (26 December, 05:48 to 05:52): the rules by 500 whole games, the land's shape, 77 model files, 23 sounds, the map controls, a whole computer-played game, a whole game by real mouse clicks, the title screen, the world pictures, the animations and the speed (60 frames a second, the most the test browser can show).",
     "All four films are finished. Each was measured (length, picture size, loudness, loudest peak, colour labels, no silent stretch of 1.5 s or more) and looked at as a sheet of still frames from start to end, with several frames at full size.",
     "The teaser: 1 min 13 s, wide (1920x1080) and tall (1080x1350), -14.0 LUFS, peak -1.3 dB. Its 15 spoken lines and every word on screen were read against the game's code, the README and the tests' log; the list is promo/teaser/facts.md.",
     "How to play: 3 min 24 s, -14.0 LUFS, peak -1.3 dB, 9 chapters. Its 43 spoken lines were read against the game's own rules text and its rules code.",
@@ -9,7 +9,7 @@
     "The game's colours in the teaser, in How to play and in How it was made were measured against the clips of the game: they differ by about 1 to 3 steps of 255.",
     "The 31 clips of the game: in every one the game's clock moves exactly one sixtieth of a second for each picture, and no picture is black or frozen.",
     "Before every upload to GitHub the files were searched for this Mac's user folder, the account name and e-mail addresses: none found. The copyright line in LICENSE carries your name, as in your other MIT project.",
-    "On GitHub: the README shows with its pictures, GitHub recognises the MIT licence, the films are attached to a release, and the repository is private.",
+    "On GitHub: the README shows with its pictures and its Films section, GitHub recognises the MIT licence, and the repository is private. The films are attached to a release; each file there is the same as the one in this folder (compared by checksum).",
     "This page was built and looked at in a hidden browser, and every file it names is there."
   ],
   "not_checked": [
@@ -20,6 +20,7 @@
     "The teaser says \"Everything you just saw was made from scratch, in one evening\". The game, its figures and its sound are from that evening (25 December). The stage and light around the figures in the film, and the desk with the laptop, were made for the film on 26 December.",
     "The teaser's rendering was fitted into about one hour. In motion there may be a slight shimmer in blurred highlights, and moving things have no motion blur.",
     "In How to play the small print on the cards is small on a phone, and some stretches stand still for 2 to 5 seconds while the voice explains.",
+    "The README's links to the films were compared by name with the files on the release. They were not opened in a browser: while the repository is private, GitHub answers only a signed-in browser.",
     "The Copy buttons on this page were not pressed by a person.",
     "A zip of the project downloaded from GitHub through a browser, and a real double-click on Solgrave.app in it, were not tried.",
     "The game itself has more limits: see \"What was not tested\" in the README."
