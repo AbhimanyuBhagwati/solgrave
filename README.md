@@ -4,7 +4,8 @@
 
 An original digital board game for one player against three computer-played houses. You draft cards, muster and
 march pieces over a living 3D island, raid its provinces, and watch the map be swallowed province by province
-as the sun dies. It runs in a web browser; nothing is installed.
+as the sun dies. It runs in a web browser, served from this folder by a small Python script; there is no build
+step, and Python 3 is the only thing it needs besides the browser.
 
 `preview.png` in this folder shows four moments: the title, a first turn, a fight, and the second Dusk with a
 province already swallowed.
