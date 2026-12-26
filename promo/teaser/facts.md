@@ -1,38 +1,37 @@
 # Solgrave teaser: every claim and where it comes from
 
-Paths are from the game's folder (`~/Projects/Solgrave`). "BRIEF" is `promo/BRIEF.md`.
+Paths are from the game's folder.
 
 ## Spoken (film.VOICE), also in the .srt
 
 | Words | Source |
 |---|---|
-| The sun is dying. Four houses fight for its last light. | BRIEF, "The game", line 50; the game's own rules text (`js/ui.js` line 887): "The sun is dying. Four houses fight for its last Light over three Dusks." |
+| The sun is dying. Four houses fight for its last light. | the game's own rules text (`js/ui.js` line 887): "The sun is dying. Four houses fight for its last Light over three Dusks." |
 | Vael, the Sunforged. Morrow, the Mourners. Thorne, the Reavers. Ilex, the Wayfarers. | `js/engine.js` lines 22–28 (`short`, `epithet`) |
-| They summon great creatures. | BRIEF line 56: Rites "summon an *Eidolon* (a great creature)". The picture under it is a real game in which a Rite summons one |
-| They raid. | BRIEF, "Raids"; `js/engine.js` |
-| And at every nightfall, the dark swallows a province, for good. | BRIEF line 64, "Nightfall": "the **Umbra** swallows the doomed province for good"; `js/engine.js`: three doomed provinces, one each Dusk |
-| Everything in this game was made from scratch, in one evening. | "From scratch": `README.md` ("What is in this folder", "How the art is made", "How the sound is made", "Licence"): every model is built by a Blender script, the card pictures by `tools/art/`, every sound computed by `tools/audio/`; two things were made by others. "One evening": BRIEF, "How it was made" (25 December 2026, first message 19:28, last checks about 23:40). "In this game", and not "you just saw" as in the first final cut: the stage and light around the figures and the desk with the laptop were made for the film on 26 December |
-| Every figure was sculpted by a Blender script. | BRIEF, "Figures": every figure is built by a Blender Python script, no sculpting by hand, no downloaded models; `tools/art3d/fig_*.py` |
+| They summon great creatures. | `js/engine.js`: Rites summon an *Eidolon* (a great creature). The picture under it is a real game in which a Rite summons one |
+| They raid. | `js/engine.js` |
+| And at every nightfall, the dark swallows a province, for good. | `js/engine.js`: three doomed provinces, one each Dusk; the swallowed one never returns |
+| Everything in this game was made from scratch. | `README.md` ("What is in this folder", "How the art is made", "How the sound is made", "Licence"): every model is built by a Blender script, the card pictures by `tools/art/`, every sound computed by `tools/audio/`; two things were made by others, and the card under the line says so |
+| Every figure was sculpted by a Blender script. | `tools/art3d/fig_*.py`: every figure is built by a Blender Python script, with no sculpting by hand and no downloaded models |
 | Every sound was computed from sines and noise. | `tools/audio/synth.py`, first line: "every sound is computed here from sines and noise"; "No samples, no presets." |
-| The rules are checked by playing five hundred whole games. | `test/sim.js`; `test/shots/logs/rules-simulation.log`: "500 games completed with no rule violations." (BRIEF, correction 3) |
-| One person, directing Claude Code. | BRIEF, "Who made it" |
-| Solgrave. An original game, open source. The link is in the post. | `LICENSE` (MIT). The repository was private when the film was made: true once the owner makes it public and posts the link |
+| The rules are checked by playing five hundred whole games. | `test/sim.js`; `test/shots/logs/rules-simulation.log`: "500 games completed with no rule violations." |
+| And it all runs in a web browser. | `README.md`, first lines: "It runs in a web browser" |
+| Solgrave. An original game, open source. The link is in the post. | `LICENSE` (MIT). True once the repository is public and the post carries its link |
 
 ## Shown as words (film.CARDS)
 
 | Words | Source |
 |---|---|
-| Solgrave. Four houses. Three dusks. One dying sun. | the game's title screen (`js/ui.js` line 931); BRIEF line 48 |
+| Solgrave. Four houses. Three dusks. One dying sun. | the game's title screen (`js/ui.js` line 931) |
 | Vael, The Sunforged (and the three others) | `js/engine.js` lines 22–28; colours from the same lines, made lighter for the names so that they can be read |
-| Eidolon: Cinder Hound. Eidolon: Pyre Wyrm | BRIEF, "Eidolons"; `assets/models/eidolons/cinder-hound.glb`, `pyre-wyrm.glb` |
-| Everything in this game was made from scratch, in one evening. | as spoken |
-| Every model, picture and sound was made for it. Only a 3D library and two fonts came from elsewhere. | `README.md`, "Licence": the licence "covers everything in this repository that was made for Solgrave: the game's code, the Blender scripts, the models, the card pictures, the music and the sounds. Two things here were made by others…: three.js… and the fonts Cinzel and Cormorant Garamond". The producer's wording (03:36) |
-| 14 figures. Each one built by a Blender script. None sculpted by hand. | BRIEF, "Figures": 8 house pieces and 6 creatures; 14 files in `assets/models/units` and `eidolons`; `README.md`, "See it": "The fourteen figures, each built by a Blender script" |
+| Eidolon: Cinder Hound. Eidolon: Pyre Wyrm | `assets/models/eidolons/cinder-hound.glb`, `pyre-wyrm.glb` |
+| Everything in this game was made from scratch. | as spoken |
+| Every model, picture and sound was made for it. Only a 3D library and two fonts came from elsewhere. | `README.md`, "Licence": the licence "covers everything in this repository that was made for Solgrave: the game's code, the Blender scripts, the models, the card pictures, the music and the sounds. Two things here were made by others…: three.js… and the fonts Cinzel and Cormorant Garamond". |
+| 14 figures. Each one built by a Blender script. None sculpted by hand. | 8 house pieces and 6 creatures: 14 files in `assets/models/units` and `eidolons`; `README.md`, "See it": "The fourteen figures, each built by a Blender script" |
 | 23 sounds. Five pieces of music, 18 effects. No samples. | 23 files in `assets/audio` (5 named `music-*`); `README.md`, "How the sound is made": "five pieces of music on one theme and eighteen effects, with no recordings and no samples"; `tools/audio/synth.py` |
 | 500 whole games, played by the computer to check the rules | `test/sim.js`; the log above |
-| One evening. 25 December 2026 | BRIEF, "How it was made" |
+| In your browser. One player against three rival houses | `README.md`, first lines: "for one player against three computer-played houses … It runs in a web browser" |
 | An original game. Code, models and sound are open source (MIT) on GitHub. Link in the post. | `LICENSE`; see the note on the last spoken line |
-| Made with Claude Code and Blender. Narration: a computer voice (Kokoro). | the voice is Kokoro `bm_george`, made on this computer by `voice.py` |
 
 Not said or shown anywhere: any other game, publisher or film; any browser's name; anything about installing or
 downloading the game; any web address.

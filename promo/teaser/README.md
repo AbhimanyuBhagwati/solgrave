@@ -1,7 +1,7 @@
 # The Solgrave teaser
 
-A 73-second film for the LinkedIn post, in two shapes. Made on 26 December 2026 with the `blender-product-film`
-kit, changed for this film. The rules it follows are in `promo/BRIEF.md`.
+A 73-second film for the LinkedIn post, in two shapes, made with the `blender-product-film` kit, changed for this
+film.
 
 ## The finished files (`~/Movies/Solgrave/`)
 
@@ -40,10 +40,9 @@ In this folder, with any Python 3.9 or newer; Blender 5 and ffmpeg are needed:
 Only shots whose code or length changed are path traced again; words, sound and the game clips are quick. A
 change of words or timing alone needs no path tracing: a few minutes for both shapes (on 26 December the sound, the
 edit of both shapes and their checks took under five minutes). The path tracing takes
-the shared lock `promo/render.lock` in turns, as the brief asks. The full-quality settings, and the measurements
+the shared lock `promo/render.lock` in turns. The full-quality settings, and the measurements
 behind them, are in `film.py` under `FULL` (the whole render took 56.5 minutes of rendering on 26 December).
 
 ## Known limits
 
-Its maker could not hear the sound or watch the motion: both were only measured, and looked at as still pictures.
-The list of what is weak is in the maker's report of 26 December; the claims' sources are in `facts.md`.
+The sound and the motion were only measured, and looked at as still pictures. The claims' sources are in `facts.md`.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs one long job while holding the shared render lock (promo/BRIEF.md): waits for the lock (trying every 10
+# Runs one long job while holding the render lock that the films share: waits for the lock (trying every 10
 # seconds, and not within 60 seconds of having given it back), writes this film's name into it, and gives it up
 # the moment the job ends or fails. One turn is one job of ten minutes or less.   sh locked.sh COMMAND ARGS…
 HERE="$(cd "$(dirname "$0")" && pwd)"

@@ -3,7 +3,7 @@
   /opt/homebrew/bin/blender -b -P tools/art3d/props_sunwell.py -- sunwell-ring        (add  dry  to try it)
 
 A paved ring of dark stone round the pool that the game draws, and seven pylons on the rim behind it. The ring has
-partly fallen (the coordinator's correction of 25 Dec): seen from the camera in the south, the three pylons at the back
+partly fallen: seen from the camera in the south, the three pylons at the back
 stand whole and carry light, the two at the sides are broken off at mid height, the two at the front are stumps no
 higher than 2.2 with their blocks lying beside them, so nothing hides the pieces.
 

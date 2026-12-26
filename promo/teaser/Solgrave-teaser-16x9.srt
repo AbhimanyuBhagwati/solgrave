@@ -36,9 +36,9 @@ And at every nightfall, the dark
 swallows a province, for good.
 
 10
-00:00:42,550 --> 00:00:47,110
-Everything in this game was made
-from scratch, in one evening.
+00:00:42,550 --> 00:00:46,060
+Everything in this game
+was made from scratch.
 
 11
 00:00:50,200 --> 00:00:53,849
@@ -56,8 +56,8 @@ The rules are checked by playing
 five hundred whole games.
 
 14
-00:01:02,300 --> 00:01:05,420
-One person, directing Claude Code.
+00:01:02,300 --> 00:01:05,280
+And it all runs in a web browser.
 
 15
 00:01:06,900 --> 00:01:12,170

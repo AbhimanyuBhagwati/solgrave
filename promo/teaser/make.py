@@ -16,7 +16,7 @@
     python3 make.py deliver draft|film         copies the films to ~/Movies/Solgrave under their names
     python3 make.py save SHOT                  the shot as SHOT.blend, to open in Blender
 
-The graphics chip is shared (promo/BRIEF.md, "Added 02:40"): path tracing happens in parts of at most about eight
+The graphics chip is shared by the films: path tracing happens in parts of at most about eight
 minutes, each inside promo/render.lock, which is given up between the parts.
 """
 import ast
@@ -42,10 +42,9 @@ PROMO = pathlib.Path(film.ROOT) / 'promo'
 LOCK, LOG = PROMO / 'render.lock', PROMO / 'progress.log'
 MOVIES = pathlib.Path.home() / 'Movies' / 'Solgrave'
 ME = 'teaser'
-PART = 560               # seconds of path tracing inside one hold of the lock (the brief: ten minutes or less)
-GAP = 75                 # seconds the lock is left alone after it is given back (the brief, "Added at 03:28": at least 60)
-GAP_ALONE = 20           # … while no other maker is in the queue (the producer, 26 Dec 05:06: the other films' renders
-                         # are finished; 20 s still lets in a maker who tries every 10 s). See gap().
+PART = 560               # seconds of path tracing inside one hold of the lock (ten minutes or less)
+GAP = 75                 # seconds the lock is left alone after it is given back (at least 60)
+GAP_ALONE = 20           # … while no other film is in the queue (20 s still lets in one that tries every 10 s). See gap().
 SLOW = {'person': 6., 'tests': 6., 'end': 4.5}        # seconds a picture at least, for shots known to take longer
 PACE = {'draft': 1.6, 'still': 3., 'full': 3.3}       # seconds a picture, a first guess; measured as it goes
 NAMES = {'wide': '16x9', 'feed': '4x5'}
@@ -70,7 +69,7 @@ def even(v):
 # ── the lock everyone shares ─────────────────────────────────────────────────
 GIVEN_BACK = BUILD / 'lock-given-back'       # its date: when this film last gave the lock back
 HOLDER = BUILD / 'lock-holder'               # the process of this film that holds the lock
-OTHERS = BUILD / 'lock-others'               # its date: when this film last had to wait for another maker
+OTHERS = BUILD / 'lock-others'               # its date: when this film last had to wait for another film
 
 
 def alive(pid):
@@ -83,7 +82,7 @@ def alive(pid):
 
 def gap():
     """Seconds to leave the lock alone after giving it back: the short gap only while nobody else wants the lock.
-    Somebody does if this film had to wait for the lock in the last 20 minutes, or if another maker has written
+    Somebody does if this film had to wait for the lock in the last 20 minutes, or if another film has written
     in the shared log in that time that it is waiting for it."""
     now = time.time()
     if OTHERS.exists() and now - OTHERS.stat().st_mtime < 20 * 60:
@@ -126,13 +125,13 @@ def take():
                 shutil.rmtree(LOCK, ignore_errors=True)     # left behind by a run of this film that was killed
                 continue
             if age > 30 * 60:
-                print('  the render lock is %d minutes old (held by "%s"): removing it, as the brief allows' % (age // 60, who), flush=True)
+                print('  the render lock is %d minutes old (held by "%s"): removing it' % (age // 60, who), flush=True)
                 shutil.rmtree(LOCK, ignore_errors=True)
                 continue
             if waited % 120 == 0:
                 print('  waiting for the render lock (held by "%s")' % who, flush=True)
             if who != ME:
-                OTHERS.write_text(who + '\n')                # another maker is rendering: the longer gap again
+                OTHERS.write_text(who + '\n')                # another film is rendering: the longer gap again
             if waited > 15 * 60 and not told:
                 note('has waited more than 15 minutes for the render lock (held by "%s")' % who)
                 told = True
@@ -363,7 +362,7 @@ def render(quality, keep=False):
                 print('    %d left, %.1f s a picture, about %s of path tracing left' % (count, pace, ft.clock(count * pace)), flush=True)
                 quarter = 4 * (total - count) // total
                 if quality == 'full' and quarter > told and count:
-                    told = quarter                          # the owner can see in the shared log how far it has got
+                    told = quarter                          # the shared log says how far it has got
                     note('full quality: %d of %d path-traced pictures made (%d%%), %.1f s a picture, about %s of render time left (the lock\'s turns come on top)'
                          % (total - count, total, 100 * (total - count) // total, pace, ft.clock(count * pace)))
         finally:

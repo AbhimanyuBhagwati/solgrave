@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes "Solgrave - how to play": renders the frames in turns with the lock the makers share, then joins them with the sound.
+"""Makes "Solgrave - how to play": renders the frames in turns with the lock the films share, then joins them with the sound.
 
     python3 film.py rough      a first look: half size, 3 pictures a second, under two minutes of the graphics chip, so without the lock
     python3 film.py draft      half size -> ~/Movies/Solgrave/drafts/howto-draft.mp4 and howto-draft-sheet.jpg
@@ -9,7 +9,7 @@
 
     STEP=4 (draft: every 4th frame, 15 pictures a second) and STEP=2 (film: 30 a second; 1 gives 60) can be changed.
 
-One Blender at a time, and only while this film holds promo/render.lock (promo/BRIEF.md): a turn lasts at most TURN
+One Blender at a time, and only while this film holds promo/render.lock: a turn lasts at most TURN
 seconds, then the lock goes back and is left free for at least a minute. A stopped run goes on where it stopped.
 """
 import glob
@@ -127,7 +127,7 @@ def sound():
 def frames(base, wanted, step, percent, samples, lock=True, final_log=False):
     """Renders what is missing, one turn with the lock after another."""
     os.makedirs(base / 'frames', exist_ok=True)
-    if not lock:                                             # a light job (well under two minutes of the graphics chip): BRIEF.md asks no lock for it
+    if not lock:                                             # a light job (well under two minutes of the graphics chip): it needs no lock
         log = ft.farm('tour.py', [['render', wanted[0], wanted[-1], step, base / 'frames', percent]], BUILD / 'log', {'SAMPLES': str(samples)})
         return
     status = HERE / '_work' / 'render-status.txt'

@@ -34,7 +34,7 @@ BUILD = HERE / 'build'
 CLIPS = BUILD / 'clips'
 VOICE = HERE / 'voice'
 
-# ── colours: dusk, gold on deep violet (promo/BRIEF.md, rule 7) ──────────────
+# ── colours: dusk, gold on deep violet ──────────────
 BG, BG2 = '#150d26', '#0a0613'
 INK, MUTED, FAINT, PALE, WHITE = '#f3ead9', '#b6a9cc', '#3d3058', '#2a1f45', '#ffffff'
 PANEL, PANEL2, EDGE = '#1c1331', '#261a42', '#4a3a6e'

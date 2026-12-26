@@ -25,7 +25,7 @@
 //   - a contact strip (NAME.strip.jpg) to look at.
 //
 // Needs Node 22+, Google Chrome, ffmpeg, and the game's server (it uses a running one, or starts tools/serve.py).
-// Before recording it takes promo/capture.lock (see promo/BRIEF.md, "two locks") and gives it back when the clip is done;
+// Before recording it takes promo/capture.lock and gives it back when the clip is done;
 // several short clips of one run share a turn of at most nine minutes, and after a turn the lock is left free for 60 s.
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -36,7 +36,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const CLIPS = path.join(HERE, 'clips'), WORK = path.join(HERE, '_work'), SHOTS = path.join(HERE, 'shots');
-// filming the game in the hidden browser has its own lock (BRIEF.md, "two locks"): promo/capture.lock. Blender renders use promo/render.lock, which this tool never touches.
+// filming the game in the hidden browser has its own lock: promo/capture.lock. Blender renders use promo/render.lock, which this tool never touches.
 const LOCK = path.join(ROOT, 'promo', 'capture.lock'), LOG = path.join(ROOT, 'promo', 'progress.log');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FPS = 60, W = 1920, H = 1080, WARM = 3;
@@ -61,7 +61,7 @@ const KEEP_PICTURES = process.env.KEEP_PICTURES === '1';   // a testing aid: als
 const LOW_PR = 0.5;                       // the 3D world is drawn small while fast-forwarding to the moment of a take
 const HOLD_LOCK_MS = 9 * 60000;           // a turn with the lock never lasts longer: a take that is still running gives it up (the clock stands still meanwhile)
 const KEEP_LOCK_MS = 6.5 * 60000;         // a turn younger than this goes straight on to the next clip of the same run
-const REST_MS = 60000;                    // after giving the lock back it is left free at least this long (BRIEF.md, "take turns with the capture lock")
+const REST_MS = 60000;                    // after giving the lock back it is left free at least this long ("take turns with the capture lock")
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 const say = s => console.log(`[${new Date().toTimeString().slice(0, 8)}] ${s}`);
@@ -74,7 +74,7 @@ const flag = n => argv.includes('--' + n);
 const opt = (n, d) => { const a = argv.find(x => x.startsWith('--' + n + '=')); return a ? a.slice(n.length + 3) : d; };
 const names = argv.filter(a => !a.startsWith('--'));
 
-// ---------- the lock everyone shares (promo/BRIEF.md, "Added 02:40") ----------
+// ---------- the lock the films share ----------
 const RELEASED = path.join(WORK, 'lock-released');      // when this tool last gave the lock back (a later run of the tool reads it too)
 const lock = {
   since: 0, released: 0,
@@ -83,7 +83,7 @@ const lock = {
     if (lock.since) return;
     const rest = lock.lastReleased() + REST_MS - Date.now();
     if (rest > 0) { say(`  leaving the capture lock free for ${Math.ceil(rest / 1000)} s more (others get their turn)`); await sleep(rest); }
-    for (let waited = 0; ; waited += 10) {      // tries every 10 s, as BRIEF.md says the makers do
+    for (let waited = 0; ; waited += 10) {      // tries every 10 s
       try { fs.mkdirSync(LOCK); fs.writeFileSync(path.join(LOCK, 'who'), 'footage\n'); lock.since = Date.now(); if (waited) say('got the capture lock after ' + waited + ' s'); return; }
       catch (e) {
         if (e.code !== 'EEXIST') throw e;
@@ -316,7 +316,7 @@ class Take {
   }
   clickProv(id, o) { return this.clickAt(`window.SGUI.provClient('${id}')`, 'province ' + id, o); }
   clickUnit(id, o) { return this.clickAt(`window.SGUI.unitClient('${id}')`, 'piece ' + id, o); }
-  // a note for the film makers: something happens now (label), and the game sound that belongs to it, if any
+  // a note for the films: something happens now (label), and the game sound that belongs to it, if any
   async mark(label, sound, vol) { await evalIn(`__cap.mark(${JSON.stringify(label)}, ${JSON.stringify(sound ? { sound, vol: vol || 0.8 } : {})})`); }
 }
 

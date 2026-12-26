@@ -30,6 +30,8 @@ __pycache__/
 /promo/**/*.wav
 /promo/render.lock/
 /promo/capture.lock/
-# a render's running log; the films' shared log of milestones stays
+# running logs, working notes and first drafts
 /promo/**/*.log
-!/promo/progress.log
+/promo/BRIEF.md
+/promo/**/*-draft.srt
+/tools/art3d/_preview/progress-*.log

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Solgrave footage — frame-accurate clips of the real game, from a hidden Chrome.
-// THIS IS A COPY of promo/footage/capture.mjs (26 Dec 2026, 02:33) for the how-to film: it writes into promo/howto/
+// THIS IS A COPY of promo/footage/capture.mjs for the how-to film: it writes into promo/howto/
 // (clips/, build/caps/, _work/), takes promo/capture.lock as "howto", writes no manifest and no progress line, and has one
 // more mode, --stills: a shot calls t.picture(NAME) and gets a double-density PNG plus where everything is on the page.
 //
@@ -20,7 +20,7 @@
 // Frames go straight from Chrome into ffmpeg: no raw frames are left on disk.
 //
 // Needs Node 22+, Google Chrome, ffmpeg, and the game's server (it uses a running one, or starts tools/serve.py).
-// Before recording it takes promo/capture.lock (see promo/BRIEF.md, "two locks") and gives it back when the clip is done.
+// Before recording it takes promo/capture.lock and gives it back when the clip is done.
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -30,19 +30,19 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const CLIPS = path.join(HERE, 'clips'), WORK = path.join(HERE, '_work'), SHOTS = path.join(HERE, 'shots');
-// filming the game in the hidden browser has its own lock (BRIEF.md, "two locks"); promo/render.lock is for Blender renders only
+// filming the game in the hidden browser has its own lock; promo/render.lock is for Blender renders only
 const LOCK = path.join(ROOT, 'promo', 'capture.lock'), LOG = path.join(ROOT, 'promo', 'progress.log');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const FPS = 60, W = 1920, H = 1080, DPR = +process.env.DPR || 2, WARM = 3;
 const LOW_PR = 0.5;                       // the 3D world is drawn small while fast-forwarding to the moment of a take
-// (howto, 26 Dec 03:35) clips are taken the footage maker's faster way (its line of 03:08 in promo/progress.log): the page is a plain
+// clips are taken the faster way of promo/footage: the page is a plain
 // 1920x1080 screen whose 3D world is still drawn at 3840x2160 and averaged down by the browser; each picture leaves the browser as a
 // top-quality JPEG. Stills (--stills) stay double-density PNGs.
 const CLIP_FMT = process.env.FMT === 'png' ? 'png' : 'jpeg';
 const CLIP_SHOT = CLIP_FMT === 'png' ? { format: 'png', optimizeForSpeed: true } : { format: 'jpeg', quality: 100, optimizeForSpeed: true };
 const HOLD_LOCK_MS = 9 * 60000;           // a turn with the lock never lasts longer: a take that is still running gives it up (the clock stands still meanwhile)
 const KEEP_LOCK_MS = 6.5 * 60000;         // a turn younger than this goes straight on to the next clip of the same pass
-const REST_MS = 62000;                    // after giving the lock back it is left free at least this long (BRIEF.md, "take turns with the render lock", "two locks")
+const REST_MS = 62000;                    // after giving the lock back it is left free at least this long
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 const say = s => console.log(`[${new Date().toTimeString().slice(0, 8)}] ${s}`);
@@ -56,7 +56,7 @@ const flag = n => argv.includes('--' + n);
 const opt = (n, d) => { const a = argv.find(x => x.startsWith('--' + n + '=')); return a ? a.slice(n.length + 3) : d; };
 const names = argv.filter(a => !a.startsWith('--'));
 
-// ---------- the lock everyone shares (promo/BRIEF.md, "Added 02:40") ----------
+// ---------- the lock the films share ----------
 const RELEASED = path.join(WORK, 'capture-lock-released');      // when I last gave the lock back (a later run reads it too; so does render.py)
 const lock = {
   since: 0, released: 0,
@@ -311,7 +311,7 @@ class Take {
     await evalIn(`__cap.pr(${LOW_PR})`);
     return meta;
   }
-  // a note for the film makers: something happens now (label), and the game sound that belongs to it, if any
+  // a note for the films: something happens now (label), and the game sound that belongs to it, if any
   async mark(label, sound, vol) { await evalIn(`__cap.mark(${JSON.stringify(label)}, ${JSON.stringify(sound ? { sound, vol: vol || 0.8 } : {})})`); }
 }
 

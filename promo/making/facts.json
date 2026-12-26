@@ -70,6 +70,31 @@
   "value": 63,
   "from": "assets/models/index.json (props/)"
  },
+ "prop_kinds": {
+  "value": [
+   [
+    14,
+    "trees, bushes and reeds"
+   ],
+   [
+    22,
+    "rocks, crystals, salt and stone towers"
+   ],
+   [
+    10,
+    "ruins, bones and a shrine"
+   ],
+   [
+    9,
+    "huts, tents, a well, a fence and lights"
+   ],
+   [
+    8,
+    "landmarks, the Sunwell’s ring, the seats"
+   ]
+  ],
+  "from": "assets/models/index.json (props/), counted by the first word of their names"
+ },
  "tris": {
   "value": {
    "cinder-hound": 23529,
@@ -130,58 +155,6 @@
  "real_click_games": {
   "value": 6,
   "from": "README.md, \"What was measured\""
- },
- "log_start": {
-  "value": "2026-12-25 20:58",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_first": {
-  "value": "2026-12-25 21:30 figkit.py core working (rig, skin body, armour, cloth, paint, export, preview); vael-blade first PASS (14.7k tris), iterating on look",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_helpers": {
-  "value": "2026-12-25 21:48 helpers started: Morrow pair, Thorne pair, Ilex pair, four eidolons (hound, stag, wyrm, moth); lead makes glass-seraph and solar-colossus",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_review": {
-  "value": "2026-12-25 22:42 lead: tested eidolons with house tinted to each house colour (_scratch/t_tinted.py): colossus good; glass-seraph reworked so house is accents only (frosted bone + steel glass), PASS 10.0k tris; colossus knees/elbows/sabatons rebuilt, PASS 19.2k tris; previews now fit wings and long weapons; reviews sent to the four helpers",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_hound": {
-  "value": "2026-12-25 23:08 cinder-hound: reworked as the lead asked (head low and forward on a visible neck, legs set apart, fewer larger ash-grey plates over a charred body, fewer bolder seams, house mane + ridge + tail tip); 23.5k tris, height 3.23, CHECK PASS, t_basecheck OK, tinted picture viewed",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_thorne": {
-  "value": "2026-12-25 23:06 thorne-blade: final, CHECK PASS (22.1k tris, tallest 5.04, head top 3.91): lead's review folded in: forged axe a quarter smaller (dark cheek, bright ground edge, barbs, back spike), black thorn-ring device and a briar collar on the torn cloak, thorned arm bands and red wraps on the bare arms, figure turned 20 degrees on its base so axe arm and buckler read from the game camera, steel comb on the helm",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_morrow": {
-  "value": "2026-12-25 23:09 morrow-champion: final, CHECK PASS (25,198 tris, tallest 7.28, head top 5.20): the Bell-Warden; reworked after the lead's review: head lifted on a long dark-wrapped neck with a gold collar, taller crown of seven candles with flames, pale veil from the circlet framing a silver mask with ridge, brow and closed-eye slits, dark violet shroud with gold edge and gold ring-and-bell device from under the bright mantle down the back into a train on the base, bell-staff with pale yoke and great gold bell, hand bell in the left hand; new generators in figx_morrow.py (mourner_mask, crown_veil, candle_crown, shroud, bell_staff, row_band, band_ring)",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "log_final": {
-  "value": "2026-12-25 23:12 lead: FINAL. All 14 figures finished (last model change 23:08). Checked at 23:09 with 'node tools/art3d/glb.mjs check': 14 of 14 PASS; every base sits on the ground (_scratch/t_basecheck.py); head tops: blades 3.91-4.00, champions 5.20-5.28 (_scratch/t_headtop.py). Last lineups rendered 23:10 and viewed: lineup-units.png, lineup-eidolons.png, lineup-eidolons-tinted.png, plus the playing-size strips lineup-units-small.png and lineup-eidolons-small.png. Index refreshed (14 of 14 listed). Scratch folder tidied. Not tested: anything in a browser or the game.",
-  "from": "tools/art3d/_preview/progress-figures.log"
- },
- "props_helpers": {
-  "value": "21:48 three helpers started: flora (dusk, dead, ember trees, bushes, reeds), minerals (rocks, crystals, salt, basalt, spires, bones), landmarks (orchards, hollowmere, spires, glasswaste); lead builds sunwell-ring, lm-cinderreach, lm-saltgrave",
-  "from": "tools/art3d/_preview/progress-props.log"
- },
- "props_done": {
-  "value": "23:16 DONE: all 63 models of the README's Props and Structures tables are in assets/models/props; glb.mjs check (--kind prop or structure) passes for all 63 and propcheck.py finds 0 problems; mock pictures _scene-map.png and _scene-hamlet.png in _preview (not the game)",
-  "from": "tools/art3d/_preview/progress-props.log"
- },
- "first_message": {
-  "value": "19:28",
-  "from": "promo/BRIEF.md (the owner's chat record)"
- },
- "change_of_course": {
-  "value": "20:37",
-  "from": "promo/BRIEF.md (the owner's chat record)"
- },
- "last_checks": {
-  "value": "23:40",
-  "from": "promo/BRIEF.md; README.md \"What was measured\""
  },
  "measured": {
   "value": {

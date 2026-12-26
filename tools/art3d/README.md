@@ -131,7 +131,7 @@ reviewed and would overwrite the delivered ones; `props_test.py` is the scenery 
 
 ## Known weak spots (25 December 2026)
 
-Recorded by the people who made the models, so that the next pass starts from them.
+Recorded when the models were made, so that the next pass starts from them.
 
 - **Kit faults still open** (worked round in single figure scripts): a part that goes below the base lifts the
   whole model and the checker still passes (`_scratch/t_basecheck.py` catches it); cloth can cut through a garment
@@ -143,5 +143,5 @@ Recorded by the people who made the models, so that the next pass starts from th
 - **Scenery:** `lm-glasswaste` is the plainest landmark and is shorter than the tallest crystals behind it; the
   rock spires are regular stacks; tents and fence are simple shapes made last; rocks have little painted detail;
   undersides were never looked at, so the flat foot of a rock may show on a steep slope.
-- **None of the models was looked at in the game by its maker.** The game-side look was checked separately, from
+- **The models were judged from their own previews.** How they look in the game was checked separately, from
   screenshots (`test/shots/`).

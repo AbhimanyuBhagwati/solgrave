@@ -7,7 +7,7 @@ next begins, in the Vigil's purple-grey. The game stands 13 of these in the fore
 their feet 5 to 10 below the mist, so the foot is plain and the character is in the upper two thirds:
 a = the classic one, a neck and a head with a tree on it; b = a tower and a lesser one grown into its foot;
 c = a tall needle with a cap, bare; d = a squat stack with a wide head and a little wood on top.
-strata_rock() is the landmark helper's (props_lm_spires.py), copied here so that prop and landmark stay one family.
+strata_rock() is copied from props_lm_spires.py so that prop and landmark stay one family.
 """
 import os, sys, bisect; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from propkit import *

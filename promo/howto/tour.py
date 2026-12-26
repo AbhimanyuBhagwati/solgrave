@@ -1,7 +1,7 @@
 """Solgrave - how to play: the film.
 
 Every picture of the game is a real capture: stills of one whole game played by real clicks (build/caps: seed 256, as
-House Morrow), my clips of that game's First Dusk (clips/), and the footage maker's clips of the world alone
+House Morrow), my clips of that game's First Dusk (clips/), and the clips of the world alone from promo/footage
 (promo/footage/clips). stage.py puts them on the stage; the spoken lines and their sources are in script.py.
 Where a clip of mine is not made yet, a still of the same moment stands in.
 """

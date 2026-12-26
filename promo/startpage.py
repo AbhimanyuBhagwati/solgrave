@@ -242,7 +242,7 @@ def build():
         public_steps = f'''
         <h3>To make it public</h3>
         <ol>
-          <li>The easiest: tell Claude <q>make the Solgrave repository public</q>.</li>
+          <li>The easiest: say in the chat <q>make the Solgrave repository public</q>.</li>
           <li>Or on the website: open the link above, then <b>Settings</b>, scroll to the bottom to <b>Danger Zone</b>,
               <b>Change visibility</b>, <b>Change to public</b>.</li>
           <li>Or in the Terminal:<br><code class="cmd">gh repo edit {e(repo["nameWithOwner"])} --visibility public --accept-visibility-change-consequences</code></li>
@@ -294,8 +294,8 @@ and figures, set out for the picture, with the camera placed closer than the gam
 <h2>Room on the disk</h2>
 <p>The films' working files (every rendered picture, the voice takes, the sound mixes) take about <b>{gb:.0f} GB</b>
 in the project folder: {e("; ".join(parts))}. They are kept so that a small change to a film needs only a short
-render. Once you are happy with the films they can go; the scripts make them again. The easiest way: tell Claude
-<q>delete the working files of the Solgrave films</q>. They are not on GitHub.</p>''' if gb >= 1 else '')
+render. Once you are happy with the films they can go; the scripts make them again. The easiest way: say in
+the chat <q>delete the working files of the Solgrave films</q>. They are not on GitHub.</p>''' if gb >= 1 else '')
     old_drafts = sorted((OUT / 'drafts').glob('*-draft*.mp4')) if (OUT / 'drafts').is_dir() else []
     if old_drafts:
         housekeeping = (housekeeping or '\n<h2>Room on the disk</h2>') + f'''
@@ -303,11 +303,6 @@ render. Once you are happy with the films they can go; the scripts make them aga
 ({sum(f.stat().st_size for f in old_drafts) / 1e6:.0f} MB) and the sheets of still frames that were looked at. The
 drafts are older than the films above and some of their words were changed afterwards, so do not post them. They
 can go as well.</p>'''
-    old_words = sorted((OUT / 'drafts').glob('*old wording*.mp4')) if (OUT / 'drafts').is_dir() else []
-    if old_words:
-        housekeeping += f'''
-<p>It also holds the teaser as it was before one spoken line was corrected ({len(old_words)} files,
-{sum(f.stat().st_size for f in old_words) / 1e6:.0f} MB), in case you want the old words back.</p>'''
     banner = ''
     if drafts:
         banner += ('<p class="banner">Some films below are <b>first drafts</b>: complete from start to end, '

@@ -237,7 +237,7 @@ Every line is from the last run of the checks on the finished models, with nothi
 
 ### What was not tested
 
-- **How it sounds.** The files play and are not silent; nobody has listened to them.
+- **How it sounds.** The checks show that the files play and are not silent. They cannot judge how they sound.
 - **A real double-click and a real browser window.** Everything above ran in a hidden Chrome. The game has not been
   seen in an ordinary window of Safari, Chrome or any other browser, so its speed and look there are unmeasured.
   The game's motion is timed by the clock, not by counting frames, so a 120 Hz screen should not speed it up; that

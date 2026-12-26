@@ -47,8 +47,7 @@ def count(path):
 
 
 def facts():
-    """Every number in the film, with the file it was read from. Nothing here is typed in by hand except the three
-    times that only the brief knows (marked 'promo/BRIEF.md')."""
+    """Every number in the film, with the file it was read from. Nothing here is typed in by hand."""
     F = {}
 
     def put(key, value, source):
@@ -71,6 +70,12 @@ def facts():
     put('figure_tris', [min(v['tris'] for v in figs.values()), max(v['tris'] for v in figs.values())], 'assets/models/index.json')
     put('lod_tris', [min(v['tris'] for v in lods.values()), max(v['tris'] for v in lods.values())], 'assets/models/index.json (lod/)')
     put('props', len(props), 'assets/models/index.json (props/)')
+    kinds = [('trees, bushes and reeds', ('tree', 'bush', 'reed')), ('rocks, crystals, salt and stone towers', ('rock', 'basalt', 'crystal', 'salt', 'spire', 'standing')),
+             ('ruins, bones and a shrine', ('ruin', 'bones', 'shrine')), ('huts, tents, a well, a fence and lights', ('hut', 'tent', 'well', 'fence', 'lantern', 'brazier')),
+             ('landmarks, the Sunwell’s ring, the seats', ('lm-', 'sunwell', 'site'))]
+    counts = [[sum(k.split('/')[1].startswith(starts) for k in props), words] for words, starts in kinds]
+    assert sum(n for n, _ in counts) == len(props), counts
+    put('prop_kinds', counts, 'assets/models/index.json (props/), counted by the first word of their names')
     put('tris', {k.split('/')[1]: v['tris'] for k, v in figs.items()}, 'assets/models/index.json')
     put('heights', {k.split('/')[1]: v['h'] for k, v in figs.items()}, 'assets/models/index.json')
     put('sounds', len(list(AUDIO.glob('*.mp3'))), 'files in assets/audio')
@@ -82,22 +87,6 @@ def facts():
     m = re.search(r'(\d+) to (\d+) frames a second at default quality', readme)
     put('fps', [int(m[1]), int(m[2])], 'README.md, "What was measured"')
     put('real_click_games', 6 if 'Six whole games in which every move of the human house was a real mouse click' in readme else None, 'README.md, "What was measured"')
-    logs = (ROOT / 'tools/art3d/_preview/progress-figures.log').read_text().split('\n')
-    find = lambda words: next(ln for ln in logs if words in ln)
-    put('log_start', find('figures: started')[:16], 'tools/art3d/_preview/progress-figures.log')
-    put('log_first', find('vael-blade first PASS'), 'tools/art3d/_preview/progress-figures.log')
-    put('log_helpers', find('helpers started'), 'tools/art3d/_preview/progress-figures.log')
-    put('log_review', find('reviews sent to the four helpers'), 'tools/art3d/_preview/progress-figures.log')
-    put('log_hound', find('cinder-hound: reworked as the lead asked'), 'tools/art3d/_preview/progress-figures.log')
-    put('log_thorne', find("thorne-blade: final"), 'tools/art3d/_preview/progress-figures.log')
-    put('log_morrow', find("morrow-champion: final"), 'tools/art3d/_preview/progress-figures.log')
-    put('log_final', find('lead: FINAL'), 'tools/art3d/_preview/progress-figures.log')
-    props_log = (ROOT / 'tools/art3d/_preview/progress-props.log').read_text().split('\n')
-    put('props_helpers', next(ln for ln in props_log if 'three helpers started' in ln), 'tools/art3d/_preview/progress-props.log')
-    put('props_done', next(ln for ln in props_log if ln[6:].startswith('DONE')), 'tools/art3d/_preview/progress-props.log')
-    put('first_message', '19:28', 'promo/BRIEF.md (the owner\'s chat record)')
-    put('change_of_course', '20:37', 'promo/BRIEF.md (the owner\'s chat record)')
-    put('last_checks', '23:40', 'promo/BRIEF.md; README.md "What was measured"')
     verify = HERE / '_work' / 'verify-output.txt'
     if verify.exists():
         rows = {}

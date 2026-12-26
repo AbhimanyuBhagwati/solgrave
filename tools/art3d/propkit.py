@@ -86,7 +86,7 @@ LO, HI = .30, 1.0
 # ---------------------------------------------------------------- the README's tables, as limits
 SPECS = [  # (name prefix, kind, triangles, height range, footprint radius range, longest side range)
     # the instanced props: the game draws each of these hundreds of times (and twice more for shadows), so the
-    # triangle limits here are the coordinator's tighter ones (25 Dec), not the README's
+    # triangle limits here are tighter than the README's
     ('tree-orchard', 'prop', 1800, (5.5, 7.0), (2.0, 2.6), None),
     ('tree-dusk', 'prop', 1800, (6.0, 9.0), (1.2, 2.0), None),
     ('tree-dead', 'prop', 1800, (5.0, 7.0), None, None),

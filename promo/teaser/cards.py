@@ -117,7 +117,8 @@ def turnline(cut, w, h, words):
     line, i, main = words
     wide = cut == 'wide'
     if i < main:
-        text(line, w / 2, (372 if wide else 500) + i * (112 if wide else 98), 86 if wide else 72, GOLD2 if i else INK)
+        gap = 112 if wide else 98                                    # the sentence stands round the same middle, however many lines it has
+        text(line, w / 2, (484 if wide else 598) + (i - (main - 1) / 2) * gap, 86 if wide else 72, GOLD2 if i else INK)
     else:
         text(line, w / 2, (790 if wide else 868) + (i - main) * (58 if wide else 52), 46 if wide else 40, DIM, font=ITALIC)
     return 10, .0
@@ -137,16 +138,14 @@ def proof(cut, w, h, words):
 
 
 def end(cut, w, h, words):
-    """[name, what it is, where it is, the link, the credits]"""
-    game, what, where, link, credit = words
+    """[name, what it is, where it is, the link]"""
+    game, what, where, link = words
     if cut == 'wide':
         name(game, w / 2 + 12, 150, 124, tracking=.2)
         rule(w / 2 - 44, 236, 88)
         text(what, w / 2, 290, 54, INK)
         text(where, w / 2, 352, 46, INK)
         text(link, w / 2, 412, 46, GOLD2)
-        text(credit, w / 2, 1032, 36, 'cfc6d8', tracking=.02)
-        return 18, .8, ('shade', 930, 1060, .8)
     else:
         name(game, w / 2 + 8, 226, 108, tracking=.16)
         rule(w / 2 - 44, 304, 88)
@@ -154,9 +153,7 @@ def end(cut, w, h, words):
         for k, row in enumerate(film.rows(where, 40)):
             text(row, w / 2, 424 + k * 54, 45, INK)
         text(link, w / 2, 424 + len(film.rows(where, 40)) * 54 + 8, 45, GOLD2)
-        for k, row in enumerate(film.rows(credit, 40)):
-            text(row, w / 2, 1246 + k * 44, 35, 'cfc6d8', tracking=.02)
-    return 18, .8, ('shade', 1130, 1270, .8)
+    return 18, .8
 
 
 def caption(cut, w, h, words):

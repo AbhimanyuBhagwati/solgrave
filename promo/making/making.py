@@ -186,8 +186,8 @@ def log_line(g, x, y, t, a=1., size=21, width=1500, color='#cfc4e6'):
 
 # ── 1. the idea ──────────────────────────────────────────────────────────────
 @L.scene("This is Solgrave: a board game on a living island, played in a web browser.",
-         "One person built it in one evening, by directing Claude Code.",
-         "This is how it was really made.",
+         "Four houses fight over the last Light of a dying sun.",
+         "This is how it was made.",
          chapter='The idea', bed='music-title', lead=1.1, tail=1.5, fade=(.9, .4))
 def idea(g, t, b):
     # the finished game first: the real world, then moments of a real game
@@ -199,14 +199,15 @@ def idea(g, t, b):
         moving(g, shots[i - 1][1], t - shots[i - 1][0])
     moving(g, shots[i][1], t - shots[i][0], k)
     g.veil(0, .7)
-    for j, (words, at) in enumerate(zip(['one person', 'one evening: 25 December 2026', 'directing Claude Code'], g.spread(1, 3, .1, 1.2))):
-        g.chip(110 + [0, 250, 700][j], 880, words.upper(), GOLD, ramp(t, at, .4) * (1 - ramp(t, b[2] - .2, .4)), 22)
+    x = 110
+    for (house, colour), at in zip(HOUSE.items(), g.spread(1, 4, .1, 1.4)):
+        x += 18 + g.chip(x, 880, house.upper(), colour, ramp(t, at, .4) * (1 - ramp(t, b[2] - .2, .4)), 24)
     q = ramp(t, b[2] - .25, .7)
     if q > 0:
         g.c.drawRect(skia.Rect.MakeWH(W, H), g.paint('#07040d', q * .72))
         g.text(W / 2, 505, 'HOW SOLGRAVE WAS MADE', 86, 'demi', GOLD, q, 'c', TITLE, track=7)
         g.line(W / 2 - 330 * q, 548, W / 2 + 330 * q, 548, GOLD, 2, q * .7)
-        g.text(W / 2, 612, 'ONE PERSON  ·  ONE EVENING  ·  CLAUDE CODE', 27, 'medium', INK, q * .9, 'c', TITLE, track=4)
+        g.text(W / 2, 612, 'THE RULES  ·  THE FIGURES  ·  THE ISLAND  ·  THE SOUND  ·  THE TESTS', 27, 'medium', INK, q * .9, 'c', TITLE, track=4)
 
 
 # ── 2. the first version, and the change of course ───────────────────────────
@@ -215,53 +216,30 @@ PROVINCES = [('sunwell', 'The Sunwell'), ('glasswaste', 'Glasswaste'), ('cinderr
 
 
 @L.scene("The first version was a flat board on a table, with flat pictures for pieces.",
-         "About an hour in, its maker said it looked like a piece of board, and asked for a real world instead.",
          "It was not good enough. So it was rebuilt as a living island.",
-         chapter='The first version', tail=1.6, push=.02)
+         chapter='The first version', tail=1.9, push=.02)
 def first(g, t, b):
-    new = ramp(t, b[2] + 1.9, .9)                  # the island comes
+    new = ramp(t, b[1] + 1.9, .9)                  # the island comes
     a = 1 - new
     head(g, 2, 'The first version', a)
     z = 1 + .01 * t
-    g.pic(ASSET / 'title.jpg', 110, 110, 640, 360, a * ramp(t, .15), zoom=z)
-    note(g, 110, 505, 'its title picture', a * ramp(t, .15))
-    g.pic(ASSET / 'board' / 'table.jpg', 790, 110, 360, 360, a * ramp(t, .45), zoom=z)
-    note(g, 790, 505, 'its board: a dark round table', a * ramp(t, .45))
+    g.pic(ASSET / 'title.jpg', 110, 136, 640, 360, a * ramp(t, .15), zoom=z)
+    note(g, 110, 532, 'its title picture', a * ramp(t, .15))
+    g.pic(ASSET / 'board' / 'table.jpg', 790, 136, 360, 360, a * ramp(t, .45), zoom=z)
+    note(g, 790, 532, 'its board: a dark round table', a * ramp(t, .45))
     k = a * ramp(t, b[0] + 1.9)                    # "flat pictures for pieces"
-    g.box(1190, 110, 620, 360, '#221838', k, 14, EDGE, 1.5, True)
+    g.box(1190, 136, 620, 360, '#221838', k, 14, EDGE, 1.5, True)
     for j, name in enumerate(['vael-champion-hero', 'morrow-blade-hero', 'thorne-blade-hero', 'ilex-blade-hero']):
-        g.pic(ASSET / 'units' / (name + '.png'), 1200 + j * 150, 170, 150, 240, k * ramp(t, b[0] + 1.9 + j * .12), 'contain', 0, edge=None, shadow=False)
-    note(g, 1190, 505, 'the pieces: flat pictures of hooded figures', k)
+        g.pic(ASSET / 'units' / (name + '.png'), 1200 + j * 150, 196, 150, 240, k * ramp(t, b[0] + 1.9 + j * .12), 'contain', 0, edge=None, shadow=False)
+    note(g, 1190, 532, 'the pieces: flat pictures of hooded figures', k)
     for j, (key, name) in enumerate(PROVINCES):
         q = a * ramp(t, .5 + j * .08)
-        g.pic(ASSET / 'board' / (key + '.jpg'), 110 + j * 246, 548, 224, 224, q, r=112, zoom=z)
-        g.text(222 + j * 246, 806, name, 23, 'medium', MUTED, q, 'c')
-    # the evening, to scale: 19:28 to 23:40
-    x0, x1, y = 250, 1670, 890
-    mins = lambda hhmm: int(hhmm[:2]) * 60 + int(hhmm[3:])
-    t0, t1, tc = mins(fact('first_message')), mins(fact('last_checks')), mins(fact('change_of_course'))
-    xc = mix(x0, x1, (tc - t0) / (t1 - t0))
-    k = ramp(t, .7, .5)
-    g.line(x0, y, x1, y, FAINT, 6, k)
-    g.line(x0, y, xc, y, MUTED, 6, k, ramp(t, b[1], 1.4))
-    g.line(xc, y, x1, y, GOLD, 6, k * ramp(t, b[2] + .9, .3), ramp(t, b[2] + .9, 1.4))
-    for x, hhmm, words, at, colour in ((x0, fact('first_message'), 'the first message', .8, MUTED),
-                                       (xc, fact('change_of_course'), 'its maker asks for a real world instead', b[1] + 1.5, INK),
-                                       (x1, 'about ' + fact('last_checks'), 'the last checks pass', b[2] + 2.0, GOLD)):
-        q = ramp(t, at, .4)
-        g.dot(x, y, 9, colour, q, ring='#150d26')
-        g.text(x, y - 24, hhmm, 26, 'demi', colour, q, 'c', TITLE)
-        g.text(x, y + 44, words, 25, 'medium', colour, q, 'c')
+        g.pic(ASSET / 'board' / (key + '.jpg'), 110 + j * 246, 598, 224, 224, q, r=112, zoom=z)
+        g.text(222 + j * 246, 862, name, 23, 'medium', MUTED, q, 'c')
     if new > 0:
-        moving(g, [('island', 7.), SHOT / 'world-overview.png'], t - b[2] - 1.9, new)
+        moving(g, [('island', 7.), SHOT / 'world-overview.png'], t - b[1] - 1.9, new)
         g.veil(0, .78, new, .62)
-        g.chip(110, 800, 'REBUILT AS A LIVING ISLAND, DRAWN LIVE IN 3D', GOLD, new * ramp(t, b[2] + 2.5, .5), 22)
-        g.line(x0, y, x1, y, FAINT, 6, new)
-        g.line(x0, y, xc, y, MUTED, 6, new)
-        g.line(xc, y, x1, y, GOLD, 6, new)
-        for x, hhmm, colour in ((x0, fact('first_message'), MUTED), (xc, fact('change_of_course'), INK), (x1, 'about ' + fact('last_checks'), GOLD)):
-            g.dot(x, y, 9, colour, new, ring='#150d26')
-            g.text(x, y - 24, hhmm, 26, 'demi', colour, new, 'c', TITLE)
+        g.chip(110, 866, 'REBUILT AS A LIVING ISLAND, DRAWN LIVE IN 3D', GOLD, new * ramp(t, b[1] + 2.5, .5), 24)
 
 
 # ── 3. rules you can trust ───────────────────────────────────────────────────
@@ -499,82 +477,39 @@ def check(g, t, b):
         g.mark(x + 740, y - 8, ok == 'PASS', 12, a)
 
 
-def cell(pic, cols, rows, i):
-    """Part i of a picture made of cols × rows equal parts (counted along the rows from the top left)."""
-    return (i % cols / cols, i // cols / rows, (i % cols + 1) / cols, (i // cols + 1) / rows)
-
-
 UNITS, EIDOLONS = PREV / 'lineup-units.png', PREV / 'lineup-eidolons-tinted.png'
-TEAM = [('HELPER', 'the Morrow pair', [(UNITS, 4, 2, 1), (UNITS, 4, 2, 5)], VIOLET), ('HELPER', 'the Thorne pair', [(UNITS, 4, 2, 2), (UNITS, 4, 2, 6)], RED),
-        ('HELPER', 'the Ilex pair', [(UNITS, 4, 2, 3), (UNITS, 4, 2, 7)], TEAL),
-        ('HELPER', 'four creatures', [(EIDOLONS, 3, 2, 0), (EIDOLONS, 3, 2, 2), (EIDOLONS, 3, 2, 3), (EIDOLONS, 3, 2, 5)], '#e9dcc0')]
-LOGS = [fact('log_review'), fact('log_hound'), fact('log_morrow')]
 
 
-def thumb(g, spec, x, y, w, h, a):
-    pic, cols, rows, i = spec
-    g.pic(pic, x, y, w, h, a, 'cover', 8, 1.08, .5, .42, EDGE, False, cell(pic, cols, rows, i))
-
-
-@L.scene("One lead agent wrote the kit and the first knight. Four helpers made the other houses, and four of the six creatures.",
-         "The lead agent reviewed their work, and sent figures back to be reworked.",
-         "Fourteen figures, in a little over two hours.", tail=1.6, push=.02)
-def team(g, t, b):
+@L.scene("The same kit made all fourteen: a Blade and a Champion for each house, and six great creatures.",
+         "Each one also has a lighter copy, for when it stands far away.", tail=1.5, push=.02)
+def fourteen(g, t, b):
     head(g, 4, 'Sculpting by script')
-    out = 1 - ramp(t, b[2] - .3, .5)
-    # the lead
-    a = out * ramp(t, .15)
-    g.box(560, 100, 800, 250, PANEL, a, 16, GOLD, 2, True)
-    g.text(590, 146, 'LEAD AGENT', 27, 'demi', GOLD, a, fam=TITLE, track=3)
-    g.wrap(590, 190, 'wrote the kit and the first knight, then the Vael champion and two creatures', 28, 330, 1.2, 'medium', INK, a)
-    for j, spec in enumerate([(UNITS, 4, 2, 0), (UNITS, 4, 2, 4), (EIDOLONS, 3, 2, 1), (EIDOLONS, 3, 2, 4)]):
-        thumb(g, spec, 940 + j * 102, 124, 94, 202, a * ramp(t, .35 + j * .25))
-    # the helpers
-    for j, (role, what, pics, colour) in enumerate(TEAM):
-        x = 110 + j * 430
-        named = ramp(t, b[0] + 3.2 + j * .25)
-        a = out * (.3 * ramp(t, .8 + j * .12) + .7 * named)
-        g.box(x, 440, 410, 250, PANEL, a, 16, colour, 1.6, True)
-        g.text(x + 24, 484, role, 23, 'demi', colour, a, fam=TITLE, track=3)
-        g.text(x + 24, 524, what, 30, 'demi', INK, a)
-        n = len(pics)
-        for i, spec in enumerate(pics):
-            thumb(g, spec, x + 24 + i * (372 / n), 546, 372 / n - 8, 128, a)
-        g.arrow(960, 356, x + 205, 432, MUTED, 2.5, out * named * .8, ramp(t, b[0] + 3.2 + j * .25, .5), 12)
-    note(g, 1380, 300, 'the kit goes down;', out * ramp(t, b[0] + 4.4), 27)
-    note(g, 1380, 334, 'pictures come back for review', out * ramp(t, b[0] + 4.4), 27)
-    # the log's own lines: how it began, then the reviews
-    a = out * ramp(t, .3)
-    g.box(110, 726, 1700, 206, '#0c0816', a, 14, EDGE, 1.5, True)
-    g.text(138, 762, 'tools/art3d/_preview/progress-figures.log', 20, 'regular', '#a497c0', a, fam=MONO)
-    early = 1 - ramp(t, b[1] - .35, .3)
-    for j, (ln, at) in enumerate(((fact('log_first'), 1.2), (fact('log_helpers'), b[0] + 3.4))):
-        log_line(g, 138, 806 + j * 44, ln[11:], a * early * ramp(t, at, .4), 19, 1650)
-    cut = 'lead: tested eidolons with house tinted to each house colour'
-    for j, ln in enumerate(LOGS):
-        words = ln[11:]
-        if cut in words:                             # the middle of this long line is left out, and marked
-            words = words[:words.index(cut) + len(cut)] + ' … ' + words[words.index('reviews sent'):]
-        log_line(g, 138, 806 + j * 44, words, a * ramp(t, b[1] + .1 + j * 1.0, .4), 19, 1650)
-    # all fourteen
-    a = ramp(t, b[2] - .15, .6)
-    z = 1 + .008 * max(0, t - b[2])
+    z = 1 + .006 * t
+    a = ramp(t, .15, .6)
     g.pic(UNITS, 110, 110, 905, 580, a, zoom=z)
-    g.pic(EIDOLONS, 1049, 110, 761, 580, a, zoom=z)
-    note(g, 110, 728, 'the eight house pieces', a)
-    note(g, 1049, 728, 'the six creatures, tinted to the house that summons them', a)
-    g.text(110, 840, fact('log_start')[11:], 44, 'demi', MUTED, a, fam=TITLE)
-    g.text(250, 840, 'the first line of the figures’ log', 30, 'medium', MUTED, a)
-    g.text(110, 902, fact('log_final')[11:16], 44, 'demi', GOLD, a, fam=TITLE)
-    g.text(250, 902, '“All 14 figures finished … 14 of 14 PASS”', 30, 'medium', INK, a)
-    note(g, 1049, 902, '10,000 to 31,000 triangles each', a * ramp(t, b[2] + 1.2), 28)
+    for j, (house, colour) in enumerate(HOUSE.items()):
+        g.text(110 + 905 * (j + .5) / 4, 736, house.upper(), 27, 'demi', colour, ramp(t, b[0] + 1.6 + j * .25, .4), 'c', TITLE, track=3)
+    note(g, 562, 780, 'a Blade and a Champion for each house', ramp(t, b[0] + 1.6), 27, al='c')
+    k = ramp(t, b[0] + 4.3, .6)
+    g.pic(EIDOLONS, 1049, 110, 761, 580, k, zoom=z)
+    g.text(1430, 736, 'SIX CREATURES', 27, 'demi', INK, k, 'c', TITLE, track=3)
+    note(g, 1430, 780, 'tinted to the house that summons them', k, 27, al='c')
+    q = ramp(t, b[1] - .1, .5)                     # the two weights, to scale
+    most, light = fact('figure_tris'), fact('lod_tris')
+    wide = 760
+    for y, words, (low, high), colour, at in ((836, 'triangles in a figure', most, GOLD, b[1] - .1), (892, 'in its lighter copy', light, TEAL, b[1] + .7)):
+        w = wide * high / most[1]
+        g.box(110, y, w * ramp(t, at, .7), 34, colour, q * ramp(t, at, .3), 8)
+        amount = '%s to %s' % (num(round(low, -2)), num(round(high, -2)))
+        g.text(130 + w, y + 27, amount, 31, 'demi', colour, ramp(t, at + .4, .4), fam=TITLE)
+        g.text(148 + w + g.width(amount, 31, 'demi', TITLE), y + 27, words, 30, 'medium', INK, ramp(t, at + .4, .4))
 
 
 # ── 5. scenery and the world ─────────────────────────────────────────────────
 PROPS_TEXT, PROPS_NUMS = lines_of(ROOT / 'js' / 'world' / 'props.js', 2, 102, 111, 115, 117)
 
 
-@L.scene("The scenery was made the same way: 63 pieces, by a second lead agent with three helpers.",
+@L.scene("The scenery was made the same way: 63 pieces, from trees and rocks to six great landmarks.",
          "They are scattered over the island by rule, not by hand.",
          chapter='Scenery and the world', tail=1.0, push=.02)
 def scenery(g, t, b):
@@ -584,12 +519,11 @@ def scenery(g, t, b):
     a = out * ramp(t, .5)
     g.text(1100, 250, str(fact('props')), 170, 'demi', GOLD, a, fam=TITLE)
     g.text(1100, 316, 'pieces of scenery, each a Blender script', 36, 'medium', INK, a)
-    g.wrap(1100, 392, 'trees, rocks, crystals, ruins, huts, wells, and six landmarks', 32, 660, 1.25, 'medium', MUTED, out * ramp(t, b[0] + 2.2))
-    for j, words in enumerate(('a second lead: the kit, the sunwell, two landmarks', 'helper: flora', 'helper: minerals', 'helper: landmarks')):
-        q = out * ramp(t, b[0] + 3.2 + j * .2)
-        g.dot(1112, 540 + j * 56, 7, GOLD if j == 0 else MUTED, q)
-        g.text(1138, 550 + j * 56, words, 31, 'demi' if j == 0 else 'medium', INK, q)
-    note(g, 1100, 800, fact('props_done')[:5] + ': all 63 pass the checker', out * ramp(t, b[0] + 4.4), 29, GOLD)
+    for j, (count, words) in enumerate(fact('prop_kinds')):
+        q = out * ramp(t, b[0] + 1.9 + j * .35)
+        g.text(1160, 420 + j * 72, str(count), 46, 'demi', GOLD, q, 'r', TITLE)
+        g.text(1192, 417 + j * 72, words, 33, 'medium', INK, q)
+    note(g, 1100, 800, 'all %d pass the checker' % fact('props'), out * ramp(t, b[0] + 4.2), 29, GOLD)
     # by rule
     a = ramp(t, b[1] - .2, .5)
     g.pic(SHOT / 'looks' / 'settlements.png', 1100, 110, 710, 532, a, zoom=1.02 + .012 * max(0, t - b[1]))
@@ -893,23 +827,21 @@ def proof(g, t, b):
     log_line(g, 138, 908, SPEED_LOG[3], a * ramp(t, b[1] + .6), 21, 1640, '#9fe3b0')
 
 
-@L.scene("The honest limits: when the checks were written, nobody had listened to the sound.",
-         "It has run on one Mac, and nobody has judged how hard the computer players are to beat.", tail=1.3, push=.02)
+@L.scene("The honest limits: so far it has run on one Mac, and nobody has judged how hard the computer players are to beat.", tail=1.5, push=.02)
 def limits(g, t, b):
     head(g, 7, 'Proof, and the limits')
-    g.text(110, 210, 'NOT TESTED', 70, 'demi', GOLD, ramp(t, .1), fam=TITLE, track=6)
-    note(g, 110, 262, 'from the project’s README, “What was not tested”, as it stood when the checks were written', ramp(t, .3), 29)
-    rows = [('How it sounds', 'The files play and are not silent. Nobody had listened to them.', b[0] + 1.5),
-            ('Other computers', 'One Mac, and a hidden test browser. Other Macs, Windows, phones, touch screens: not tried.', b[1] - .15),
-            ('How hard it is', 'Nobody has judged how hard the computer players are to beat.', b[1] + 1.7)]
+    g.text(110, 230, 'NOT TESTED', 70, 'demi', GOLD, ramp(t, .1), fam=TITLE, track=6)
+    note(g, 110, 284, 'from the project’s README, “What was not tested”', ramp(t, .3), 29)
+    rows = [('Other computers', 'One Mac, and a hidden test browser. Other Macs, Windows, phones, touch screens: not tried.', b[0] + 1.5),
+            ('How hard it is', 'Nobody has judged how hard the computer players are to beat.', b[0] + 3.6)]
     for j, (title, words, at) in enumerate(rows):
         a = ramp(t, at)
-        y = 322 + j * 186
-        g.box(110, y, 1700, 160, PANEL, a, 16, EDGE, 1.5, True)
-        g.box(110, y, 8, 160, GOLD, a * ramp(t, at + .15, .5), 4)
-        g.text(160, y + 66, title.upper(), 30, 'demi', GOLD, a, fam=TITLE, track=3)
-        g.text(160, y + 120, words, 37, 'medium', INK, a)
-    note(g, 110, 916, 'The whole list is in the README.', ramp(t, b[1] + 3.6), 27)
+        y = 372 + j * 206
+        g.box(110, y, 1700, 172, PANEL, a, 16, EDGE, 1.5, True)
+        g.box(110, y, 8, 172, GOLD, a * ramp(t, at + .15, .5), 4)
+        g.text(160, y + 70, title.upper(), 30, 'demi', GOLD, a, fam=TITLE, track=3)
+        g.text(160, y + 126, words, 37, 'medium', INK, a)
+    note(g, 110, 830, 'The whole list is in the README.', ramp(t, b[0] + 5.2), 27)
 
 
 # ── 8. the end card ──────────────────────────────────────────────────────────
@@ -925,7 +857,6 @@ def end(g, t, b):
     g.text(W / 2, 560, 'Everything is open source (MIT) on GitHub:', 50, 'medium', INK, q, 'c')
     g.text(W / 2, 628, 'the game, every Blender script, every sound.', 50, 'medium', INK, q, 'c')
     g.text(W / 2, 716, 'Link in the post.', 46, 'demi', GOLD, ramp(t, b[0] + 4.6, .6), 'c')
-    g.text(W / 2, 900, 'Made with Claude Code and Blender.  Narration: a computer voice (Kokoro).', 30, 'medium', MUTED, ramp(t, b[0] + 1.2, .8), 'c')
 
 
 films = [L]

@@ -17,7 +17,7 @@ is then drawn in time with the line it belongs to.
 | `sound.py` | The mix: the voice in front, the game's own music quietly under it, and in the chapter "The sound" the game's sounds as themselves. |
 | `check_sound.py` | Reads a finished film and checks that every spoken line and every game sound sits where the plan put it. |
 | `lesson.py`, `make.py`, `filmtools.py`, `synth.py`, `voice.py` | The drawing and film engine, from the `blender-lesson-video` kit, changed for this film. |
-| `locked.sh` | Runs one long job while holding the shared render lock (`promo/BRIEF.md`). |
+| `locked.sh` | Runs one long job while holding the render lock that the films share. |
 
 `build/`, `_work/`, `out/` and `voice/` are made by these scripts and are not kept in the repository.
 

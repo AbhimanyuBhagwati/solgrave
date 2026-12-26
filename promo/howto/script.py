@@ -1,7 +1,7 @@
 """The narration of "Solgrave - how to play", line by line.
 
 Every rule is the game's own: the rules text the game shows (js/ui.js, lines 886 to 905), the numbers in
-js/engine.js, and promo/BRIEF.md. The source of each line is beside it.
+js/engine.js. The source of each line is beside it.
 
 A line is written as the caption shows it; {shown|spoken} gives the voice other words for the same thing.
 tour.py places the lines in time; `python3 script.py` prints them as a list for voice.py.
@@ -19,7 +19,7 @@ CHAPTERS = [
 ]
 
 L = dict(
-    # ── 1. the story ── ui.js 887 (the lead of the rules), BRIEF "The game"
+    # ── 1. the story ── ui.js 887 (the opening of the rules)
     sun="The sun is dying.",
     four="Four houses fight for its last Light, over three Dusks.",
     most="The house with the most Light at the end wins.",
@@ -73,13 +73,13 @@ L = dict(
     smaller="Every Nightfall, the map grows smaller.",
     shown="But never by surprise. The game always shows which province is doomed, and which is next.",
 
-    # ── 8. how you win, and looking around ── ui.js 887, 902 and 488-491 (the keys); BRIEF "Looking around"
+    # ── 8. how you win, and looking around ── ui.js 887, 902 and 488-491 (the keys)
     win="After the third Nightfall, the house with the most Light wins the game.",
     look="To look around: drag to move, scroll to zoom, right-drag or Shift-drag to turn.",
     keys="Press M to muster, R to march, and A to raid.",
 
     # ── the end ──
-    # BRIEF, correction 5: to play, a person gets the project from GitHub; it then runs in a web browser
+    # to play, a person gets the project from GitHub; it then runs in a web browser
     end="Solgrave. Get it on GitHub, and play it in your browser.",
 )
 

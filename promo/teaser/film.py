@@ -39,11 +39,11 @@ SHOTS = [
     ('raid', 120, 'plate', 0, 'a raid in the game: the charge and the blows'),
     ('nightfall', 48, 'plate', 0, 'the real game: the word NIGHTFALL over the island'),
     ('swallow', 120, 'plate', 0, 'close: the dark takes a province, the land falls away with the pieces on it'),
-    ('turn', 192, 'words', 24, 'black: everything in this game was made from scratch, in one evening; then what that means'),
+    ('turn', 192, 'words', 24, 'black: everything in this game was made from scratch; then what that means'),
     ('figures', 96, 'cycles', 0, 'a figure turning: its triangles, its clay, its paint; its script behind it'),
     ('sound', 96, 'cycles', 0, 'the music as it plays, as bars of its own frequencies; the synthesis script behind'),
     ('tests', 96, 'cycles', 0, 'the real output of the rules test on a glass panel'),
-    ('person', 96, 'cycles', 0, 'an evening desk: the game on a laptop'),
+    ('person', 96, 'cycles', 0, 'a desk by a window: the game on a laptop'),
     ('end', 168, 'cycles', 12, 'the four Champions in the dark under the end card'),
 ]
 
@@ -81,17 +81,16 @@ CARDS = [
     ('house', 'ilex', .12, 2.85, ['Ilex', 'The Wayfarers', 'ilex']),
     ('creature', 'hound', .15, 3.15, ['Eidolon', 'Cinder Hound', 'vael', 'top']),      # 16:9: above its head, which fills the lower left
     ('creature', 'wyrm', .15, 3.15, ['Eidolon', 'Pyre Wyrm', 'thorne']),
-    # one line after another, each as it is spoken (the voice begins 'was' 1.57 s and 'in one evening' 3.17 s
-    # into its line); then, while nobody speaks, the small print in two rows
-    ('turn', 'turn', 0., 7.9, ['Everything in this game', 'was made from scratch,', 'in one evening.',
+    # one line after another, each as it is spoken (the voice begins 'was' 1.46 s into its line); then, while nobody speaks, the small print in two rows
+    ('turn', 'turn', 0., 7.9, ['Everything in this game', 'was made from scratch.',
                                'Every model, picture and sound was made for it.', 'Only a 3D library and two fonts came from elsewhere.'],
-     {'beats': (.45, 2.0, 3.55, 4.3, 5.1), 'main': 3}),
+     {'beats': (.45, 2.0, 3.9, 4.7), 'main': 2}),
     ('proof', 'figures', .15, 3.85, ['14 figures', 'Each one built by a Blender script.', 'None sculpted by hand.']),
     ('proof', 'sound', .15, 3.85, ['23 sounds', 'Five pieces of music, 18 effects.', 'No samples.']),
     ('proof', 'tests', .15, 3.85, ['500 whole games', 'played by the computer', 'to check the rules']),
-    ('proof', 'person', .15, 3.85, ['One evening', '25 December 2026']),
+    ('proof', 'person', .15, 3.85, ['In your browser', 'One player against', 'three rival houses']),
     ('end', 'end', .5, 7.0, ['Solgrave', 'An original game.', 'Code, models and sound are open source (MIT) on GitHub.',
-                            'Link in the post.', 'Made with Claude Code and Blender. Narration: a computer voice (Kokoro).']),
+                            'Link in the post.']),
 ]
 
 # Spoken lines: (shot, from, words[, caption]). {shown|spoken} where a word is said differently from how it is
@@ -107,11 +106,11 @@ VOICE = [
     ('summon', .25, 'They summon great creatures.'),
     ('raid', .35, 'They raid.'),
     ('nightfall', .25, 'And at every nightfall, the dark swallows a province, for good.'),      # 'the dark' falls on the cut to the province
-    ('turn', .55, 'Everything in this game was made from scratch, in one evening.', False),
+    ('turn', .55, 'Everything in this game was made from scratch.', False),
     ('figures', .2, 'Every figure was sculpted by a Blender script.'),
     ('sound', .2, 'Every sound was computed from sines and noise.'),
     ('tests', .15, 'The rules are checked by playing five hundred whole games.'),
-    ('person', .3, 'One person, directing Claude Code.'),
+    ('person', .3, 'And it all runs in a web browser.'),
     ('end', .9, 'Solgrave. An original game, open source. The link is in the post.', False),
 ]
 VOICE_NAME, VOICE_SPEED = 'bm_george', .92
@@ -155,8 +154,7 @@ GRADE = {'hook': 0., 'island': 0., 'summon': 0., 'raid': 0., 'nightfall': 0., 's
 # How bright a shot is through its time, when not as it is: [(t, 0…1), …] (a fade to black, a fade up).
 LEVELS = {}
 
-# Full quality is fitted to about one hour of path tracing for all 1,058 pictures (the producer's budget of 26 Dec,
-# 04:06: "a clean film in an hour is worth more tonight than a perfect one at dawn"). Measured on this Mac at
+# Full quality is fitted to about one hour of path tracing for all 1,058 pictures. Measured on this Mac at
 # 1920 x 1350 on the hero shot `vael` (build/try/qual.log and qual2.log; "flicker" is how much two runs of the noise
 # differ in 8 x 8 blocks, as rms of 255 levels, which is what would shimmer from one picture to the next):
 #   192 samples, best denoiser, on the processor, motion blur   13.3 s a picture   flicker 0.55   (5 hours in all)

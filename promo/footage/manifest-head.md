@@ -102,7 +102,7 @@ Four proofs:
      for the encoder's keyframes (`game-draft`).
 4. **A contact strip** of each clip (`NAME.strip.jpg`) was looked at, and shows what the clip's description says.
 
-Nobody has watched the clips play: the maker of this footage cannot see motion. Please play them.
+How the clips look in motion was not judged by these checks: play them.
 
 ## What you will see in the clips, so that it does not surprise you
 
@@ -138,7 +138,7 @@ is running (or starts `tools/serve.py` and stops it again). It takes `promo/capt
 goes straight on to the next clip of the same run while its turn is younger than six and a half minutes; never
 holds the lock longer than nine (a take still running then stands still, gives the lock back, and goes on when it
 has it again: the page's clock is the tool's, so nothing shows); and after giving it back leaves it free for 60 s
-(promo/BRIEF.md, "two locks" and "take turns"). It prints how far it has got (also in
+It prints how far it has got (also in
 `promo/footage/_work/status.txt`). A frame takes about 0.12 s, so a 10 s clip takes a little over a minute, plus
 the time to reach the moment where the take begins (a game clip is played up to it, unrecorded).
 

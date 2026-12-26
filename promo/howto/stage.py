@@ -209,7 +209,7 @@ def run(name, t_show, t_sync, moment=None, until=None, fallback=None, **kw):
 
 
 def foot(name, t, src=0., dur=None, fade=0.):
-    """A clip of the footage maker (the world alone) plays on the screen from t."""
+    """A clip from promo/footage (the world alone) plays on the screen from t."""
     _flush(q(t) + fade)
     p = FOOT + name + '.mp4'
     n = json.load(open(FOOT + name + '.meta.json'))['frames'] / 60
@@ -563,9 +563,6 @@ def end_card(t, hold=5.6):
     text(n, 'Link in the post.', 960, 412, 44, 'e2b660', 'body', 0, 'CENTER')
     show(n, t + .3, end + 1)
     fade_in(n, t + .3, t + 1.0)
-    s = text(hud, 'Made with Claude Code and Blender. Narration: a computer voice (Kokoro).', 960, 1030, 30, 'a79cbd', 'ital', .1, 'CENTER')
-    show(s, t + .9, end + 1)
-    fade_in(s, t + .9, t + 1.5)
     o = plate(hud, -80, -80, 2080, 1240, '05040a', z=1.2, blend=True, name='fade to dark')
     show(o, end - 1., end + 1)
     fade_in(o, end - .9, end - .05)
