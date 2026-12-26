@@ -1,0 +1,10 @@
+# Binary files: git must never change their bytes.
+# (test/models-check.mjs compares checksums of the models with assets/models/lod/made-from.json.)
+*.glb binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp3 binary
+*.mp4 binary
+*.woff2 binary
+*.icns binary

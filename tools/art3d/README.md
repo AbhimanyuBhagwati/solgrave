@@ -59,7 +59,9 @@ Names: `cinder-hound`, `glass-seraph`, `umbral-stag`, `pyre-wyrm`, `solar-coloss
 of every new or changed figure, cut down to 9,000 to 10,000 triangles with the base left exactly as it is, into
 `assets/models/lod/` (`tools/art3d/lod.py` does one), and rebuilds the index. The game shows that copy while the
 figure is small on screen, and always uses it for the shadow and the see-through outline. Never edit a file in
-`lod/` by hand; `node test/models-check.mjs` fails when a copy is older than its figure.
+`lod/` by hand. `assets/models/lod/made-from.json` records, as checksums, which figure file each copy was made from
+(`tools/art3d/lod-record.mjs` keeps it; `make-lods.sh` calls it). `node test/models-check.mjs` fails when a figure or
+a copy no longer matches that record, so it gives the same answer in a fresh download, where file times mean nothing.
 
 **In the game** (`js/world/figures.js`): the long creatures (`cinder-hound`, `umbral-stag`, `pyre-wyrm`) are stood a
 little side-on on their bases so their shape shows from above; every figure faces the viewer's side of the map.

@@ -1,0 +1,61 @@
+{
+ "about": "Written by tools/art3d/make-lods.sh. For every figure: the SHA-256 checksum of the figure file its lighter copy was made from (\"from\") and of the lighter copy itself (\"copy\"). test/models-check.mjs compares both with the files, so the check does not depend on file times.",
+ "copies": {
+  "eidolons/cinder-hound": {
+   "from": "f9326d4aa6b74861a7dc2f8e7ef72ad271c37a60f20a179a4897f9042d83cce8",
+   "copy": "cd29ca39625e3dbb8f1d77ed833dd8c27cdc736169efebfd8aeb8bcf964ef255"
+  },
+  "eidolons/eclipse-moth": {
+   "from": "ee8686efcb9b5c100e866c6c6ee684cf25e0f2b75daa154b7da3aea21b00cb50",
+   "copy": "cd2da47357a2c74b8fc5028f96cca573290da437d408dcfc448dd865fbf48fef"
+  },
+  "eidolons/glass-seraph": {
+   "from": "a2207e713dddff4e53fdc803d9aff5ec4c17b1c812a5d2c68d84919687b07395",
+   "copy": "5859ff062aa7e632504d89a24aae794b89dc4ea918e7dd5a8e054965e69e72e0"
+  },
+  "eidolons/pyre-wyrm": {
+   "from": "793d0c3b7f10724ae9577599ac358008ea5023cf75be2192f0b167774b61341e",
+   "copy": "3cef77c226a0e3b5e93cbff3e77888fd1e464d3ee3cf7b2a9ac6ba4f0dde052e"
+  },
+  "eidolons/solar-colossus": {
+   "from": "3a8b7be60de2afeaadd7eab19f53047279b5026bde2af2a34ba6d6dd8646bb8f",
+   "copy": "8ae0fcf0801c2301f1edd078e239e2fc26a4e4a18068f2664dd815912fbc976b"
+  },
+  "eidolons/umbral-stag": {
+   "from": "ae2008a75424ce15b2a50ddb7461d80f97d0680aed57689a012f2bbd4e408b23",
+   "copy": "123e88e5d23a295324e705ece27c0e25a0b63797bc0459ac529caed926ca2f4b"
+  },
+  "units/ilex-blade": {
+   "from": "fbef2fbf4f91caf39772bbd27a1609f91e3141194d11d57cd0fdaf9b9062c7fe",
+   "copy": "9e2e38eb433a7ba9c390a88d26fe57ba9ea37aca8795219817c502fdc3396182"
+  },
+  "units/ilex-champion": {
+   "from": "f5f52ba26863b2196d065aaad0958b241c861b8e16c9e61ede0e4ee8165a207b",
+   "copy": "9c916a71b07e49577cc02efdc524ab2d5c35d7f0e3778b915e66cec77b9b2d68"
+  },
+  "units/morrow-blade": {
+   "from": "d425897b4fdeee6d83f040ac1557677d736728915a6438c0e89de7c622cf55e4",
+   "copy": "041dc5e7c270b27b3636159debfc391c9b8a888dd1a2f4862d6b54a0d33817e8"
+  },
+  "units/morrow-champion": {
+   "from": "55bb08467744cad21e96c4115c846c78e38f9f5505744d347b58dd05b70fe1cf",
+   "copy": "e5888880e6b4724d4c284cd488fbc41cd9c7d2356c7c9a1cb5968e95b7e76a96"
+  },
+  "units/thorne-blade": {
+   "from": "ba7fac33830cb173bb0c2c612e1eb765b3d574b6e7017ed12ef75d16bbcc127d",
+   "copy": "e34158ce76f64ecf7704fbe23a7431998a5d02b4627694d2584bf3b37770b77d"
+  },
+  "units/thorne-champion": {
+   "from": "460d5b7934172d8659bb63284ea96c7f1034780edcf4c1773b18d19217c05674",
+   "copy": "173b75118b8eae5c00f7264ac764f497e1a61ac6be53e44ca70940364e9d3431"
+  },
+  "units/vael-blade": {
+   "from": "8e26f8f5bb1c0d224df264ea69ae73a013fae5e2a445358663765fe39c358a87",
+   "copy": "7e81beb4197cf7829c5ee72c321efa16b9af16b1d1f80f426063a031aba2bf76"
+  },
+  "units/vael-champion": {
+   "from": "61b28a4986287bb7b866dfedef798ca98dcbce1deabae36e088c99b5f9c81ff8",
+   "copy": "d94ca5ea7c1d989e92fbeaf39bf005e69546b71d9eecc4bcc89a40f60f620738"
+  }
+ }
+}

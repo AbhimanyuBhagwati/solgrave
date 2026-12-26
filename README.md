@@ -35,6 +35,11 @@ a full-size preview into `tools/art3d/_preview/` when it runs; those are not kep
 
 Double-click **`Solgrave.app`** in this folder.
 
+If you got this from GitHub: download or clone the repository, then do the same in the folder you got, or type
+`python3 tools/serve.py` inside it. It needs a Mac with Python 3 and a web browser, and nothing else. (A fresh copy
+from GitHub was checked on 26 December 2026: the computer played a whole game in it, in a hidden Chrome, with no
+file missing. Double-clicking the app in a fresh copy was not tried.)
+
 It starts a small web server that only this Mac can reach, opens the game in your usual browser, and the server
 stops by itself about two and a half minutes after the last Solgrave tab is closed. Opening the app again while
 it runs just opens another tab.
@@ -101,7 +106,7 @@ shows what it is.
 | `js/fx.js` | sparks over the panels, and all sound |
 | `js/world/` | the 3D world: `land.js` (the island's shape), `terrain.js`, `atmo.js` (sky, sun, eclipse, water, mist), `props.js` (trees, rocks, landmarks), `figures.js` (the pieces and their animations), `view.js` (camera), `world.js` (ties it together, `window.World`) |
 | `world.html` | the world on its own, for looking at it without a game |
-| `assets/models/` | the sculpted figures (`units/`, `eidolons/`), their lighter copies (`lod/`) and the scenery (`props/`: trees, rocks, ruins, huts, landmarks), all `.glb`, listed in `index.json` |
+| `assets/models/` | the sculpted figures (`units/`, `eidolons/`), their lighter copies (`lod/`, with `made-from.json`: which figure file each was made from) and the scenery (`props/`: trees, rocks, ruins, huts, landmarks), all `.glb`, listed in `index.json` |
 | `assets/cards/`, `assets/audio/`, `assets/fonts/` | card pictures, sounds and music, fonts |
 | `vendor/three/` | three.js r188, the 3D library (MIT licence, in `vendor/three/LICENSE`) |
 | `tools/art3d/` | the Blender scripts that make every model, and `README.md`, the contract they follow |
@@ -131,7 +136,9 @@ lanterns) have no stand-in: without their file, nothing is drawn in their place.
 **Lighter copies.** A figure has 10,000 to 30,000 triangles. When it is drawn smaller than about 230 screen dots
 tall, the game shows a copy of the same sculpt cut down to 9,000 to 10,000 triangles (the base is kept exactly), and
 switches to the full sculpt when you zoom in. Shadows and the see-through outline always use the lighter copy.
-`tools/art3d/lod.py` makes one copy; `make-lods.sh` makes all that are missing or out of date.
+`tools/art3d/lod.py` makes one copy; `make-lods.sh` makes all that are missing or out of date. It tells by checksum,
+not by file time: `assets/models/lod/made-from.json` records which figure file each copy was made from, so a fresh
+download of the project rebuilds nothing.
 
 The figures are solid sculpts without skeletons, like painted miniatures. They move as whole pieces: a shaft of
 light and a drop when mustered, a leap when marching, a charge and three blows in a fight, a fall when struck
@@ -157,7 +164,7 @@ The browser tests drive a hidden Chrome that draws with this Mac's graphics chip
 |---|---|
 | `test/sim.js` | 500 whole games between four computer houses, with the rules checked after every step (no province over its limit, and so on); prints wins per house |
 | `test/land-check.mjs` | the generated island: every province exists, seats are clear of each other, of borders and of the coast, and no landmark hides a seat |
-| `test/models-check.mjs` | every figure the rules can summon and every kind of scenery the world places has its model file; the list matches the files; every figure's lighter copy is under 10,000 triangles, the same height, and newer than the figure |
+| `test/models-check.mjs` | every figure the rules can summon and every kind of scenery the world places has its model file; the list matches the files; every figure's lighter copy is under 10,000 triangles, the same height, and made from the figure file as it is now (compared by checksum, so this holds in a fresh download too) |
 | `test/audio-check.mjs` | all 23 sound and music files load, decode and are not silent |
 | `test/controls.mjs` | drag, scroll, right-drag, Shift-drag and the keys move the view; clicks reach provinces and pieces |
 | `test/browser-auto.mjs` | the computer plays a whole game on the real page with no error |
