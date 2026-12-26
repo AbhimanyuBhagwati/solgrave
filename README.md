@@ -37,8 +37,11 @@ Double-click **`Solgrave.app`** in this folder.
 
 If you got this from GitHub: download or clone the repository, then do the same in the folder you got, or type
 `python3 tools/serve.py` inside it. It needs a Mac with Python 3 and a web browser, and nothing else. (A fresh copy
-from GitHub was checked on 26 December 2026: the computer played a whole game in it, in a hidden Chrome, with no
-file missing. Double-clicking the app in a fresh copy was not tried.)
+from GitHub was checked on 26 December 2026: all eleven checks of `QUICK=1 bash test/run-all.sh` passed in it, in
+a hidden Chrome. The app in a fresh copy was then started the way macOS starts a double-clicked app, without
+opening a browser window: its own server came up and served that copy's files. Not tried: a real double-click, and
+a copy downloaded as a zip through a browser. macOS marks such a download and can refuse an app that is not signed;
+if it does, use `python3 tools/serve.py`.)
 
 It starts a small web server that only this Mac can reach, opens the game in your usual browser, and the server
 stops by itself about two and a half minutes after the last Solgrave tab is closed. Opening the app again while
@@ -47,10 +50,10 @@ it runs just opens another tab.
 Why a server at all: the game loads its 3D code and models as separate files, and browsers refuse to do that for a
 page opened straight from disk. If you open `index.html` by double-click, the page says so instead of staying black.
 
-By hand, the same thing, from any folder: `open ~/Projects/Solgrave/Solgrave.app`, or
-`python3 ~/Projects/Solgrave/tools/serve.py` (add `--no-open` to only print the address). The path must lead to
-this folder: `python3 tools/serve.py` only works when typed inside it. Wherever it is started from, the server
-serves this folder and nothing else.
+By hand, the same thing, from any folder: `open PATH/Solgrave.app`, or `python3 PATH/tools/serve.py` (add
+`--no-open` to only print the address), where `PATH` is where this folder is, for example `~/Projects/Solgrave`.
+Typed without a path, `python3 tools/serve.py` only works inside this folder. Wherever it is started from, the
+server serves this folder and nothing else.
 
 Things you can add to the address, after a `?` and joined with `&`:
 
