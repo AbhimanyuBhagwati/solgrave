@@ -24,3 +24,4 @@ __pycache__/
 /promo/**/_work/
 /promo/footage/clips/
 /promo/render.lock/
+/promo/capture.lock/

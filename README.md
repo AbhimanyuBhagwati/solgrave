@@ -16,6 +16,8 @@ areas, lose the map over three ages" board games, and copies none of them.
 
 ## See it
 
+![Four moments: the island before the dying sun, the whole island with pieces of all four houses, a fight at the Sunwell, and a province swallowed by the dark](docs/screenshots/preview.gif)
+
 Pictures of the real game, taken by its own tests (1920×1080):
 
 | | |
@@ -23,6 +25,15 @@ Pictures of the real game, taken by its own tests (1920×1080):
 | ![The draft: choosing a card to keep](docs/screenshots/02-draft.jpg) | ![Your move: the island, your reserve and your hand](docs/screenshots/03-your-move.jpg) |
 | ![A raid on Hollowmere: choosing a Clash card](docs/screenshots/05-raid.jpg) | ![The raid's result](docs/screenshots/06-raid-result.jpg) |
 | ![The Sunwell, close, with pieces of all four houses](docs/screenshots/09-the-sunwell.jpg) | ![The end of a game: the house that holds the last Light](docs/screenshots/08-the-last-light.jpg) |
+| ![The Umbra swallows The Pale Orchards, with every piece standing on it](docs/screenshots/11-a-province-is-swallowed.jpg) | ![Afterwards: the province is gone for good](docs/screenshots/12-after-nightfall.jpg) |
+
+The whole island, with 24 pieces of the four houses set out:
+
+![The whole island from above](docs/screenshots/10-the-island-from-above.jpg)
+
+(The pictures with panels and cards in them are moments of real games. The others, that is the moving picture, the
+Sunwell close up, the swallowed province and the island from above, are the same world and figures drawn by
+`world.html`, the world on its own, with pieces set out for the picture.)
 
 The fourteen figures, each built by a Blender script. A sheet of four views of every one is in
 [`docs/figures/`](docs/figures/), and the scenery is in [`docs/scenery/`](docs/scenery/). (Each script also writes
