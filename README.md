@@ -141,6 +141,12 @@ The scenery is scattered by rule, not by hand (`js/world/props.js`): woods, rock
 ruins and standing stones, and in each province a small settlement set down in its roomiest free spot. The rules
 keep everything off the seats and from standing where it would hide a piece.
 
+## How the sound is made
+
+Every sound is computed from sine waves and noise by the Python scripts in `tools/audio/`: five pieces of music on
+one theme and eighteen effects, with no recordings and no samples. [`docs/sounds.md`](docs/sounds.md) lists every
+file, what it is, when the game plays it and how to make it again.
+
 ## Tests
 
 `bash test/run-all.sh` runs everything and prints one line per check (about a quarter of an hour;
