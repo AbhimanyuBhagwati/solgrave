@@ -1,0 +1,16 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import *
+begin('morrow'); base('champion'); rig = Rig('champion', build=.9)
+rig.arm('R', swing=(60, 70), bend=80); rig.arm('L', swing=(20, 10), bend=20)
+b = body(rig, {'all': 'house'}); boots(rig, 'dark')
+r = robe(rig, 'house', hem='house_dark', over=b[:1], length=3.9, top_row=8)
+for s in 'LR': sleeve(rig, s, 'house')
+head(rig, 'dark', face=False); mask(rig)
+veil(rig, 'house_dark', length=4.5, over=b[:1] + [r], open_=60, sweep=(0, .6, 0), ground=rig.ground)
+strap(rig, (-40, .8), (60, -.1), 'leather'); plume(rig, 'house_dark')
+for k in range(7):
+    a = TAU * k / 7; p = rig.at('head', (.42 * math.sin(a), -.42 * math.cos(a), .72))
+    tube([p, p + V((0, 0, .22))], .035, 'bone', 6); flame(T(*(p + V((0, 0, .22)))), .12, .035)
+skin_graph([((2.5, 0, .5), .2, None), ((2.5, 0, 1.2), .15, 0), ((2.8, 0, 1.8), .1, 1), ((2.2, 0, 1.8), .1, 1)], 'bone')
+print('TRIS', tri_count())
+quicklook(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'misc.png'), views=((0, 8), (-38, 14), (148, 14)))

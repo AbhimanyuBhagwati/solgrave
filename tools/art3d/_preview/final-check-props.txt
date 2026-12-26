@@ -1,0 +1,63 @@
+tree-orchard-a.glb  1368 tris  0.04 MB  height 6.10  box x -2.31..1.46  z -1.61..1.84  materials: bark, blossom | PASS
+tree-orchard-b.glb  1340 tris  0.04 MB  height 5.70  box x -1.21..2.18  z -1.64..2.48  materials: bark, blossom | PASS
+tree-orchard-c.glb  1368 tris  0.04 MB  height 6.70  box x -2.52..1.61  z -1.74..1.52  materials: bark, blossom | PASS
+tree-dusk-a.glb  954 tris  0.03 MB  height 8.40  box x -1.31..1.18  z -1.20..1.18  materials: bark, leaf, moss | PASS
+tree-dusk-b.glb  1314 tris  0.04 MB  height 6.90  box x -1.51..1.50  z -1.40..1.36  materials: bark, leaf, moss | PASS
+tree-dusk-c.glb  1534 tris  0.05 MB  height 8.60  box x -1.08..1.86  z -1.39..1.24  materials: bark, leaf, moss | PASS
+tree-dead-a.glb  546 tris  0.03 MB  height 6.20  box x -1.14..1.19  z -0.61..0.84  materials: bark | PASS
+tree-dead-b.glb  726 tris  0.03 MB  height 5.40  box x -1.28..1.63  z -0.68..0.76  materials: bark, moss | PASS
+tree-ember-a.glb  664 tris  0.04 MB  height 5.60  box x -1.60..1.28  z -0.65..0.90  materials: bark, glow | PASS
+tree-ember-b.glb  670 tris  0.04 MB  height 5.10  box x -1.58..1.14  z -0.69..0.85  materials: bark, glow | PASS
+bush-a.glb  488 tris  0.02 MB  height 1.45  box x -0.90..0.89  z -0.78..0.92  materials: bark, leaf | PASS
+bush-b.glb  466 tris  0.03 MB  height 1.10  box x -1.15..1.21  z -0.85..1.11  materials: bark, blossom, leaf | PASS
+reed-a.glb  252 tris  0.02 MB  height 2.50  box x -0.50..0.34  z -0.56..0.65  materials: bark, leaf, reed | PASS
+reed-b.glb  262 tris  0.02 MB  height 2.05  box x -0.19..0.78  z -0.54..0.50  materials: bark, leaf, reed | PASS
+rock-a.glb  230 tris  0.02 MB  height 0.91  box x -0.69..0.69  z -0.45..0.55  materials: rock | PASS
+rock-b.glb  364 tris  0.03 MB  height 1.30  box x -1.02..1.01  z -0.81..0.73  materials: rock | PASS
+rock-c.glb  342 tris  0.03 MB  height 0.79  box x -1.28..1.26  z -1.00..0.88  materials: rock | PASS
+rock-d.glb  244 tris  0.02 MB  height 2.20  box x -0.88..0.85  z -0.85..0.89  materials: rock | PASS
+rock-e.glb  394 tris  0.04 MB  height 1.94  box x -1.84..1.86  z -1.52..1.21  materials: rock | PASS
+crystal-a.glb  288 tris  0.02 MB  height 5.50  box x -1.03..1.18  z -0.86..1.19  materials: glass, glow | PASS
+crystal-b.glb  404 tris  0.03 MB  height 3.50  box x -1.31..1.39  z -1.27..0.92  materials: glass | PASS
+crystal-c.glb  316 tris  0.02 MB  height 1.80  box x -1.20..1.26  z -1.12..1.28  materials: glass | PASS
+crystal-d.glb  288 tris  0.02 MB  height 4.50  box x -0.74..0.87  z -1.06..1.06  materials: glass, glow | PASS
+spire-a.glb  2528 tris  0.17 MB  height 20.27  box x -3.06..2.73  z -3.44..3.65  materials: bark, leaf, rock | PASS
+spire-b.glb  2784 tris  0.19 MB  height 15.50  box x -3.11..3.20  z -2.54..2.89  materials: leaf, rock | PASS
+spire-c.glb  1808 tris  0.13 MB  height 21.50  box x -1.92..2.59  z -2.58..2.42  materials: rock | PASS
+spire-d.glb  2340 tris  0.15 MB  height 14.84  box x -3.01..3.55  z -3.33..3.47  materials: bark, leaf, rock | PASS
+salt-a.glb  342 tris  0.03 MB  height 4.50  box x -0.97..0.95  z -0.96..0.95  materials: salt | PASS
+salt-b.glb  392 tris  0.03 MB  height 3.20  box x -1.36..1.38  z -1.24..1.31  materials: salt | PASS
+salt-c.glb  414 tris  0.03 MB  height 1.72  box x -1.33..1.37  z -1.39..1.35  materials: salt | PASS
+basalt-a.glb  548 tris  0.04 MB  height 5.50  box x -1.10..1.09  z -1.04..0.97  materials: basalt, glow | PASS
+basalt-b.glb  580 tris  0.04 MB  height 3.50  box x -1.44..1.44  z -1.34..1.34  materials: basalt, glow | PASS
+basalt-c.glb  588 tris  0.04 MB  height 2.20  box x -1.38..1.18  z -1.38..1.13  materials: basalt, glow | PASS
+bones-a.glb  1696 tris  0.08 MB  height 3.44  box x -4.96..4.88  z -2.69..2.72  materials: bone, salt | PASS
+bones-b.glb  1486 tris  0.08 MB  height 3.88  box x -4.74..4.27  z -1.94..2.91  materials: bone, salt | PASS
+site.glb  500 tris  0.02 MB  height 0.18  box x -2.30..2.30  z -2.30..2.30  materials: stone_dark, trim | PASS
+sunwell-ring.glb  17154 tris  1.01 MB  height 10.83  box x -14.22..14.33  z -14.26..13.75  materials: glow, stone_dark, trim | PASS
+lm-glasswaste.glb  4527 tris  0.38 MB  height 13.52  box x -3.78..3.98  z -3.94..3.48  materials: glass, glow, stone, stone_dark, trim | PASS
+lm-cinderreach.glb  11504 tris  0.80 MB  height 12.40  box x -4.85..4.85  z -4.82..4.82  materials: basalt, bronze, dark, glow, stone_dark | PASS
+lm-orchards.glb  11628 tris  0.51 MB  height 13.36  box x -4.77..4.78  z -4.74..4.50  materials: bark, blossom, dark, glow, leaf, moss, stone, trim | PASS
+lm-hollowmere.glb  8054 tris  0.53 MB  height 13.36  box x -4.79..2.71  z -2.51..2.51  materials: bronze, dark, glow, moss, roof, stone_dark, trim, wood | PASS
+lm-spires.glb  10958 tris  0.69 MB  height 19.77  box x -4.78..4.52  z -4.80..4.51  materials: bark, cloth, dark, glow, leaf, moss, rock, stone, trim, wood | PASS
+lm-saltgrave.glb  10908 tris  0.59 MB  height 12.42  box x -4.64..4.50  z -4.72..4.67  materials: bone, bronze, dark, glow, salt, stone_dark, trim | PASS
+ruin-arch-a.glb  1478 tris  0.10 MB  height 4.43  box x -2.52..2.52  z -1.62..2.01  materials: moss, stone, stone_dark, trim | PASS
+ruin-arch-b.glb  1214 tris  0.09 MB  height 4.41  box x -2.90..2.52  z -1.43..1.79  materials: stone | PASS
+ruin-column-a.glb  1202 tris  0.06 MB  height 6.00  box x -1.35..1.82  z -1.06..1.41  materials: moss, stone, trim | PASS
+ruin-column-b.glb  1184 tris  0.06 MB  height 2.73  box x -2.54..2.71  z -1.69..1.83  materials: stone | PASS
+ruin-column-c.glb  1434 tris  0.07 MB  height 4.38  box x -2.38..3.04  z -1.82..2.10  materials: stone, trim | PASS
+ruin-wall-a.glb  1398 tris  0.10 MB  height 3.61  box x -2.61..3.16  z -1.67..1.66  materials: moss, stone | PASS
+ruin-wall-b.glb  1466 tris  0.12 MB  height 2.89  box x -2.60..1.80  z -1.70..2.18  materials: stone | PASS
+standing-stone-a.glb  770 tris  0.05 MB  height 5.23  box x -1.20..1.95  z -0.78..0.87  materials: moss, rock, trim | PASS
+standing-stone-b.glb  856 tris  0.07 MB  height 3.83  box x -1.71..1.93  z -0.83..0.81  materials: rock, trim | PASS
+standing-stone-c.glb  914 tris  0.07 MB  height 3.03  box x -1.92..2.44  z -1.53..1.14  materials: moss, rock, trim | PASS
+hut-a.glb  1830 tris  0.10 MB  height 4.33  box x -2.11..2.12  z -2.10..2.13  materials: glow, plaster, roof, wood | PASS
+hut-b.glb  1594 tris  0.11 MB  height 3.87  box x -2.27..2.27  z -1.56..1.56  materials: glow, plaster, roof, wood | PASS
+hut-c.glb  1552 tris  0.11 MB  height 4.50  box x -1.36..1.36  z -1.67..1.67  materials: glow, roof, stone, wood | PASS
+tent-a.glb  586 tris  0.04 MB  height 3.41  box x -2.08..2.08  z -2.08..2.08  materials: cloth, dark, glow, trim, wood | PASS
+tent-b.glb  533 tris  0.04 MB  height 2.72  box x -2.15..2.15  z -2.06..2.00  materials: cloth, dark, glow, wood | PASS
+well.glb  1418 tris  0.09 MB  height 3.07  box x -1.87..1.85  z -1.86..1.86  materials: cloth, dark, stone, wood | PASS
+brazier.glb  966 tris  0.06 MB  height 1.86  box x -0.79..0.81  z -0.72..0.75  materials: bronze, dark, glow, stone, trim | PASS
+lantern-post.glb  578 tris  0.05 MB  height 3.43  box x -0.51..0.98  z -0.43..0.51  materials: dark, glow, stone, wood | PASS
+fence.glb  312 tris  0.03 MB  height 1.53  box x -2.01..2.06  z -0.34..0.41  materials: moss, wood | PASS
+shrine-small.glb  1100 tris  0.08 MB  height 3.42  box x -1.55..1.52  z -1.13..1.00  materials: blossom, bronze, dark, glow, stone, trim | PASS

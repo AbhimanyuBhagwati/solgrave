@@ -1,0 +1,5 @@
+== build started 2026-12-25 22:44:56
+[1/2] PASS  CHECK solar-colossus.glb  19221 tris  0.65 MB  height 8.72  box x -2.63..2.48  z -2.10..2.10  materials: bone, dark, glow, house, stone, trim
+[2/2] PASS  CHECK glass-seraph.glb  10047 tris  0.52 MB  height 6.39  box x -2.75..3.01  z -2.77..2.60  materials: bone, glow, house, steel, stone
+48 models listed in assets/models/index.json
+== build finished 2026-12-25 22:45:32  (failures: 0)

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solgrave</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/Cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<!-- the living world: drawn in 3D behind everything else -->
+<canvas id="world"></canvas>
+<div id="wlabels"></div>
+<!-- the panels that float over it -->
+<div id="app">
+  <header id="top">
+    <div id="age"></div>
+    <div id="houses"></div>
+    <div class="top-btns">
+      <button id="btnView" class="tbtn" title="Whole land / play view (Home)">◎</button>
+      <button id="btnMusic" class="tbtn" title="Music on/off">♪</button>
+      <button id="btnSound" class="tbtn" title="Sound effects on/off">◉</button>
+      <button id="btnRules" class="tbtn" title="How to play">?</button>
+      <button id="btnNew" class="tbtn" title="New game">↺</button>
+    </div>
+  </header>
+  <div id="prompt"></div>
+  <aside id="left">
+    <div id="reserve" class="hud"></div>
+    <div id="actions">
+      <button id="actMuster" class="abtn"><b>Muster <kbd>M</kbd></b><i>place a piece</i></button>
+      <button id="actMarch" class="abtn"><b>March <kbd>R</kbd></b><i>move to a neighbour</i></button>
+      <button id="actRaid" class="abtn"><b>Raid <kbd>A</kbd></b><i>fight for a prize</i></button>
+      <button id="actPass" class="abtn pass"><b>Pass</b><i>until Nightfall</i></button>
+    </div>
+  </aside>
+  <div id="hand"></div>
+  <aside id="right">
+    <div id="log" class="hud"></div>
+    <div id="pledges" class="hud"></div>
+  </aside>
+</div>
+<div id="overlay"></div>
+<div id="rules"></div>
+<div id="spot"></div>
+<div id="banner"></div>
+<div id="floats"></div>
+<canvas id="fx"></canvas>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+<script type="module" src="js/world/world.js"></script>
+</body>
+</html>

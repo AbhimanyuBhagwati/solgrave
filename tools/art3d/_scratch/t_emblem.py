@@ -1,0 +1,16 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from figkit import *
+begin('vael'); base('champion'); rig = Rig('champion')
+hu = rig.hu
+parts = body(rig); arm = [cuirass(rig)] + fauld(rig, lames=2)
+helm(rig, scale=1.15, breaths=4)
+c = cloak(rig, over=arm + parts[:1], length=5.0, folds=6, depth=.24, flare=.22, hem='house_dark', nv=14)
+Mb = rig.F['chest'] @ R(180, 'Z') @ T(0, -2.2 * hu, -1.3 * hu)
+emblem(Mb, 'disc', 1.0 * hu, 'house_dark', onto=c, offset=.02)
+emblem(Mb, 'sun', .46 * hu, 'trim', onto=c, offset=.04)
+Ms = look(V((1.9, -.6, 2.2)), V((.3, -1, 0)))
+sh = kite_shield(Ms, height=2.45, width=1.40, emblem=None)
+emblem(Ms @ T(0, -.5, .1), 'disc', .44, 'house_dark', onto=sh[:1], offset=.016)
+emblem(Ms @ T(0, -.5, .1), 'crescent', .30, 'trim', onto=sh[:1], offset=.03)
+print('TRIS', tri_count())
+quicklook(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'emblem.png'), views=((160, 12), (-20, 8), (-20, 30)), size=(520, 640))

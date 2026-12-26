@@ -1,0 +1,26 @@
+# macOS and Python leftovers
+.DS_Store
+__pycache__/
+*.pyc
+*.blend1
+
+# What the tests write: pictures and logs, about 380 MB, made again by `bash test/run-all.sh`.
+# The six pictures kept for judging the look by eye stay.
+/test/shots/*
+!/test/shots/looks/
+
+# What the art scripts write while they work: a preview picture of every model (about 95 MB; each script makes its
+# own again; the same pictures, web-sized, are in docs/figures/ and docs/scenery/), dry runs and scratch files.
+# The makers' own progress logs and the small check tools stay.
+/tools/art/_scratch/
+/tools/art3d/_preview/*
+!/tools/art3d/_preview/*.log
+!/tools/art3d/_preview/*.txt
+/tools/art3d/_scratch/*
+!/tools/art3d/_scratch/t_*.py
+
+# Films: frames, caches and big renders. The finished films are attached to the release, not kept in the repository.
+/promo/**/build/
+/promo/**/_work/
+/promo/footage/clips/
+/promo/render.lock/
