@@ -3,22 +3,30 @@
 //
 //   node promo/footage/capture.mjs NAME [NAME ...]     capture clips (see --list); each lands in promo/footage/clips/
 //   node promo/footage/capture.mjs --list              the shots that exist (promo/footage/shots/*.mjs)
+//   node promo/footage/capture.mjs --made              record every clip that exists once more (about an hour for the 31 of the shot list)
 //   node promo/footage/capture.mjs NAME --preview      no video: a sheet of small stills along the take, in _work/preview/
 //   node promo/footage/capture.mjs --selftest          proves the clock takeover (timers, frames, CSS, picture in step)
 //   node promo/footage/capture.mjs --manifest          rebuild MANIFEST.md from clips/*.meta.json
-//   node promo/footage/capture.mjs --check NAME        run the smoothness check on an existing clip again
+//   node promo/footage/capture.mjs --check [NAME ...]  read finished clips back and run the check of the file again (all clips if none is named)
 //
 // How it works: clock.js is put into the page before the game's own scripts, and replaces the clock calls the game
 // uses (performance.now, Date.now, requestAnimationFrame, setTimeout, setInterval) and holds every CSS animation
 // and transition. For each frame the page's time is advanced by exactly 1/60 s, the game draws once, and the
 // picture is taken with Page.captureScreenshot. Nothing depends on how fast the graphics chip is.
-// The browser is 1920x1080 at double density, so q=high draws 3840x2160; ffmpeg scales each frame down to
-// 1920x1080 (lanczos) and encodes H.264 crf 14, yuv420p, BT.709, 60 frames a second, no sound.
+// The 3D world is always drawn at 3840x2160 (q=high at pixel ratio 2) and brought down to 1920x1080: by the browser
+// ('fast', the default) or by ffmpeg from 3840x2160 pictures ('hero'); see sizeOf() below. ffmpeg encodes H.264
+// crf 14, yuv420p, BT.709, 60 frames a second, no sound (see X264 below).
 // Frames go straight from Chrome into ffmpeg: no raw frames are left on disk.
+//
+// The check of every clip (finish() and analyse() below; the results are in NAME.meta.json and MANIFEST.md):
+//   - the game's own frame counter and clock moved by exactly one frame (1/60 s) for every picture;
+//   - no picture is byte-for-byte the same as the one before;
+//   - the pictures as taken (before encoding), and the finished file read back: no black frame, no frozen frame;
+//   - a contact strip (NAME.strip.jpg) to look at.
 //
 // Needs Node 22+, Google Chrome, ffmpeg, and the game's server (it uses a running one, or starts tools/serve.py).
 // Before recording it takes promo/capture.lock (see promo/BRIEF.md, "two locks") and gives it back when the clip is done;
-// several short clips of one run share a turn of at most ten minutes, and after a turn the lock is left free for 60 s.
+// several short clips of one run share a turn of at most nine minutes, and after a turn the lock is left free for 60 s.
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -44,6 +52,12 @@ const sizeOf = shot => { const s = process.env.SIZE || shot.size || 'fast'; retu
 // halving it to 1920x1080 leaves nothing of the JPEG to see) or 'png' (lossless; measured about four times slower on a busy picture)
 const FMT = process.env.FMT === 'png' ? 'png' : 'jpeg';
 const SHOT = FMT === 'png' ? { format: 'png', optimizeForSpeed: true } : { format: 'jpeg', quality: 100, optimizeForSpeed: true };
+// The encoder: H.264, visually lossless (crf 14), a keyframe every half second so that an editor finds any frame quickly.
+// mbtree off: with it on, the frame just before each keyframe gets very few bytes and comes out as a near-copy of the frame
+// before it (measured 26 December 2026, _work/encoder-test.json: that frame then changes 0.69 to 0.79 times as much as its
+// neighbours; with mbtree off 1.0 to 1.1 times, for files 5 to 16 % larger). The 31 clips of the shot list were made with it on.
+const X264 = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-g', '30', '-x264-params', 'mbtree=0'];
+const KEEP_PICTURES = process.env.KEEP_PICTURES === '1';   // a testing aid: also keep every picture as taken, in _work/pictures/NAME/ (about 1.3 MB each: delete them after use)
 const LOW_PR = 0.5;                       // the 3D world is drawn small while fast-forwarding to the moment of a take
 const HOLD_LOCK_MS = 9 * 60000;           // a turn with the lock never lasts longer: a take that is still running gives it up (the clock stands still meanwhile)
 const KEEP_LOCK_MS = 6.5 * 60000;         // a turn younger than this goes straight on to the next clip of the same run
@@ -199,6 +213,7 @@ class Take {
       if (h === this.lastHash) this.dups++;
       this.lastHash = h;
       if (i0 === this.stillFrame) { this.still = path.join(WORK, this.name + '-still.' + (FMT === 'png' ? 'png' : 'jpg')); fs.writeFileSync(this.still, buf); }
+      if (KEEP_PICTURES) fs.writeFileSync(path.join(this.keepDir, 'f-' + String(i0).padStart(5, '0') + (FMT === 'png' ? '.png' : '.jpg')), buf);
       if (!this.ff.stdin.write(buf)) await new Promise(res => this.ff.stdin.once('drain', res));
       this.cost.pipe += performance.now() - c2; this.cost.bytes += buf.length;
       if (this.count % 30 === 0) {
@@ -232,10 +247,13 @@ class Take {
       await lock.take();
       await evalIn(`__cap.pr(${WORLD_PR})`);
       this.tmp = path.join(WORK, this.name + '.encoding.mp4');
+      this.small = path.join(WORK, this.name + '.pictures.gray');       // every picture as it was taken, small and grey, for the check before encoding
+      if (KEEP_PICTURES) { this.keepDir = path.join(WORK, 'pictures', this.name); fs.rmSync(this.keepDir, { recursive: true, force: true }); fs.mkdirSync(this.keepDir, { recursive: true }); }
       this.ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', FMT === 'png' ? 'png' : 'mjpeg', '-i', '-',
-        '-vf', `scale=${W}:${H}:flags=lanczos+accurate_rnd+full_chroma_int${FMT === 'png' ? '' : ':in_color_matrix=bt601:in_range=pc'}:out_color_matrix=bt709:out_range=tv,format=yuv420p`,
-        '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-g', '30', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-        '-r', String(FPS), '-an', '-movflags', '+faststart', this.tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
+        '-filter_complex', `[0:v]split=2[big][small];[big]scale=${W}:${H}:flags=lanczos+accurate_rnd+full_chroma_int${FMT === 'png' ? '' : ':in_color_matrix=bt601:in_range=pc'}:out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[small]scale=${SMALL_W}:${SMALL_H}:flags=area,format=gray[g]`,
+        '-map', '[v]', ...X264, '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
+        '-r', String(FPS), '-an', '-movflags', '+faststart', this.tmp,
+        '-map', '[g]', '-fps_mode', 'passthrough', '-f', 'rawvideo', this.small], { stdio: ['pipe', 'inherit', 'inherit'] });
       this.ffDone = new Promise(res => this.ff.on('exit', code => res(code)));
       this.ff.stdin.on('error', () => {});
     } else if (this.mode === 'preview') {
@@ -308,49 +326,64 @@ function probe(file) {
   const s = j.streams[0];
   return { codec: s.codec_name, width: s.width, height: s.height, pix_fmt: s.pix_fmt, fps: s.r_frame_rate, frames: +s.nb_read_frames, color: s.color_space, seconds: +(+j.format.duration).toFixed(3), bytes: +j.format.size };
 }
-// every frame of the finished file, small and grey: how bright it is and how much it differs from the one before
+// ----- how steadily the pictures change -----
+// Every frame small and grey (320x180): how bright it is (mean) and how much it differs from the one before (diff[i]: frame i+1 against frame i).
+const SMALL_W = 320, SMALL_H = 180;
+class Series {
+  constructor() { this.size = SMALL_W * SMALL_H; this.have = Buffer.alloc(0); this.prev = null; this.mean = []; this.diff = []; }
+  add(d) {
+    const size = this.size;
+    this.have = this.have.length ? Buffer.concat([this.have, d]) : d;
+    while (this.have.length >= size) {
+      const f = this.have.subarray(0, size); this.have = this.have.subarray(size);
+      let s = 0, ds = 0; const prev = this.prev;
+      for (let i = 0; i < size; i++) s += f[i];
+      if (prev) { for (let i = 0; i < size; i++) ds += Math.abs(f[i] - prev[i]); this.diff.push(ds / size); }
+      this.mean.push(s / size);
+      this.prev = Buffer.from(f);
+    }
+  }
+}
+// key: the frames the encoder wrote whole (keyframes), when the series was read from a finished file
+function judge({ mean, diff }, key) {
+  const sorted = diff.slice().sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)] || 0;
+  const local = i => { const a = []; for (let k = Math.max(0, i - 4); k <= Math.min(diff.length - 1, i + 4); k++) if (k !== i) a.push(diff[k]); a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)] || 0; };
+  const side = (i, from, to) => { const a = []; for (let k = Math.max(0, i + from); k <= Math.min(diff.length - 1, i + to); k++) a.push(diff[k]); a.sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; };
+  let freezes = 0, jumps = 0, still = 0; const where = [];
+  diff.forEach((d, i) => {
+    const m = local(i);
+    if (d < 0.004) still++;                                                     // the picture did not change at all
+    const both = Math.min(side(i, -4, -1), side(i, 1, 4));                      // the usual change just before, and just after
+    const floor = key && key.has(i + 2) ? 0.15 : 0.08;                          // diff[i] is frame i+1 against frame i; frame i+2 a keyframe: see analyse()
+    if (both > floor && d < both * 0.3 && d < 0.03) { freezes++; where.push('freeze@' + (i + 1)); }   // steady change on both sides and one frame with next to none between: a repeated frame
+    if (m > 0.02 && d > m * 4 && d > 1.2) { jumps++; if (where.length < 12) where.push('jump@' + (i + 1)); }
+  });
+  return { frames: mean.length, black: mean.filter(m => m < 2.5).length, darkest: +Math.min(...mean).toFixed(1), brightest: +Math.max(...mean).toFixed(1),
+    change: { least: +(sorted[0] || 0).toFixed(3), middle: +med.toFixed(3), most: +(sorted[sorted.length - 1] || 0).toFixed(3) }, unchanged: still, freezes, jumps, where: where.slice(0, 12) };
+}
+// the finished file, read back frame by frame
 function analyse(file) {
-  // which frames the encoder wrote whole (keyframes, one in 30). The frame just before one is written as a near-copy of the
-  // frame before it, and the keyframe then carries the change: measured on game-draft, that frame shows 0.04 to 0.09 less
-  // change than its neighbours (once 0.16) and the keyframe 0.2 to 0.3 more, whatever the picture does. In a picture that
-  // stands almost still (change under 0.15) this looks like a frozen frame and is not one, so there the test asks for more.
+  // Which frames the encoder wrote whole (keyframes, one in 30). The frame just before one gets very few bytes (nothing after it
+  // is built on it), so the finest changes of that one frame are left out, and the keyframe then carries them: measured on
+  // game-draft, that frame shows 0.04 to 0.09 less change than its neighbours (once 0.16) and the keyframe 0.2 to 0.3 more,
+  // whatever the picture does. In a picture that stands almost still (change under 0.15) this looks like a frozen frame and is
+  // not one, so there the test asks for more. The pictures themselves are tested before encoding: see finish().
   const key = new Set();
   execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'frame=key_frame', '-of', 'csv=p=0', file], { encoding: 'utf8', maxBuffer: 1 << 26 })
     .split('\n').map(l => l.trim()).filter(Boolean).forEach((l, i) => { if (l[0] === '1') key.add(i); });
   return new Promise((res, rej) => {
-    const w = 320, h = 180, size = w * h;
-    const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
-    let have = Buffer.alloc(0), prev = null;
-    const mean = [], diff = [];
-    p.stdout.on('data', d => {
-      have = have.length ? Buffer.concat([have, d]) : d;
-      while (have.length >= size) {
-        const f = have.subarray(0, size); have = have.subarray(size);
-        let s = 0, ds = 0;
-        for (let i = 0; i < size; i++) s += f[i];
-        if (prev) { for (let i = 0; i < size; i++) ds += Math.abs(f[i] - prev[i]); diff.push(ds / size); }
-        mean.push(s / size);
-        prev = Buffer.from(f);
-      }
-    });
-    p.on('exit', code => {
-      if (code) return rej(new Error('ffmpeg could not read ' + file));
-      const sorted = diff.slice().sort((a, b) => a - b), med = sorted[Math.floor(sorted.length / 2)] || 0;
-      const local = i => { const a = []; for (let k = Math.max(0, i - 4); k <= Math.min(diff.length - 1, i + 4); k++) if (k !== i) a.push(diff[k]); a.sort((x, y) => x - y); return a[Math.floor(a.length / 2)] || 0; };
-      const side = (i, from, to) => { const a = []; for (let k = Math.max(0, i + from); k <= Math.min(diff.length - 1, i + to); k++) a.push(diff[k]); a.sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; };
-      let freezes = 0, jumps = 0, still = 0; const where = [];
-      diff.forEach((d, i) => {
-        const m = local(i);
-        if (d < 0.004) still++;                                                     // the picture did not change at all
-        const both = Math.min(side(i, -4, -1), side(i, 1, 4));                      // the usual change just before, and just after
-        const floor = key.has(i + 2) ? 0.15 : 0.08;                                 // diff[i] is frame i+1 against frame i; frame i+2 a keyframe: see above
-        if (both > floor && d < both * 0.3 && d < 0.03) { freezes++; where.push('freeze@' + (i + 1)); }   // steady change on both sides and one frame with next to none between: a repeated frame
-        if (m > 0.02 && d > m * 4 && d > 1.2) { jumps++; if (where.length < 12) where.push('jump@' + (i + 1)); }
-      });
-      res({ frames: mean.length, black: mean.filter(m => m < 2.5).length, darkest: +Math.min(...mean).toFixed(1), brightest: +Math.max(...mean).toFixed(1),
-        change: { least: +sorted[0].toFixed(3), middle: +med.toFixed(3), most: +sorted[sorted.length - 1].toFixed(3) }, unchanged: still, freezes, jumps, where: where.slice(0, 12) });
-    });
+    const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${SMALL_W}:${SMALL_H}:flags=area,format=gray`, '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
+    const se = new Series();
+    p.stdout.on('data', d => se.add(d));
+    p.on('exit', code => code ? rej(new Error('ffmpeg could not read ' + file)) : res(judge(se, key)));
   });
+}
+// the pictures as they were taken, before encoding (the small grey copy the encoder wrote beside the clip)
+function analysePictures(file) {
+  const se = new Series(), fd = fs.openSync(file, 'r'), buf = Buffer.alloc(se.size * 64);
+  for (let n; (n = fs.readSync(fd, buf, 0, buf.length, null)) > 0;) se.add(Buffer.from(buf.subarray(0, n)));
+  fs.closeSync(fd);
+  return { ...judge(se, null), series: se.diff.map(d => +d.toFixed(4)) };
 }
 function strip(file, out, frames) {
   const cells = Math.min(16, frames), idx = [...new Set(Array.from({ length: cells }, (_, k) => Math.round(k * (frames - 1) / Math.max(1, cells - 1))))];
@@ -371,6 +404,10 @@ async function finish(t) {
   const info = probe(mp4);
   strip(mp4, stripFile, info.frames);
   const a = await analyse(mp4);
+  // the pictures themselves, before encoding
+  const pre = analysePictures(t.small);
+  fs.writeFileSync(path.join(WORK, name + '.pictures-change.json'), JSON.stringify({ clip: name, about: 'How much each picture differed from the one before, as taken (before encoding), 0 to 255, small and grey; entry i is frame i+1 against frame i.', change: pre.series }));
+  fs.rmSync(t.small, { force: true });
   // the game's own count: it must have drawn exactly one frame, 1/60 s on, for every picture taken
   let drawnOk = true, dtOk = true;
   for (let i = 0; i < t.log.length; i++) {
@@ -401,14 +438,15 @@ async function finish(t) {
   } else fs.rmSync(path.join(CLIPS, name + '.events.json'), { force: true });
   const errs = [...new Set(pageErrors)];
   const meta = { name, order: shot.order || 999, group: shot.group || '', seconds: +(info.frames / FPS).toFixed(2), frames: info.frames, about: shot.about || '', caveat: shot.caveat || '', url: t.url, game_frames_per_picture: Math.max(...t.log.map(l => l[2])),
-    made: stamp(), took_s: Math.round((Date.now() - t.t0) / 1000), size: t.size.name, picture_format: FMT + ' ' + W * t.size.dpr + 'x' + H * t.size.dpr, ms_per_frame: { draw: Math.round(t.cost.step / t.count), screenshot: Math.round(t.cost.shot / t.count), hand_to_encoder: Math.round(t.cost.pipe / t.count), picture_megabytes: +(t.cost.bytes / t.count / 1e6).toFixed(1) }, video: info, files,
+    made: stamp(), took_s: Math.round((Date.now() - t.t0) / 1000), encoder: X264.join(' '), size: t.size.name, picture_format: FMT + ' ' + W * t.size.dpr + 'x' + H * t.size.dpr, ms_per_frame: { draw: Math.round(t.cost.step / t.count), screenshot: Math.round(t.cost.shot / t.count), hand_to_encoder: Math.round(t.cost.pipe / t.count), picture_megabytes: +(t.cost.bytes / t.count / 1e6).toFixed(1) }, video: info, files,
     checks: { pictures_taken: t.count, frames_in_file: info.frames, game_drew_one_frame_per_picture: drawnOk, game_time_step_exactly_one_sixtieth: dtOk, identical_pictures_in_a_row: t.dups,
-      black_frames: a.black, darkest: a.darkest, brightest: a.brightest, change_between_frames: a.change, frames_without_any_change: a.unchanged, freezes: a.freezes, jumps: a.jumps, where: a.where },
+      black_frames: a.black, darkest: a.darkest, brightest: a.brightest, change_between_frames: a.change, frames_without_any_change: a.unchanged, freezes: a.freezes, jumps: a.jumps, where: a.where,
+      before_encoding: { pictures: pre.frames, black: pre.black, change_between_pictures: pre.change, pictures_without_any_change: pre.unchanged, freezes: pre.freezes, jumps: pre.jumps, where: pre.where } },
     page_errors: errs };
-  meta.ok = info.frames === t.count && drawnOk && dtOk && t.dups === 0 && a.black === 0 && a.freezes === 0 && errs.length === 0 && info.width === W && info.height === H && info.pix_fmt === 'yuv420p';
+  meta.ok = info.frames === t.count && drawnOk && dtOk && t.dups === 0 && a.black === 0 && a.freezes === 0 && pre.frames === t.count && pre.black === 0 && pre.freezes === 0 && errs.length === 0 && info.width === W && info.height === H && info.pix_fmt === 'yuv420p';
   fs.writeFileSync(path.join(CLIPS, name + '.meta.json'), JSON.stringify(meta, null, 1));
   writeManifest();
-  say(`${name}: ${meta.seconds} s, ${info.frames} frames, ${(info.bytes / 1e6).toFixed(1)} MB; one game frame per picture: ${drawnOk && dtOk ? 'yes' : 'NO'}; identical in a row: ${t.dups}; black: ${a.black}; freezes: ${a.freezes}; jumps: ${a.jumps}; change least/middle/most ${a.change.least}/${a.change.middle}/${a.change.most}; a frame took ${meta.ms_per_frame.draw} ms to draw + ${meta.ms_per_frame.screenshot} ms to photograph + ${meta.ms_per_frame.hand_to_encoder} ms to hand on${errs.length ? '; PAGE ERRORS: ' + errs.join(' | ') : ''}`);
+  say(`${name}: ${meta.seconds} s, ${info.frames} frames, ${(info.bytes / 1e6).toFixed(1)} MB; one game frame per picture: ${drawnOk && dtOk ? 'yes' : 'NO'}; identical in a row: ${t.dups}; black: ${a.black}; freezes: ${a.freezes} in the file, ${pre.freezes} in the pictures before encoding; jumps: ${a.jumps}; change least/middle/most ${a.change.least}/${a.change.middle}/${a.change.most}; a frame took ${meta.ms_per_frame.draw} ms to draw + ${meta.ms_per_frame.screenshot} ms to photograph + ${meta.ms_per_frame.hand_to_encoder} ms to hand on${errs.length ? '; PAGE ERRORS: ' + errs.join(' | ') : ''}`);
   return meta;
 }
 
@@ -437,9 +475,10 @@ function writeManifest(shots) {
     '"Same twice": pictures byte-for-byte equal to the one before (a repeated frame). "Freezes": a frame that changes far less than its neighbours (a dropped frame shows like this). ' +
     '"Jumps": a frame that changes far more than its neighbours (a flash or a cut in the game does this; a camera move must have none). ' +
     '"Change": how much the picture differs from the frame before, on a scale of 0 to 255, least / middle / most.\n\n' +
-    '"Pictures taken": the size and kind of the pictures the clip was made from (see the top of this page).\n\n' +
-    '| Clip | Frames | Pictures taken | One game frame a picture | Same twice | Black | Freezes | Jumps | Change least / middle / most | Passed |\n|---|---|---|---|---|---|---|---|---|---|\n';
-  for (const m of metas) { const c = m.checks; out += `| ${m.name} | ${m.frames} | ${taken(m)} | ${c.game_drew_one_frame_per_picture && c.game_time_step_exactly_one_sixtieth ? (m.game_frames_per_picture > 1 ? 'yes, ' + m.game_frames_per_picture + ' a picture (time-lapse)' : 'yes') : '**no**'} | ${c.identical_pictures_in_a_row} | ${c.black_frames} | ${c.freezes} | ${c.jumps} | ${c.change_between_frames.least} / ${c.change_between_frames.middle} / ${c.change_between_frames.most} | ${m.ok ? 'yes' : '**no**'}${m.page_errors.length ? ' (page errors)' : ''} |\n`; }
+    '"Pictures taken": the size and kind of the pictures the clip was made from (see the top of this page). ' +
+    '"Frozen pictures before encoding": the frozen-frame test on the pictures as they were taken, before the encoder had them; the tool measures this since 04:40 on 26 December 2026, so clips made before say "not measured".\n\n' +
+    '| Clip | Frames | Pictures taken | One game frame a picture | Same twice | Black | Freezes | Frozen pictures before encoding | Jumps | Change least / middle / most | Passed |\n|---|---|---|---|---|---|---|---|---|---|---|\n';
+  for (const m of metas) { const c = m.checks; out += `| ${m.name} | ${m.frames} | ${taken(m)} | ${c.game_drew_one_frame_per_picture && c.game_time_step_exactly_one_sixtieth ? (m.game_frames_per_picture > 1 ? 'yes, ' + m.game_frames_per_picture + ' a picture (time-lapse)' : 'yes') : '**no**'} | ${c.identical_pictures_in_a_row} | ${c.black_frames} | ${c.freezes} | ${c.before_encoding ? c.before_encoding.freezes : 'not measured'} | ${c.jumps} | ${c.change_between_frames.least} / ${c.change_between_frames.middle} / ${c.change_between_frames.most} | ${m.ok ? 'yes' : '**no**'}${m.page_errors.length ? ' (page errors)' : ''} |\n`; }
   fs.writeFileSync(path.join(HERE, 'MANIFEST.md'), out);
 }
 
@@ -504,6 +543,7 @@ async function runShot(name, shot, mode, more) {
     if (!made) lock.release();          // a failed or stopped take gives the lock back at once
     if (t.ff && t.ff.exitCode == null) { try { t.ff.stdin.destroy(); t.ff.kill(); } catch (e) {} }
     if (t.tmp) fs.rmSync(t.tmp, { force: true });
+    if (t.small) fs.rmSync(t.small, { force: true });
     if (t.still) fs.rmSync(t.still, { force: true });
   }
 }
@@ -560,7 +600,7 @@ try {
     for (const n of names.length ? names : fs.readdirSync(CLIPS).filter(f => f.endsWith('.meta.json')).map(f => f.replace('.meta.json', ''))) {
       const a = await analyse(path.join(CLIPS, n + '.mp4')), mf = path.join(CLIPS, n + '.meta.json'), m = JSON.parse(fs.readFileSync(mf, 'utf8')), c = m.checks, info = probe(path.join(CLIPS, n + '.mp4'));
       Object.assign(c, { frames_in_file: info.frames, black_frames: a.black, darkest: a.darkest, brightest: a.brightest, change_between_frames: a.change, frames_without_any_change: a.unchanged, freezes: a.freezes, jumps: a.jumps, where: a.where });
-      m.ok = info.frames === c.pictures_taken && c.game_drew_one_frame_per_picture && c.game_time_step_exactly_one_sixtieth && c.identical_pictures_in_a_row === 0 && a.black === 0 && a.freezes === 0 && m.page_errors.length === 0 && info.width === W && info.height === H && info.pix_fmt === 'yuv420p';
+      m.ok = info.frames === c.pictures_taken && c.game_drew_one_frame_per_picture && c.game_time_step_exactly_one_sixtieth && c.identical_pictures_in_a_row === 0 && a.black === 0 && a.freezes === 0 && (!c.before_encoding || (c.before_encoding.pictures === c.pictures_taken && c.before_encoding.black === 0 && c.before_encoding.freezes === 0)) && m.page_errors.length === 0 && info.width === W && info.height === H && info.pix_fmt === 'yuv420p';
       fs.writeFileSync(mf, JSON.stringify(m, null, 1));
       console.log(n, m.ok ? 'passed' : 'FAILED', JSON.stringify(a));
     }
@@ -568,7 +608,9 @@ try {
   }
   else {
     const shots = await loadShots();
-    if (flag('list') || (!names.length && !flag('selftest'))) { for (const [n, s] of Object.entries(shots).sort((a, b) => (a[1].order || 999) - (b[1].order || 999))) console.log(n.padEnd(26) + String(s.seconds || '?').padStart(5) + ' s  ' + (fs.existsSync(path.join(CLIPS, n + '.mp4')) ? '[made] ' : '       ') + (s.about || '')); }
+    const made = n => fs.existsSync(path.join(CLIPS, n + '.mp4'));
+    if (flag('made')) for (const [n] of Object.entries(shots).sort((a, b) => (a[1].order || 999) - (b[1].order || 999))) if (made(n) && !names.includes(n)) names.push(n);
+    if (flag('list') || (!names.length && !flag('selftest'))) { for (const [n, s] of Object.entries(shots).sort((a, b) => (a[1].order || 999) - (b[1].order || 999))) if (!flag('made') || made(n)) console.log(n.padEnd(26) + String(s.seconds || '?').padStart(5) + ' s  ' + (fs.existsSync(path.join(CLIPS, n + '.mp4')) ? '[made] ' : '       ') + (s.about || '')); }
     else {
       await launch();
       if (flag('selftest')) { if (!(await selftest())) { failed++; say('SELF-TEST FAILED'); } else say('self-test passed'); }

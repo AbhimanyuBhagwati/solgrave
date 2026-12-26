@@ -43,6 +43,25 @@ a full-size preview into `tools/art3d/_preview/` when it runs; those are not kep
 
 ![The six summoned creatures, each in the colour of a house that could summon it](docs/figures/lineup-eidolons-in-house-colours.jpg)
 
+## Films
+
+Four short films about Solgrave. Each has a spoken story (a computer voice), the game's own music and sounds, and
+captions in the picture. A click on a picture downloads that film from the [release](../../releases/latest), where
+the captions are also kept as `.srt` files.
+
+![The four houses' Champions as the teaser shows them: Vael the Sunforged, Morrow the Mourners, Thorne the Reavers and Ilex the Wayfarers](docs/films/the-four-champions.jpg)
+
+(Four frames of the teaser: the game's own model files, path traced in Blender.)
+
+| | |
+|---|---|
+| [![The teaser: download the film](docs/films/teaser.jpg)](../../releases/latest/download/solgrave-teaser-16x9.mp4) | [![How to play: download the film](docs/films/how-to-play.jpg)](../../releases/latest/download/solgrave-how-to-play.mp4) |
+| **The teaser.** What Solgrave is and how it was made, in a little over a minute. There is also a [tall cut](../../releases/latest/download/solgrave-teaser-4x5.mp4) for phones. | **How to play.** The story, the draft, your move, a raid, Nightfall, and how you win. |
+| [![How it was made: download the film](docs/films/how-it-was-made.jpg)](../../releases/latest/download/solgrave-how-it-was-made.mp4) | [![The sound: download the film](docs/films/the-sound.jpg)](../../releases/latest/download/solgrave-the-sound.mp4) |
+| **How it was made.** The first flat version, the rules and the 500 games, a knight built from its script, the island, the music and the tests. | **The sound.** The five pieces of music and the 18 effects, each with its picture: a chapter of "How it was made" as a film of its own. |
+
+The scripts that made the films, and what was and was not checked in them, are in [`promo/`](promo/README.md).
+
 ## Open it
 
 Double-click **`Solgrave.app`** in this folder.
@@ -128,6 +147,8 @@ shows what it is.
 | `tools/art/`, `tools/audio/` | the scripts that made the card pictures, the sounds and the music |
 | `tools/serve.py`, `tools/launcher/` | the launcher's server, and how the app and its icon are built |
 | `tools/drive.mjs`, `test/` | the tests and the browser driver they use |
+| `docs/` | the pictures on this page (`screenshots/`, `figures/`, `scenery/`, `films/`), and [`sounds.md`](docs/sounds.md): every piece of music and every effect |
+| `promo/` | the scripts that made the films about Solgrave ([`promo/README.md`](promo/README.md)) |
 
 `assets/board/`, `assets/units/` and `assets/title.jpg` belong to the first, flat-board version of the game.
 The game no longer uses them; they were left in place.
@@ -228,7 +249,8 @@ Every line is from the last run of the checks on the finished models, with nothi
 ## Licence
 
 MIT: see [`LICENSE`](LICENSE). It covers everything in this repository that was made for Solgrave: the game's code,
-the Blender scripts, the models, the card pictures, the music and the sounds.
+the Blender scripts, the models, the card pictures, the music, the sounds, and the scripts of the films. The
+films themselves, kept in the release, are under the same licence.
 
 Two things here were made by others and keep their own licences: three.js in `vendor/three/` (MIT, text in
 `vendor/three/LICENSE`), and the fonts Cinzel and Cormorant Garamond in `assets/fonts/` (SIL Open Font License,

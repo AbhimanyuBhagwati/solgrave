@@ -131,6 +131,7 @@ def release():
 
 def clip_title(about):
     """The first few words of a clip's description: up to the first colon or full stop, else the first comma."""
+    about = re.sub(r'\s*\([^)]*\)', '', about)                 # asides in brackets are not part of a title
     cut = min((i for i in (about.find(':'), about.find('. ')) if i > 0), default=len(about))
     title = about[:cut].strip()
     if len(title) > 78 and ',' in title:
@@ -173,6 +174,21 @@ def clips():
         groups.setdefault(group, []).append(c)
     # the game itself first
     return dict(sorted(groups.items(), key=lambda kv: 0 if kv[0] == 'the game with its panels' else 1))
+
+
+def working_files():
+    """How much room the films' working files take (frames, voices, mixes): they can go once the films are liked."""
+    total, parts = 0, []
+    for d in sorted((ROOT / 'promo').glob('*/build')) + sorted((ROOT / 'promo').glob('*/_work')):
+        r = run(['du', '-sk', str(d)])
+        try:
+            kb = int(r.stdout.split()[0])
+        except (ValueError, IndexError):
+            continue
+        total += kb
+        if kb > 200_000:
+            parts.append(f'{d.relative_to(ROOT)} {kb / 1e6:.1f} GB')
+    return total / 1e6, parts
 
 
 def font(name):
@@ -269,9 +285,17 @@ def build():
 <h2>Short clips of the game</h2>
 <p class="lead">{n_clips} clips without sound, 1920×1080, 60 pictures a second, filmed from the real game for the
 films; each can be a post of its own. They are in the folder <b>clips</b> beside this page.</p>
-<p class="lead">The clips of the game with its panels are real games, every move made by a real click. The others
-are the same world and figures, set out for the picture, with the camera placed closer than the game's own views.</p>
+<p class="lead">The clips of the game with its panels are real games in which every move of the player is a real
+click. “A whole game” is a game the computer plays by itself, shown ten times faster. The others are the same world
+and figures, set out for the picture, with the camera placed closer than the game's own views.</p>
 {clip_html}''' if n_clips else '')
+    gb, parts = working_files()
+    housekeeping = (f'''
+<h2>Room on the disk</h2>
+<p>The films' working files (every rendered picture, the voice takes, the sound mixes) take about <b>{gb:.0f} GB</b>
+in the project folder: {e("; ".join(parts))}. They are kept so that a small change to a film needs only a short
+render. Once you are happy with the films they can go; the scripts make them again. The easiest way: tell Claude
+<q>delete the working files of the Solgrave films</q>. They are not on GitHub.</p>''' if gb >= 1 else '')
     banner = ''
     if drafts:
         banner += ('<p class="banner">Some films below are <b>first drafts</b>: complete from start to end, '
@@ -290,7 +314,7 @@ are the same world and figures, set out for the picture, with the camera placed 
                     '<q>open source on GitHub</q>.</li>' if private else ''),
         CHECKED=''.join(f'<li>{e(x)}</li>' for x in checked.get('checked', [])) or '<li>Nothing is listed yet.</li>',
         NOT_CHECKED=''.join(f'<li>{e(x)}</li>' for x in checked.get('not_checked', [])) or '<li>Nothing is listed yet.</li>',
-        CLIPS=clips_section,
+        CLIPS=clips_section, HOUSEKEEPING=housekeeping,
         BUILT=subprocess.run(['date', '+%-d %B %Y, %H:%M'], capture_output=True, text=True).stdout.strip(),
     ).items():
         page = page.replace('%%' + k + '%%', v)
@@ -428,6 +452,8 @@ are in the folder <b>pictures</b> beside this page.</p>
   <div><h3>Checked</h3><ul>%%CHECKED%%</ul></div>
   <div><h3>Not checked</h3><ul>%%NOT_CHECKED%%</ul></div>
 </div>
+
+%%HOUSEKEEPING%%
 
 <footer>This page was built on %%BUILT%% from the files in this folder. To build it again:
 <code>python3 ~/Projects/Solgrave/promo/startpage.py --open</code></footer>

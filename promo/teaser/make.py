@@ -42,8 +42,11 @@ PROMO = pathlib.Path(film.ROOT) / 'promo'
 LOCK, LOG = PROMO / 'render.lock', PROMO / 'progress.log'
 MOVIES = pathlib.Path.home() / 'Movies' / 'Solgrave'
 ME = 'teaser'
-PART = 440               # seconds of path tracing inside one hold of the lock (the brief: ten minutes or less)
+PART = 560               # seconds of path tracing inside one hold of the lock (the brief: ten minutes or less)
 GAP = 75                 # seconds the lock is left alone after it is given back (the brief, "Added at 03:28": at least 60)
+GAP_ALONE = 20           # … while no other maker is in the queue (the producer, 26 Dec 05:06: the other films' renders
+                         # are finished; 20 s still lets in a maker who tries every 10 s). See gap().
+SLOW = {'person': 6., 'tests': 6., 'end': 4.5}        # seconds a picture at least, for shots known to take longer
 PACE = {'draft': 1.6, 'still': 3., 'full': 3.3}       # seconds a picture, a first guess; measured as it goes
 NAMES = {'wide': '16x9', 'feed': '4x5'}
 
@@ -67,6 +70,7 @@ def even(v):
 # ── the lock everyone shares ─────────────────────────────────────────────────
 GIVEN_BACK = BUILD / 'lock-given-back'       # its date: when this film last gave the lock back
 HOLDER = BUILD / 'lock-holder'               # the process of this film that holds the lock
+OTHERS = BUILD / 'lock-others'               # its date: when this film last had to wait for another maker
 
 
 def alive(pid):
@@ -77,11 +81,29 @@ def alive(pid):
         return False
 
 
+def gap():
+    """Seconds to leave the lock alone after giving it back: the short gap only while nobody else wants the lock.
+    Somebody does if this film had to wait for the lock in the last 20 minutes, or if another maker has written
+    in the shared log in that time that it is waiting for it."""
+    now = time.time()
+    if OTHERS.exists() and now - OTHERS.stat().st_mtime < 20 * 60:
+        return GAP
+    try:
+        recent = open(LOG, errors='replace').read().splitlines()[-40:]
+    except OSError:
+        return GAP
+    for ln in recent:
+        m = re.match(r'(\d{4}-\d\d-\d\d \d\d:\d\d) ([\w-]+):(.*)', ln)
+        if m and m[2] != ME and 'lock' in m[3] and 'wait' in m[3].lower() and now - time.mktime(time.strptime(m[1], '%Y-%m-%d %H:%M')) < 20 * 60:
+            return GAP
+    return GAP_ALONE
+
+
 def take():
-    """Takes promo/render.lock, waiting for whoever holds it; never sooner than GAP seconds after this film gave
+    """Takes promo/render.lock, waiting for whoever holds it; never sooner than gap() seconds after this film gave
     it back, so that the others get their turn."""
     if GIVEN_BACK.exists():
-        rest = GAP - (time.time() - GIVEN_BACK.stat().st_mtime)
+        rest = gap() - (time.time() - GIVEN_BACK.stat().st_mtime)
         if rest > 0:
             print('  leaving the render lock to the others for %d s more' % rest, flush=True)
             time.sleep(rest)
@@ -109,6 +131,8 @@ def take():
                 continue
             if waited % 120 == 0:
                 print('  waiting for the render lock (held by "%s")' % who, flush=True)
+            if who != ME:
+                OTHERS.write_text(who + '\n')                # another maker is rendering: the longer gap again
             if waited > 15 * 60 and not told:
                 note('has waited more than 15 minutes for the render lock (held by "%s")' % who)
                 told = True
@@ -313,7 +337,7 @@ def render(quality, keep=False):
             began = time.time()
             while todo and time.time() - began < PART - 2 * pace:
                 shot, kind, miss = todo[0]
-                room = max(3, int((PART - (time.time() - began) - 6) / pace))
+                room = max(3, int((PART - (time.time() - began) - 6) / max(pace, SLOW.get(shot, 0.))))
                 a, b = miss[0], miss[min(room, len(miss)) - 1]
                 t0 = time.time()
                 print('  %s %s%s %d-%d' % (time.strftime('%H:%M'), shot, ' ' + kind if kind else '', a, b), flush=True)
@@ -358,16 +382,17 @@ def film_name(cut, quality):
 
 
 def edit(quality, wav):
-    outs = []
+    """Both cuts at once, each in five parts side by side (ten programs: the edit is sums on the processor)."""
     pieces = BUILD / 'pieces'
     pieces.mkdir(exist_ok=True)
-    parts = 4
+    parts = 5
+    files = {cut: [HERE / pieces / ('%s-%d.mp4' % (cut, i)) for i in range(parts)] for cut in film.CUTS}
+    ft.farm('edit.py', [[cut, quality, i, parts, f] for cut in film.CUTS for i, f in enumerate(files[cut])], BUILD / 'log')
+    outs = []
     for cut in film.CUTS:
         name = film_name(cut, quality)
-        files = [HERE / pieces / ('%s-%d.mp4' % (cut, i)) for i in range(parts)]
-        ft.farm('edit.py', [[cut, quality, i, parts, f] for i, f in enumerate(files)], BUILD / 'log')
         listing = pieces / ('%s.txt' % cut)
-        listing.write_text(''.join("file '%s'\n" % f for f in files))
+        listing.write_text(''.join("file '%s'\n" % f for f in files[cut]))
         # the colour labels are written here: given to the encoder (ft.TAGS) only the matrix reached the file with
         # this ffmpeg, and a player that is not told the rest may show the film a little lighter
         ft.ffmpeg('-f', 'concat', '-safe', 0, '-i', listing, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',

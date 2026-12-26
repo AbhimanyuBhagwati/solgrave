@@ -4,6 +4,9 @@
 Each is one frame of the finished film, with the film's name, its measured length and a play mark, drawn by a hidden
 Chrome at 1280x720. A film that is not in ~/Movies/Solgrave yet is left out.
 
+It also makes docs/films/the-four-champions.jpg: four frames of the tall teaser side by side, one for each house's
+Champion (the game's own model files, path traced in Blender for the teaser).
+
     python3 promo/posters.py            make them all
     python3 promo/posters.py --list     only say what it would make
 
@@ -28,6 +31,9 @@ POSTERS = [
     ('Solgrave - how it was made.mp4', 'how-it-was-made.jpg', 'HOW IT WAS MADE', 62.0),
     ('Solgrave - the sound.mp4', 'the-sound.jpg', 'THE SOUND', 16.5),
 ]
+
+# the tall teaser, and the second at which each house's Champion stands with its name
+CHAMPIONS = ('Solgrave - teaser (4x5).mp4', 'the-four-champions.jpg', (9.6, 12.6, 15.6, 18.6))
 
 PAGE = '''<!DOCTYPE html><meta charset="utf-8">
 <style>
@@ -81,6 +87,23 @@ def make(film, name, title, at, work):
     return OUT / name
 
 
+def champions(film, name, times, work):
+    """Four frames of the tall teaser side by side, 2560 wide."""
+    frames = []
+    for i, at in enumerate(times):
+        frame = work / ('champion-%d.png' % i)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(at), '-i', str(film), '-frames:v', '1',
+                        str(frame)], check=True)
+        frames.append(frame)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+    for frame in frames:
+        cmd += ['-i', str(frame)]
+    OUT.mkdir(parents=True, exist_ok=True)
+    subprocess.run(cmd + ['-filter_complex', 'hstack=%d,scale=2560:-2:flags=lanczos' % len(frames), '-q:v', '3',
+                          str(OUT / name)], check=True)
+    return OUT / name
+
+
 if __name__ == '__main__':
     for file, name, title, at in POSTERS:
         film = FILMS_DIR / file
@@ -92,4 +115,14 @@ if __name__ == '__main__':
             continue
         with tempfile.TemporaryDirectory() as work:
             out = make(film, name, title, at, Path(work))
+        print('%s: %d kB' % (out.relative_to(ROOT), out.stat().st_size // 1000))
+    file, name, times = CHAMPIONS
+    film = FILMS_DIR / file
+    if not film.exists():
+        print('not there yet: %s' % file)
+    elif '--list' in sys.argv:
+        print('%s -> docs/films/%s (frames at %s s)' % (file, name, ', '.join('%g' % t for t in times)))
+    else:
+        with tempfile.TemporaryDirectory() as work:
+            out = champions(film, name, times, Path(work))
         print('%s: %d kB' % (out.relative_to(ROOT), out.stat().st_size // 1000))

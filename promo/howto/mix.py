@@ -74,7 +74,9 @@ def main():
     m, ref = music()
     x = m * under(voice, DUCK) + effects(ref) * under(voice, 5.) + voice
     x = master(x)
-    x[:, -int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR)) ** 1.5       # the film ends in silence
+    a, b = int((END - 1.5) * SR), int((END - .1) * SR)                      # the film ends in silence, just before its last picture
+    x[:, a:b] *= np.linspace(1, 0, b - a) ** 1.5
+    x[:, b:] = 0
     save(args[0], x)
     print('  sound: %.1f s, voice %d lines' % (x.shape[1] / SR, len(D['said'])))
 
