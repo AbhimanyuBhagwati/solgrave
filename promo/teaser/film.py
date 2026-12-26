@@ -39,7 +39,7 @@ SHOTS = [
     ('raid', 120, 'plate', 0, 'a raid in the game: the charge and the blows'),
     ('nightfall', 48, 'plate', 0, 'the real game: the word NIGHTFALL over the island'),
     ('swallow', 120, 'plate', 0, 'close: the dark takes a province, the land falls away with the pieces on it'),
-    ('turn', 192, 'words', 24, 'black: everything you just saw was made from scratch, in one evening; then what that means'),
+    ('turn', 192, 'words', 24, 'black: everything in this game was made from scratch, in one evening; then what that means'),
     ('figures', 96, 'cycles', 0, 'a figure turning: its triangles, its clay, its paint; its script behind it'),
     ('sound', 96, 'cycles', 0, 'the music as it plays, as bars of its own frequencies; the synthesis script behind'),
     ('tests', 96, 'cycles', 0, 'the real output of the rules test on a glass panel'),
@@ -81,11 +81,11 @@ CARDS = [
     ('house', 'ilex', .12, 2.85, ['Ilex', 'The Wayfarers', 'ilex']),
     ('creature', 'hound', .15, 3.15, ['Eidolon', 'Cinder Hound', 'vael', 'top']),      # 16:9: above its head, which fills the lower left
     ('creature', 'wyrm', .15, 3.15, ['Eidolon', 'Pyre Wyrm', 'thorne']),
-    # one line after another, each as it is spoken (the voice begins 'was' 1.40 s and 'in one evening' about 3.0 s
+    # one line after another, each as it is spoken (the voice begins 'was' 1.57 s and 'in one evening' 3.17 s
     # into its line); then, while nobody speaks, the small print in two rows
-    ('turn', 'turn', 0., 7.9, ['Everything you just saw', 'was made from scratch,', 'in one evening.',
+    ('turn', 'turn', 0., 7.9, ['Everything in this game', 'was made from scratch,', 'in one evening.',
                                'Every model, picture and sound was made for it.', 'Only a 3D library and two fonts came from elsewhere.'],
-     {'beats': (.45, 1.85, 3.5, 4.3, 5.1), 'main': 3}),
+     {'beats': (.45, 2.0, 3.55, 4.3, 5.1), 'main': 3}),
     ('proof', 'figures', .15, 3.85, ['14 figures', 'Each one built by a Blender script.', 'None sculpted by hand.']),
     ('proof', 'sound', .15, 3.85, ['23 sounds', 'Five pieces of music, 18 effects.', 'No samples.']),
     ('proof', 'tests', .15, 3.85, ['500 whole games', 'played by the computer', 'to check the rules']),
@@ -107,7 +107,7 @@ VOICE = [
     ('summon', .25, 'They summon great creatures.'),
     ('raid', .35, 'They raid.'),
     ('nightfall', .25, 'And at every nightfall, the dark swallows a province, for good.'),      # 'the dark' falls on the cut to the province
-    ('turn', .55, 'Everything you just saw was made from scratch, in one evening.', False),
+    ('turn', .55, 'Everything in this game was made from scratch, in one evening.', False),
     ('figures', .2, 'Every figure was sculpted by a Blender script.'),
     ('sound', .2, 'Every sound was computed from sines and noise.'),
     ('tests', .15, 'The rules are checked by playing five hundred whole games.'),

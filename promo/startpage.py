@@ -303,6 +303,11 @@ render. Once you are happy with the films they can go; the scripts make them aga
 ({sum(f.stat().st_size for f in old_drafts) / 1e6:.0f} MB) and the sheets of still frames that were looked at. The
 drafts are older than the films above and some of their words were changed afterwards, so do not post them. They
 can go as well.</p>'''
+    old_words = sorted((OUT / 'drafts').glob('*old wording*.mp4')) if (OUT / 'drafts').is_dir() else []
+    if old_words:
+        housekeeping += f'''
+<p>It also holds the teaser as it was before one spoken line was corrected ({len(old_words)} files,
+{sum(f.stat().st_size for f in old_words) / 1e6:.0f} MB), in case you want the old words back.</p>'''
     banner = ''
     if drafts:
         banner += ('<p class="banner">Some films below are <b>first drafts</b>: complete from start to end, '
