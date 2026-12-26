@@ -310,6 +310,13 @@ function probe(file) {
 }
 // every frame of the finished file, small and grey: how bright it is and how much it differs from the one before
 function analyse(file) {
+  // which frames the encoder wrote whole (keyframes, one in 30). The frame just before one is written as a near-copy of the
+  // frame before it, and the keyframe then carries the change: measured on game-draft, that frame shows 0.04 to 0.09 less
+  // change than its neighbours (once 0.16) and the keyframe 0.2 to 0.3 more, whatever the picture does. In a picture that
+  // stands almost still (change under 0.15) this looks like a frozen frame and is not one, so there the test asks for more.
+  const key = new Set();
+  execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'frame=key_frame', '-of', 'csv=p=0', file], { encoding: 'utf8', maxBuffer: 1 << 26 })
+    .split('\n').map(l => l.trim()).filter(Boolean).forEach((l, i) => { if (l[0] === '1') key.add(i); });
   return new Promise((res, rej) => {
     const w = 320, h = 180, size = w * h;
     const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-f', 'rawvideo', '-'], { stdio: ['ignore', 'pipe', 'inherit'] });
@@ -336,7 +343,8 @@ function analyse(file) {
         const m = local(i);
         if (d < 0.004) still++;                                                     // the picture did not change at all
         const both = Math.min(side(i, -4, -1), side(i, 1, 4));                      // the usual change just before, and just after
-        if (both > 0.08 && d < both * 0.3 && d < 0.03) { freezes++; where.push('freeze@' + (i + 1)); }   // steady change on both sides and one frame with next to none between: a repeated frame
+        const floor = key.has(i + 2) ? 0.15 : 0.08;                                 // diff[i] is frame i+1 against frame i; frame i+2 a keyframe: see above
+        if (both > floor && d < both * 0.3 && d < 0.03) { freezes++; where.push('freeze@' + (i + 1)); }   // steady change on both sides and one frame with next to none between: a repeated frame
         if (m > 0.02 && d > m * 4 && d > 1.2) { jumps++; if (where.length < 12) where.push('jump@' + (i + 1)); }
       });
       res({ frames: mean.length, black: mean.filter(m => m < 2.5).length, darkest: +Math.min(...mean).toFixed(1), brightest: +Math.max(...mean).toFixed(1),

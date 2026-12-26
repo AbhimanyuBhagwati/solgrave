@@ -32,7 +32,7 @@ const creature = (order, name, str, id, h, o = {}) => ({
   order, group: G3, seconds: 7, still: 3.5,
   url: 'world.html?age=0&pieces=0',
   about: `The ${name}, close: the creature a Rite summons (strength ${str}), in the colour of House ${HOUSES[id].split(' ')[0]}, standing and breathing among the crystals of Glasswaste as the camera rises slowly in front of it${o.far ? ', between two of the Sunwell\'s gold posts' : ''}.`,
-  caveat: CAM,
+  caveat: CAM + ' The coloured wedges at the front of its base are the game\'s own: where a rock stands in front of a piece, the game shows the hidden part through it in the house\'s colour.' + (o.far ? ' The glow at the left edge is the Sunwell\'s pillar of light.' : ''),
   async run(t) {
     await t.eval(`${CLEAN} ${STAGE} summon('${id}', ${JSON.stringify(name)}, ${str}, 'glasswaste', 1); DEV.sync(); 1`);
     await t.run(3);

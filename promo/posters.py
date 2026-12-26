@@ -26,6 +26,7 @@ POSTERS = [
     ('Solgrave - teaser (16x9).mp4', 'teaser.jpg', 'THE TEASER', 9.0),
     ('Solgrave - how to play.mp4', 'how-to-play.jpg', 'HOW TO PLAY', 30.0),
     ('Solgrave - how it was made.mp4', 'how-it-was-made.jpg', 'HOW IT WAS MADE', 62.0),
+    ('Solgrave - the sound.mp4', 'the-sound.jpg', 'THE SOUND', 16.5),
 ]
 
 PAGE = '''<!DOCTYPE html><meta charset="utf-8">

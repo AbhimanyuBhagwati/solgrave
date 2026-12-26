@@ -1,5 +1,5 @@
 {
-"end": 203.63599999999997,
+"end": 204.47599999999997,
 "name": "Solgrave - how to play",
 "events": [],
 "captions": [
@@ -130,128 +130,128 @@
 ""
 ],
 [
-101.806,
-104.666,
+101.406,
+104.266,
 "Or pass: you are out until Nightfall.",
 ""
 ],
 [
-106.516,
-110.396,
+106.116,
+109.996,
 "In a raid, every house with pieces in the province fights.",
 ""
 ],
 [
-110.666,
-113.846,
+110.096,
+113.276,
 "Each may commit one Clash card, face down.",
 ""
 ],
 [
-113.982,
-119.962,
+113.376,
+119.356,
 "The highest total strength wins the province's prize, and Light equal to its Renown.",
 ""
 ],
 [
-120.416,
-123.303,
+119.456,
+122.343,
 "All losing pieces go to the Pyre.",
 ""
 ],
 [
-123.553,
-126.473,
+122.593,
+125.513,
 "A tie for first destroys everyone.",
 ""
 ],
 [
-126.723,
-130.003,
+125.763,
+129.043,
 "Each province can be raided once per Dusk.",
 ""
 ],
 [
-131.853,
-134.343,
+130.893,
+133.383,
 "Flame: what you can spend each Dusk.",
 ""
 ],
 [
-134.443,
-137.138,
+133.483,
+136.178,
 "Renown: Light for each raid you win.",
 ""
 ],
 [
-137.238,
-140.308,
+136.278,
+139.348,
 "Host: how many pieces you may have on the map.",
 ""
 ],
 [
-140.528,
-143.988,
+139.568,
+143.028,
 "Raise them with raid prizes and kept vows.",
 ""
 ],
 [
-144.238,
-148.258,
+143.278,
+147.298,
 "At the end, high tracks pay 4, 9 or 15 Light.",
 ""
 ],
 [
-150.108,
-153.398,
+149.148,
+152.438,
 "When all have passed, Nightfall. Vows are checked.",
 ""
 ],
 [
-153.498,
-156.958,
+152.538,
+155.998,
 "Then the Umbra swallows the doomed province, for good.",
 ""
 ],
 [
-157.558,
-163.718,
+156.098,
+162.258,
 "Every piece there is taken, and its house gains 2, 3 or 4 Light per piece, by Dusk.",
 ""
 ],
 [
-163.818,
-169.201,
+162.358,
+167.741,
 "Every piece on the Pyre then earns 1 Light, and returns to its reserve.",
 ""
 ],
 [
-169.451,
-172.295,
+167.991,
+170.835,
 "Every Nightfall, the map grows smaller.",
 ""
 ],
 [
-172.79,
-178.85,
+171.33,
+177.39,
 "But never by surprise. The game always shows which province is doomed, and which is next.",
 ""
 ],
 [
-180.7,
-185.44,
+179.24,
+183.98,
 "After the third Nightfall, the house with the most Light wins the game.",
 ""
 ],
 [
-185.64,
-191.31,
+184.18,
+189.85,
 "To look around: drag to move, scroll to zoom, right-drag or Shift-drag to turn.",
 ""
 ],
 [
-191.807,
-195.376,
+192.647,
+196.216,
 "Press M to muster, R to march, and A to raid.",
 ""
 ]
@@ -342,91 +342,91 @@
 "Raid: it is free. Pick an unraided province where you have a piece."
 ],
 [
-101.866,
+101.466,
 "Or pass: you are out until Nightfall."
 ],
 [
-106.576,
+106.176,
 "In a raid, every house with pieces in the province fights."
 ],
 [
-110.726,
+110.156,
 "Each may commit one Clash card, face down."
 ],
 [
-114.042,
+113.436,
 "The highest total strength wins the province's prize, and Light equal to its Renown."
 ],
 [
-120.476,
+119.516,
 "All losing pieces go to the Pyre."
 ],
 [
-123.613,
+122.653,
 "A tie for first destroys everyone."
 ],
 [
-126.783,
+125.823,
 "Each province can be raided once per Dusk."
 ],
 [
-131.913,
+130.953,
 "Flame: what you can spend each Dusk."
 ],
 [
-134.503,
+133.543,
 "Renown: Light for each raid you win."
 ],
 [
-137.298,
+136.338,
 "Host: how many pieces you may have on the map."
 ],
 [
-140.588,
+139.628,
 "Raise them with raid prizes and kept vows."
 ],
 [
-144.298,
+143.338,
 "At the end, high tracks pay {4, 9 or 15|four, nine or fifteen} Light."
 ],
 [
-150.168,
+149.208,
 "When all have passed, Nightfall. Vows are checked."
 ],
 [
-153.558,
+152.598,
 "Then the Umbra swallows the doomed province, for good."
 ],
 [
-157.618,
+156.158,
 "Every piece there is taken, and its house gains {2, 3 or 4|two, three or four} Light per piece, by Dusk."
 ],
 [
-163.878,
+162.418,
 "Every piece on the Pyre then earns {1|one} Light, and returns to its reserve."
 ],
 [
-169.511,
+168.051,
 "Every Nightfall, the map grows smaller."
 ],
 [
-172.85,
+171.39,
 "But never by surprise. The game always shows which province is doomed, and which is next."
 ],
 [
-180.76,
+179.3,
 "After the third Nightfall, the house with the most Light wins the game."
 ],
 [
-185.7,
+184.24,
 "To look around: drag to move, scroll to zoom, right-drag or Shift-drag to turn."
 ],
 [
-191.867,
+192.707,
 "Press M to muster, R to march, and A to raid."
 ],
 [
-196.836,
+197.676,
 "Solgrave. Get it on GitHub, and play it in your browser."
 ]
 ]

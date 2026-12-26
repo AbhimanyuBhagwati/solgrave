@@ -3,11 +3,11 @@
 
     python3 film.py rough      a first look: half size, 3 pictures a second, under two minutes of the graphics chip, so without the lock
     python3 film.py draft      half size -> ~/Movies/Solgrave/drafts/howto-draft.mp4 and howto-draft-sheet.jpg
-    python3 film.py film       1920x1080 -> ~/Movies/Solgrave/Solgrave - how to play.mp4 and .srt
+    python3 film.py film       1920x1080, 30 pictures a second -> ~/Movies/Solgrave/Solgrave - how to play.mp4 and .srt
     python3 film.py sound      only the sound -> build/sound.wav
     python3 film.py status     how far the frames are
 
-    STEP=4 (draft: every 4th frame, 15 pictures a second) or STEP=1 (film: 60 a second; 2 gives 30) can be set.
+    STEP=4 (draft: every 4th frame, 15 pictures a second) and STEP=2 (film: 30 a second; 1 gives 60) can be changed.
 
 One Blender at a time, and only while this film holds promo/render.lock (promo/BRIEF.md): a turn lasts at most TURN
 seconds, then the lock goes back and is left free for at least a minute. A stopped run goes on where it stopped.
@@ -124,26 +124,38 @@ def sound():
     return BUILD / 'sound.wav'
 
 
-def frames(base, wanted, step, percent, samples, lock=True):
+def frames(base, wanted, step, percent, samples, lock=True, final_log=False):
     """Renders what is missing, one turn with the lock after another."""
     os.makedirs(base / 'frames', exist_ok=True)
     if not lock:                                             # a light job (well under two minutes of the graphics chip): BRIEF.md asks no lock for it
         log = ft.farm('tour.py', [['render', wanted[0], wanted[-1], step, base / 'frames', percent]], BUILD / 'log', {'SAMPLES': str(samples)})
         return
     status = HERE / '_work' / 'render-status.txt'
+    have = lambda: len(wanted) - len([n for n in wanted if not (base / 'frames' / ('f%05d.png' % n)).exists()])
+    told = [not final_log]
     while True:
         todo = ft.missing(base / 'frames', wanted)
         if not todo:
             return
         take()
+        first = None
         log = open(BUILD / 'log' / ('render-%s.txt' % base.name), 'a')
         p = sp.Popen(ft.command('tour.py', ['render', todo[0], wanted[-1], step, base / 'frames', percent]), stdin=sp.DEVNULL, stdout=log,
                      stderr=sp.STDOUT, env={**os.environ, 'SAMPLES': str(samples)})
         try:
             while p.poll() is None:
                 time.sleep(3)
-                done = len(wanted) - len([n for n in wanted if not (base / 'frames' / ('f%05d.png' % n)).exists()])
-                status.write_text('%s %s: %d of %d frames (%d %%)\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), base.name, done, len(wanted), 100 * done // len(wanted)))
+                done = have()
+                if first is None and done > len(wanted) - len(todo):
+                    first = (time.time(), done)
+                per = (time.time() - first[0]) / max(1, done - first[1]) if first and done > first[1] else 0
+                status.write_text('%s %s: %d of %d pictures (%d %%)%s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), base.name, done, len(wanted), 100 * done // len(wanted),
+                                  ', %.2f s a picture, about %d minutes of rendering left' % (per, per * (len(wanted) - done) / 60 + 1) if per else ''))
+                if not told[0] and first and time.time() - first[0] > 40 and done > first[1]:
+                    told[0] = True
+                    progress_line('full-quality render started: 1920x1080, %g pictures a second, %d samples, no motion blur. Measured %.2f s a picture; %d pictures '
+                                  'still to make, so about %d minutes of rendering, in turns of at most %.1f minutes with the render lock (a minute free between turns). '
+                                  'How far it is: promo/howto/_work/render-status.txt' % (60 / step, samples, per, len(wanted) - done, per * (len(wanted) - done) / 60 + 1, TURN / 60))
                 if time.time() - holding[0] > TURN:
                     say('this turn with the render lock is over: %d of %d frames' % (done, len(wanted)))
                     p.terminate()
@@ -174,7 +186,7 @@ def film(final, rough=False):
     ft.awake()
     d = build()
     last = round(d['end'] * 60) + 1
-    step = int(os.environ.get('STEP', 1 if final else 20 if rough else 4))
+    step = int(os.environ.get('STEP', 2 if final else 20 if rough else 4))
     percent, samples = (100, int(os.environ.get('SAMPLES', 16))) if final else (50, 8)
     base = BUILD / ('film' if final else 'rough' if rough else 'draft')
     now = stamp('%d %d %d' % (step, percent, samples))
@@ -187,7 +199,7 @@ def film(final, rough=False):
         shutil.copy(BUILD / 'film.json', base / 'film.json')
     wanted = list(range(1, last + 1, step))
     say('%d of %d frames to make (%d x %d, %g pictures a second)' % (len(ft.missing(base / 'frames', wanted)), len(wanted), 1920 * percent // 100, 1080 * percent // 100, 60 / step))
-    frames(base, wanted, step, percent, samples, lock=not rough)
+    frames(base, wanted, step, percent, samples, lock=not rough, final_log=final)
     files = {ft.number(p): p for p in (base / 'frames').glob('*.png')}
     in_a_row([files[n] for n in wanted], base / 'row')
     os.environ['FILM_JSON'] = str((base / 'film.json').resolve())      # the lines and sounds as they were when these frames began
@@ -196,12 +208,12 @@ def film(final, rough=False):
     srt = out.with_suffix('.srt') if final else BUILD / 'howto-draft.srt'
     sp.run([sys.executable, 'subs.py', BUILD / 'chapters.txt', srt], check=True)
     work = BUILD / ('film.mp4' if final else 'draft.mp4')
-    ft.join(base / 'row/f%05d.png', '60/%d' % step, sound(), work, chapters=BUILD / 'chapters.txt', crf=16 if final else 22)
+    ft.join(base / 'row/f%05d.png', '60/%d' % step, sound(), work, chapters=BUILD / 'chapters.txt', crf=17 if final else 22)
     shutil.copy(work, out)
     say('%s, made in %s' % (out, ft.clock(time.time() - began)))
     wrong = ft.check(out)
-    sheet = out.with_name('howto-draft-sheet.jpg') if not final else BUILD / 'film-sheet.jpg'
-    ft.sheet(sheet, [out], 30, 6, 480)
+    sheet = out.with_name('howto-draft-sheet.jpg') if not final else MOVIES / 'drafts' / 'howto-final-sheet.jpg'
+    ft.sheet(sheet, [out], 36 if final else 30, 6, 480)
     say(str(sheet))
     return out, wrong
 

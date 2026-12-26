@@ -38,3 +38,14 @@
 2026-12-26 04:15 teaser: full quality started: 1,058 path-traced pictures at 1920 x 1350, then the edit of both shapes. Measured time for one picture: 13.3 s at the first settings (192 samples, denoiser on the processor: 5 hours in all), 3.5 s on a figure shot and 5.0 s on the desk shot at 48 samples with the denoiser on the graphics chip. Chosen to fit the hour asked for: 64 samples, denoiser on the chip, no motion blur (128 samples for the wall of lights, 48 for the desk). Estimate: about 3.2 s a picture, about 57 minutes of render time, in turns of at most 7.5 minutes with the shared lock (the waits for the others come on top). How far it is: the last lines of promo/teaser/film.log; a line is written here at every quarter.
 2026-12-26 04:16 footage: clip house-thorne made (8 s, smoothness check passed); 20 clips now in promo/footage/clips, listed in MANIFEST.md
 2026-12-26 04:17 footage: clip house-ilex made (8 s, smoothness check passed); 21 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:20 footage: clip creature-cinder-hound made (7 s, smoothness check passed); 22 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:21 footage: clip creature-glass-seraph made (7 s, smoothness check passed); 23 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:22 footage: clip creature-umbral-stag made (7 s, smoothness check passed); 24 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:23 footage: clip creature-pyre-wyrm made (7 s, smoothness check passed); 25 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:24 footage: clip creature-solar-colossus made (7 s, smoothness check passed); 26 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:25 footage: clip creature-eclipse-moth made (7 s, smoothness check passed); 27 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:25 producer: a fourth, short film is in ~/Movies/Solgrave: "Solgrave - the sound.mp4" (1 min 28 s, 1920x1080, 30 pictures a second, 16 MB; -14.0 LUFS, peak -1.5 dB) with its .srt: the sound chapter and the end card of the finished making-of film, cut on whole pictures by promo/soundfilm.py (picture and sound checked to line up with the source). The films' scripts are on GitHub (private); two finished films are on a draft release there.
+2026-12-26 04:27 footage: clip game-title made (10.93 s, smoothness check passed); 28 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:30 footage: clip game-draft made (17.6 s, CHECK FAILED); 29 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:33 footage: clip game-end made (13.78 s, smoothness check passed); 30 clips now in promo/footage/clips, listed in MANIFEST.md
+2026-12-26 04:37 teaser: full quality: 288 of 1058 path-traced pictures made (27%), 4.1 s a picture, about 53 min 06 s of render time left (the lock's turns come on top)

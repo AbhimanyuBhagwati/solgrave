@@ -19,7 +19,7 @@ AUDIO = os.path.dirname(os.path.dirname(HERE)) + '/assets/audio/'
 D = json.load(open(os.environ.get('FILM_JSON') or HERE + '/build/film.json'))
 END = D['end']
 N = END + .4
-MUSIC, DUCK = -22., 11.            # the music's loudness before the voice lowers it, and by how many dB it is lowered under speech
+MUSIC, DUCK = -21., 10.            # the music's loudness before the voice lowers it, and by how many dB it is lowered under speech
 CROSS = 2.2                        # the game cross-fades its music over 2.2 s (js/fx.js)
 EFFECTS = .8                       # the effects, against the game's own balance with the music (1 is the game's)
 

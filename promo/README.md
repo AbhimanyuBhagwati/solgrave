@@ -1,6 +1,6 @@
 # The films
 
-Three short films about Solgrave, and the tools that made them. The finished films are attached to the
+Three short films about Solgrave and a fourth cut from one of them, and the tools that made them. The finished films are attached to the
 repository's [release](../../../releases); this folder holds the scripts, not the films.
 
 | Film | What it shows | Made in |
@@ -8,6 +8,7 @@ repository's [release](../../../releases); this folder holds the scripts, not th
 | **The teaser**, wide (16:9) and tall (4:5), a little over a minute | the world, the four houses, a raid, Nightfall, then how it was all made | `teaser/` |
 | **How to play**, about three and a half minutes | the story, the draft, your move, a raid, the three tracks, Nightfall, how you win | `howto/` |
 | **How it was made**, four and a half minutes | the first flat version, the rules and the 500 games, a knight built from its script, the team of agents, the scenery, the world, the music and sounds, the tests and their limits | `making/` |
+| **The sound**, a minute and a half | the five pieces of music and the 18 effects, each with its picture: the sound chapter of "How it was made" and its end card, cut out as a film of its own | `soundfilm.py` |
 
 Every film has a spoken story, captions in the picture, and an `.srt` file with the same words. The voice is a
 computer voice (Kokoro); its model is not in this repository. The music and the sound effects are the game's own
@@ -30,6 +31,8 @@ files from `assets/audio/`.
   with its source beside it.
 - `BRIEF.md` is the brief that all four makers worked from: the facts, the rules, and the corrections made along
   the way. `progress.log` is their log of the night.
+- `soundfilm.py` cuts "The sound" out of the finished "How it was made", on whole pictures, and sets its loudness.
+- `posters.py` makes the pictures that stand for the films in the main README (`docs/films/`).
 - `startpage.py` builds a page on the maker's own computer with the films and what to do with them.
 
 The general film tools in these folders (`kit.py`, `parts.py`, `filmtools.py`, `synth.py`, `voice.py`, `lesson.py`)

@@ -135,27 +135,45 @@ def info(name):
     return d
 
 
+_pending = [None]
+
+
+def _flush(t_next):
+    """The clip that was playing is replaced at t_next. Only now is it known how much of it is seen, so only now are
+    its sounds put into the film and the pointer given its recorded path: nothing of the clip goes on after the cut."""
+    p, _pending[0] = _pending[0], None
+    if not p:
+        return
+    d, t, src = p['d'], p['t'], p['src']
+    dur = min(p['dur'], max(0., t_next - t))
+    if p['sounds']:
+        for s in d['sounds']:
+            if src <= s['t'] < min(src + dur, p['quiet_after'] or 1e9) and s['sound'] != 'hover':
+                sfx(t + s['t'] - src, s['sound'], s['vol'] * p['level'])
+    if p['pointer'] and d['cursor']:
+        follow(d['cursor'], t, src, dur if p['pointer_to'] is None else min(dur, p['pointer_to'] - src))
+
+
 def still(name, t, fade=0.):
     """A still of the game is the screen from t on (until the next still or clip)."""
+    _flush(q(t) + fade)
     SHOTS.append(dict(kind='still', name=name, t0=q(t), fade=fade))
 
 
-def play(name, t, src=0., dur=None, fade=0., fallback=None, sounds=True, pointer=True, level=1.):
+def play(name, t, src=0., dur=None, fade=0., fallback=None, sounds=True, pointer=True, level=1., pointer_to=None, quiet_after=None):
     """One of my clips plays on the screen from t, starting src seconds into it; after dur seconds its last picture stays.
-    Its sounds are put into the film and the pointer follows the recorded path. Returns what is known about the clip."""
+    Its sounds are put into the film and the pointer follows the recorded path (until pointer_to seconds into the clip,
+    if given), both only for as long as the clip is on the screen. quiet_after: the clip's sounds later than this many
+    seconds into it are left out (the rivals' moves that follow mine: one idea at a time). Returns what is known about the clip."""
     d, t = info(name), q(t)
     if not d['ok']:
         if fallback:
             still(fallback, t, fade)
         return d
+    _flush(t + fade)
     dur = min(dur if dur is not None else 1e9, d['dur'] - src)
     SHOTS.append(dict(kind='clip', path=CLIPS + name + '.mp4', name=name, t0=t, fade=fade, src=src, dur=dur))
-    if sounds:
-        for s in d['sounds']:
-            if src <= s['t'] < src + dur and s['sound'] != 'hover':
-                sfx(t + s['t'] - src, s['sound'], s['vol'] * level)
-    if pointer and d['cursor']:
-        follow(d['cursor'], t, src, dur)
+    _pending[0] = dict(d=d, t=t, src=src, dur=dur, sounds=sounds, pointer=pointer, level=level, pointer_to=pointer_to, quiet_after=quiet_after)
     return d
 
 
@@ -164,6 +182,7 @@ def freeze(name, t, src=0., fade=0.):
     d = info(name)
     if not d['ok']:
         return
+    _flush(q(t) + fade)
     n = int(round(src * 60))
     out = HERE + '/build/pics/%s-f%05d.png' % (name, n)
     if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(CLIPS + name + '.mp4'):
@@ -191,6 +210,7 @@ def run(name, t_show, t_sync, moment=None, until=None, fallback=None, **kw):
 
 def foot(name, t, src=0., dur=None, fade=0.):
     """A clip of the footage maker (the world alone) plays on the screen from t."""
+    _flush(q(t) + fade)
     p = FOOT + name + '.mp4'
     n = json.load(open(FOOT + name + '.meta.json'))['frames'] / 60
     SHOTS.append(dict(kind='clip', path=p, name=name, t0=q(t), fade=fade, src=src, dur=min(dur or 1e9, n - src)))
@@ -257,6 +277,16 @@ def build_shots(end):
 
 # ── camera, in the game's screen dots ────────────────────────────────────────
 _cam_end = [0.]
+CAMV = []                                                  # every camera move, in order: (from, to, width in the game's dots)
+
+
+def _cam_w(t):
+    """How wide the picture is at t, in the game's dots (a move counts from its start)."""
+    w = 1920.
+    for a, b, v in CAMV:
+        if a <= t + 1e-6:
+            w = v
+    return w
 
 
 def view(t0, t1, cx, cy, w, ease='io'):
@@ -265,6 +295,7 @@ def view(t0, t1, cx, cy, w, ease='io'):
         print('  camera moves overlap at %.2f s (the one before ends at %.2f s)' % (t0, _cam_end[0]))
     _cam_end[0] = max(_cam_end[0], t1)
     cam(t0, t1, cx * K, cy * K + 20, w * K, ease=ease)
+    CAMV.append((t0, t1, w))
     WKEYS.append((t0, WKEYS[-1][1] if t1 > t0 else w))
     WKEYS.append((t1, w))
 
@@ -362,14 +393,14 @@ def follow(cu, t, src, dur):
     f1 = min(len(cu['x']) - 1, f0 + int(round(dur * 60)))
     if f1 <= f0:
         return
-    seen(t, t + (f1 - f0) / 60)
-    n, size = cursor.n, cursor.size()
+    t_end = t + (f1 - f0) / 60
+    seen(t, t_end)
+    n = cursor.n
     X = lambda f: (cu['x'][f] * K - 800) / 100
     Y = lambda f: (470 - cu['y'][f] * K - 20) / 100
     key(n, 'location', 0, t, t, X(f0))
     key(n, 'location', 1, t, t, Y(f0))
     key(n, 'location', 2, t, t, PZ)
-    scale(n, t, t, size)
     last = f0
     for f in range(f0 + 2, f1 + 1, 2):
         if cu['x'][f] != cu['x'][last] or cu['y'][f] != cu['y'][last] or f + 2 > f1:
@@ -381,12 +412,21 @@ def follow(cu, t, src, dur):
             key(n, 'location', 1, t + (last - f0) / 60, t + (f - f0) / 60, Y(f), 'lin')
             last = f
     cursor.x, cursor.y, cursor.z = cu['x'][f1] * K, cu['y'][f1] * K + 20, PZ
-    for c in cu['clicks']:
-        if f0 <= c['frame'] <= f1 and 'up' not in c['what']:
+    # its size: the same on the picture however close the camera is, also while the camera moves; and its clicks
+    ev = [(a, 0, b, w) for a, b, w in CAMV if t < a < t_end]
+    ev += [(t + (c['frame'] - f0) / 60, 1, c, None) for c in cu['clicks'] if f0 <= c['frame'] <= f1 and 'up' not in c['what']]
+    scale(n, t, t, _cam_w(t) * K / 1750)
+    W0 = parts.CAM['W']
+    for a, kind, b, w in sorted(ev, key=lambda e: (e[0], e[1])):
+        if kind == 0:
+            scale(n, a, max(a, min(b, t_end)), w * K / 1750)
+        else:
+            parts.CAM['W'] = _cam_w(a) * K
             x, y, z = cursor.x, cursor.y, cursor.z
-            cursor.x, cursor.y = c['x'] * K, c['y'] * K + 20
-            cursor.click(t + (c['frame'] - f0) / 60, quiet=True, col='ffe7ad')
+            cursor.x, cursor.y = b['x'] * K, b['y'] * K + 20
+            cursor.click(a, quiet=True, col='ffe7ad')
             cursor.x, cursor.y, cursor.z = x, y, z
+    parts.CAM['W'] = W0
 
 
 # ── sound ────────────────────────────────────────────────────────────────────
@@ -420,7 +460,7 @@ def caption(t0, t1, words, F=43, tint=None):
     gold = re.match(r'^[^:]{2,26}:', rows[0])
     w = max(width(r, 'body', F) for r in rows) + 92
     h = 30 + 54 * len(rows)
-    y = 1005 - h / 2
+    y = 1047 - h                                            # a caption of two rows grows upward: its lower edge stays where it is
     n = N('caption: ' + words[:28], hud, 960 - w / 2, y, w, h, 0)
     plate(n, 0, 0, w, h, '0c0917', r=20, z=-.12, alpha=.95, blend=True, name='caption back')       # dark enough to read over the game's own cards
     frame(n, 0, 0, w, h, 20, 1.5, '54452a', z=-.1, name='caption edge')
@@ -470,9 +510,12 @@ def chapter(t, i, hold=1.55, card=True):
     t1 = t + hold
     d = plate(hud, -60, -60, 2040, 1200, '06040c', z=-1.2, alpha=1., blend=True, name='chapter dim')
     show(d, t, t1 + .3)
-    fade_in(d, t, t + .3, .8)
+    fade_in(d, t, t + .3, .87)
     fade(d, t1 - .05, t1 + .3, 0.)
     n = N('chapter ' + CHAPTERS[i][1], hud, 0, 400, 1920, 280, .1)
+    plate(n, -60, -4, 2040, 288, '06040c', z=-.03, alpha=.8, blend=True, name='chapter band')          # the title reads over anything
+    plate(n, -60, -4, 2040, 1.5, '54452a', z=-.02, name='chapter band line')
+    plate(n, -60, 282.5, 2040, 1.5, '54452a', z=-.02, name='chapter band line')
     a = text(n, ROMAN[i], 960, 74, 38, 'd9a136', 'head', 0, 'CENTER')
     plate(n, 960 - 46, 96, 92, 2, 'b4862f', name='chapter rule')
     b = text(n, CHAPTERS[i][1].upper(), 960, 196, 82, PALE, 'head', 0, 'CENTER')
@@ -494,8 +537,10 @@ def hint(t0, t1, words, cap=None):
     n = N('hint ' + words, hud, 960 - w / 2, 112, w, 68, 0)
     plate(n, 0, 0, w, 68, '0e0a1b', r=34, z=-.12, alpha=.88, blend=True, name='hint back')
     frame(n, 0, 0, w, 68, 34, 1.6, 'cf9a35', z=-.1, name='hint edge')
-    if cap:
-        keycap(n, 16, 9, cap, 50, .02)
+    if cap:                                                 # a key, in the film's own look
+        plate(n, 14, 9, 50, 50, '241a3d', r=11, z=.02, name='hint key')
+        frame(n, 14, 9, 50, 50, 11, 1.8, 'cf9a35', z=.03, name='hint key edge')
+        text(n, cap, 39, 46, 30, GOLD, 'head', .04, 'CENTER')
     text(n, words, (w + kw) / 2, 46, F, PALE, 'body', 0, 'CENTER')
     show(n, t0, t1)
     fade_in(n, t0, t0 + .2)
@@ -508,7 +553,7 @@ def end_card(t, hold=5.6):
     end = t + hold
     d = plate(hud, -60, -60, 2040, 1200, '06040c', z=-1.2, alpha=1., blend=True, name='end dim')
     show(d, t, end + 1)
-    fade_in(d, t, t + .8, .66)
+    fade_in(d, t, t + .8, .74)
     n = N('end card', hud, 0, 262, 1920, 520, .1)
     a = text(n, 'SOLGRAVE', 960, 130, 132, GOLD, 'head', 0, 'CENTER')
     a.data.space_character = 1.28
@@ -546,6 +591,7 @@ output.finish = finish
 
 def done(end, name):
     """The last line of tour.py: builds the screen, writes what mix.py and subs.py need, and hands over to the kit."""
+    _flush(end)
     build_shots(end)
     json.dump(dict(end=end, name=name, lines=LINES, chapters=sorted(CHAPS), sfx=sorted(SFX), music=sorted(MUSIC), said=sorted(parts.SAID)),
               open(HERE + '/build/film.json', 'w'), indent=0)

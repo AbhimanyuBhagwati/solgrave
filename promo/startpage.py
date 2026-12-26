@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path.home() / 'Movies' / 'Solgrave'
 PICS = OUT / 'pictures'
+CLIPS_FROM = ROOT / 'promo' / 'footage' / 'clips'      # the clips of the real game, made for the films
 
 FILMS = [
     dict(key='teaser', file='Solgrave - teaser (16x9).mp4', draft='drafts/teaser-draft.mp4', name='The teaser',
@@ -35,6 +36,8 @@ FILMS = [
          use='The story, the draft, your move, a raid, Nightfall and how you win.'),
     dict(key='making', file='Solgrave - how it was made.mp4', draft='drafts/making-draft.mp4', name='How it was made',
          use='The figures, the island, the music and the tests, step by step.'),
+    dict(key='sound', file='Solgrave - the sound.mp4', draft=None, name='The sound',
+         use='The chapter about the music and the 18 effects, cut out of “How it was made” as a short film of its own.'),
 ]
 
 # pictures copied beside the page: (file in the project, name beside the page, what it shows)
@@ -126,6 +129,52 @@ def release():
         return None
 
 
+def clip_title(about):
+    """The first few words of a clip's description: up to the first colon or full stop, else the first comma."""
+    cut = min((i for i in (about.find(':'), about.find('. ')) if i > 0), default=len(about))
+    title = about[:cut].strip()
+    if len(title) > 78 and ',' in title:
+        title = title[:title.index(',')]
+    return title.rstrip('.')
+
+
+def clips():
+    """Copies the game clips and a small still of each beside the page; returns them in groups, in order."""
+    groups = {}
+    if not CLIPS_FROM.exists():
+        return groups
+    (OUT / 'clips').mkdir(exist_ok=True)
+    (PICS / 'clips').mkdir(parents=True, exist_ok=True)
+    found = []
+    for meta in CLIPS_FROM.glob('*.meta.json'):
+        try:
+            m = json.loads(meta.read_text())
+        except ValueError:
+            continue
+        name = m.get('name') or meta.name[:-len('.meta.json')]
+        src = CLIPS_FROM / (name + '.mp4')
+        if not src.exists():
+            continue
+        dst = OUT / 'clips' / (name + '.mp4')
+        if not dst.exists() or dst.stat().st_size != src.stat().st_size or dst.stat().st_mtime < src.stat().st_mtime:
+            shutil.copy2(src, dst)
+        still, small = CLIPS_FROM / (name + '.jpg'), PICS / 'clips' / (name + '.jpg')
+        if still.exists() and (not small.exists() or small.stat().st_mtime < still.stat().st_mtime):
+            run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(still), '-vf', 'scale=640:-2', '-q:v', '4', str(small)])
+        group = re.sub(r'^Group \d+:\s*', '', m.get('group') or 'other clips')
+        if 'game with its panels' in group:
+            group = 'the game with its panels'
+        caveat = m.get('caveat') or ''
+        real = caveat.startswith('A real game') or caveat.startswith('The real title screen') or not caveat
+        found.append((m.get('order', 999), group, dict(
+            name=name, title=clip_title(m.get('about') or name), seconds=float(m.get('seconds') or 0),
+            real=real, still=small.exists())))
+    for _, group, c in sorted(found, key=lambda x: (x[0], x[2]['name'])):
+        groups.setdefault(group, []).append(c)
+    # the game itself first
+    return dict(sorted(groups.items(), key=lambda kv: 0 if kv[0] == 'the game with its panels' else 1))
+
+
 def font(name):
     f = ROOT / 'assets' / 'fonts' / name
     return base64.b64encode(f.read_bytes()).decode() if f.exists() else ''
@@ -194,6 +243,7 @@ def build():
     main_post, short_post, second_post, third_post = (
         post_text(name).replace('[LINK]', link)
         for name in ('THE POST', 'A SHORTER ONE', 'SECOND POST: HOW TO PLAY', 'THIRD POST: HOW IT WAS MADE'))
+    sound_post = post_text('A SHORT POST: THE SOUND').replace('[LINK]', link)
     rel = release()
     if rel and rel.get('assets'):
         films_on_github = ('<h3>The films on GitHub</h3><p>The finished films are attached to a release of the '
@@ -205,6 +255,23 @@ def build():
         films_on_github = ''
     pics = ''.join(f'<figure><a href="pictures/{e(n)}"><img loading="lazy" src="pictures/{e(n)}" alt="{e(c)}"></a>'
                    f'<figcaption>{e(c)}</figcaption></figure>' for _, n, c in PICTURES if (PICS / n).exists())
+    clip_groups = clips()
+    n_clips = sum(len(v) for v in clip_groups.values())
+    clip_html = ''
+    for group, items in clip_groups.items():
+        clip_html += f'<h3>{e(group[:1].upper() + group[1:])}</h3><div class="clips">'
+        for c in items:
+            poster_attr = f' poster="pictures/clips/{e(c["name"])}.jpg"' if c['still'] else ''
+            clip_html += (f'<figure><video controls muted preload="none"{poster_attr} src="clips/{e(c["name"])}.mp4"></video>'
+                          f'<figcaption><b>{e(c["title"])}</b><br>{c["seconds"]:.0f} s · {e(c["name"])}.mp4</figcaption></figure>')
+        clip_html += '</div>'
+    clips_section = (f'''
+<h2>Short clips of the game</h2>
+<p class="lead">{n_clips} clips without sound, 1920×1080, 60 pictures a second, filmed from the real game for the
+films; each can be a post of its own. They are in the folder <b>clips</b> beside this page.</p>
+<p class="lead">The clips of the game with its panels are real games, every move made by a real click. The others
+are the same world and figures, set out for the picture, with the camera placed closer than the game's own views.</p>
+{clip_html}''' if n_clips else '')
     banner = ''
     if drafts:
         banner += ('<p class="banner">Some films below are <b>first drafts</b>: complete from start to end, '
@@ -215,7 +282,7 @@ def build():
     page = TEMPLATE
     for k, v in dict(
         CINZEL=font('Cinzel-latin.woff2'), BANNER=banner, FILMS=''.join(cards) or '<p>No film has been made yet.</p>',
-        POST=e(main_post), SHORT=e(short_post), SECOND=e(second_post), THIRD=e(third_post),
+        POST=e(main_post), SHORT=e(short_post), SECOND=e(second_post), THIRD=e(third_post), SOUND=e(sound_post),
         GH_STATE=gh_state, PUBLIC_STEPS=public_steps, PICS=pics, FILMS_ON_GITHUB=films_on_github,
         LINK_STEP=('The GitHub link is already in the words.' if repo else
                    'Put the GitHub link where it says [LINK].'),
@@ -223,6 +290,7 @@ def build():
                     '<q>open source on GitHub</q>.</li>' if private else ''),
         CHECKED=''.join(f'<li>{e(x)}</li>' for x in checked.get('checked', [])) or '<li>Nothing is listed yet.</li>',
         NOT_CHECKED=''.join(f'<li>{e(x)}</li>' for x in checked.get('not_checked', [])) or '<li>Nothing is listed yet.</li>',
+        CLIPS=clips_section,
         BUILT=subprocess.run(['date', '+%-d %B %Y, %H:%M'], capture_output=True, text=True).stdout.strip(),
     ).items():
         page = page.replace('%%' + k + '%%', v)
@@ -281,13 +349,15 @@ button:active { transform: translateY(1px); }
 code { background: #0d0a16; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 14px;
        word-break: break-all; }
 .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; align-items: start; }
+.clips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 10px; align-items: start; }
+.clips video { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #000; display: block; }
 figure { margin: 0; }
 figure img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
 figcaption { font-size: 13px; color: var(--dim); margin-top: 4px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .warn { color: #ffb86b; } .good { color: #7fe0b0; }
 footer { margin-top: 70px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
-@media (max-width: 860px) { .films, .two { grid-template-columns: 1fr; } .pics { grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .films, .two { grid-template-columns: 1fr; } .pics, .clips { grid-template-columns: 1fr 1fr; }
                             h1 { font-size: 40px; } }
 </style>
 </head>
@@ -330,6 +400,9 @@ captions in the picture.</p>
 <h3>Third post, with the film "Solgrave - how it was made.mp4"</h3>
 <textarea id="third" class="short" spellcheck="false">%%THIRD%%</textarea>
 <button onclick="copyText('third', this)">Copy the third post</button>
+<h3>A short post, with the film "Solgrave - the sound.mp4"</h3>
+<textarea id="sound" class="short" spellcheck="false">%%SOUND%%</textarea>
+<button onclick="copyText('sound', this)">Copy the post about the sound</button>
 
 <h2 id="github">GitHub</h2>
 <p class="lead">The game's code, every Blender script, every model and every sound are in one repository, under
@@ -347,6 +420,8 @@ this folder.</p>
 Blender renders of the model files. The same pictures are on the GitHub page. Click one to see it full size. They
 are in the folder <b>pictures</b> beside this page.</p>
 <div class="pics">%%PICS%%</div>
+
+%%CLIPS%%
 
 <h2>What was checked, and what was not</h2>
 <div class="two">

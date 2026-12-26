@@ -167,13 +167,21 @@ LEVELS = {}
 #    48 samples, the same with its quick prefilter               3.5 s             1.00
 #    48 samples, on the chip, no motion blur                     3.3 s             0.93
 #    96 samples at three quarters of the size, scaled up         3.8 s             0.97   (no better than full size)
-# So: full size, 64 samples, the denoiser on the graphics chip with its quick prefilter, and no motion blur (nothing
-# in these shots moves more than about three pixels from one picture to the next). The wall of 500 lights flickers
-# twice as much as a figure at the same samples and is cheap, so it gets more; the desk costs most for each sample
-# (5 s a picture at 48) and gets fewer. What is left of the flicker is evened out in the edit (STEADY).
+# So: full size, the denoiser on the graphics chip with its quick prefilter, and no motion blur (the ring behind a
+# figure moves most, about five pixels from one picture to the next; the figures themselves about two). In the
+# film's own render a figure shot
+# at 64 samples then took 3.8 s a picture (04:18), a little more than the hour allows for every shot, so:
+#   64 samples   the six figure shots (the four Champions and the two creatures): they are what the film is for
+#   96 samples   the wall of 500 lights: it flickers twice as much as a figure at the same samples, and is cheap
+#   48 samples   the three making-of shots' figure and bars, and the end card (little moves there, and the edit's
+#                steadying (STEADY) works best where little moves)
+#   32 samples   the desk: it costs most for each sample (5 s a picture at 48), and its light is soft
 FULL = {
-    'tests': dict(samples=128, least=32, threshold=.012),
-    'person': dict(samples=48, least=12, threshold=.03),
+    'tests': dict(samples=96, least=24, threshold=.015),
+    'figures': dict(samples=48, least=12, threshold=.03),
+    'sound': dict(samples=48, least=12, threshold=.03),
+    'end': dict(samples=48, least=12, threshold=.03),
+    'person': dict(samples=32, least=8, threshold=.04),
 }
 
 # The path-traced shots are steadied in the edit (edit.steady): a neighbouring picture in time is averaged in where

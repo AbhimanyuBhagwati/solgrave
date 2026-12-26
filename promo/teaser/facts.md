@@ -6,11 +6,11 @@ Paths are from the game's folder (`~/Projects/Solgrave`). "BRIEF" is `promo/BRIE
 
 | Words | Source |
 |---|---|
-| The sun is dying. Four houses fight for its last light. | BRIEF, "The game", first two sentences, taken from the game's own rules text (`js/ui.js` 886–905) |
+| The sun is dying. Four houses fight for its last light. | BRIEF, "The game", line 50; the game's own rules text (`js/ui.js` line 887): "The sun is dying. Four houses fight for its last Light over three Dusks." |
 | Vael, the Sunforged. Morrow, the Mourners. Thorne, the Reavers. Ilex, the Wayfarers. | `js/engine.js` lines 22–28 (`short`, `epithet`) |
-| They summon great creatures. | BRIEF: Rites "summon an *Eidolon* (a great creature)". The picture under it is a real game in which a Rite summons one |
+| They summon great creatures. | BRIEF line 56: Rites "summon an *Eidolon* (a great creature)". The picture under it is a real game in which a Rite summons one |
 | They raid. | BRIEF, "Raids"; `js/engine.js` |
-| And at every nightfall, the dark swallows a province, for good. | BRIEF, "Nightfall": "the Umbra swallows the doomed province for good"; `js/engine.js`: three doomed provinces, one each Dusk |
+| And at every nightfall, the dark swallows a province, for good. | BRIEF line 64, "Nightfall": "the **Umbra** swallows the doomed province for good"; `js/engine.js`: three doomed provinces, one each Dusk |
 | Everything you just saw was made from scratch, in one evening. | "From scratch": `README.md` ("What is in this folder", "How the art is made", "How the sound is made", "Licence"): every model is built by a Blender script, the card pictures by `tools/art/`, every sound computed by `tools/audio/`; two things were made by others. "One evening": BRIEF, "How it was made" (25 December 2026, first message 19:28, last checks about 23:40). The wording is the producer's correction of 03:36 |
 | Every figure was sculpted by a Blender script. | BRIEF, "Figures": every figure is built by a Blender Python script, no sculpting by hand, no downloaded models; `tools/art3d/fig_*.py` |
 | Every sound was computed from sines and noise. | `tools/audio/synth.py`, first line: "every sound is computed here from sines and noise"; "No samples, no presets." |
@@ -22,7 +22,7 @@ Paths are from the game's folder (`~/Projects/Solgrave`). "BRIEF" is `promo/BRIE
 
 | Words | Source |
 |---|---|
-| Solgrave. Four houses. Three dusks. One dying sun. | the game's title line (BRIEF) |
+| Solgrave. Four houses. Three dusks. One dying sun. | the game's title screen (`js/ui.js` line 931); BRIEF line 48 |
 | Vael, The Sunforged (and the three others) | `js/engine.js` lines 22–28; colours from the same lines, made lighter for the names so that they can be read |
 | Eidolon: Cinder Hound. Eidolon: Pyre Wyrm | BRIEF, "Eidolons"; `assets/models/eidolons/cinder-hound.glb`, `pyre-wyrm.glb` |
 | Everything you just saw was made from scratch, in one evening. | as spoken |
