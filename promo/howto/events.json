@@ -1,0 +1,433 @@
+{
+"end": 203.63599999999997,
+"name": "Solgrave - how to play",
+"events": [],
+"captions": [
+[
+1.09,
+2.91,
+"The sun is dying.",
+""
+],
+[
+3.64,
+7.51,
+"Four houses fight for its last Light, over three Dusks.",
+""
+],
+[
+7.81,
+11.145,
+"The house with the most Light at the end wins.",
+""
+],
+[
+11.395,
+15.805,
+"This is Solgrave: one player against three computer-played houses.",
+""
+],
+[
+17.655,
+20.475,
+"Each house has one rule of its own.",
+""
+],
+[
+20.575,
+24.775,
+"Vael, the Sunforged: its Champion has +1 strength.",
+""
+],
+[
+24.875,
+30.471,
+"Morrow, the Mourners: +1 Light for each of its pieces on the Pyre at Nightfall.",
+""
+],
+[
+30.571,
+34.701,
+"Thorne, the Reavers: +1 strength in raids it declares.",
+""
+],
+[
+34.801,
+38.741,
+"Ilex, the Wayfarers: its marches cost no Flame.",
+""
+],
+[
+39.141,
+44.268,
+"Every house has one Champion, strength 3, and six Blades, strength 1.",
+""
+],
+[
+46.118,
+48.727,
+"Each Dusk, you are dealt six cards.",
+""
+],
+[
+48.977,
+51.807,
+"Clash cards add strength in a raid.",
+""
+],
+[
+52.007,
+55.317,
+"Vows are secret goals, scored at Nightfall.",
+""
+],
+[
+55.567,
+61.355,
+"Rites cost Flame, and give lasting powers, or summon an Eidolon: a great creature.",
+""
+],
+[
+62.519,
+67.009,
+"Keep one, pass the rest on, and repeat until you hold five.",
+""
+],
+[
+71.285,
+75.695,
+"Then houses take one action at a time, until all have passed.",
+""
+],
+[
+75.795,
+80.666,
+"You can muster: pay a piece's Flame to place it in any province with room.",
+""
+],
+[
+81.995,
+85.765,
+"A Blade costs 1 Flame. A Champion costs 2.",
+""
+],
+[
+85.965,
+90.375,
+"March: pay 1 Flame to move pieces to a neighbouring province.",
+""
+],
+[
+91.749,
+95.139,
+"Play a card: a Rite or a Vow from your hand.",
+""
+],
+[
+95.339,
+99.799,
+"Raid: it is free. Pick an unraided province where you have a piece.",
+""
+],
+[
+101.806,
+104.666,
+"Or pass: you are out until Nightfall.",
+""
+],
+[
+106.516,
+110.396,
+"In a raid, every house with pieces in the province fights.",
+""
+],
+[
+110.666,
+113.846,
+"Each may commit one Clash card, face down.",
+""
+],
+[
+113.982,
+119.962,
+"The highest total strength wins the province's prize, and Light equal to its Renown.",
+""
+],
+[
+120.416,
+123.303,
+"All losing pieces go to the Pyre.",
+""
+],
+[
+123.553,
+126.473,
+"A tie for first destroys everyone.",
+""
+],
+[
+126.723,
+130.003,
+"Each province can be raided once per Dusk.",
+""
+],
+[
+131.853,
+134.343,
+"Flame: what you can spend each Dusk.",
+""
+],
+[
+134.443,
+137.138,
+"Renown: Light for each raid you win.",
+""
+],
+[
+137.238,
+140.308,
+"Host: how many pieces you may have on the map.",
+""
+],
+[
+140.528,
+143.988,
+"Raise them with raid prizes and kept vows.",
+""
+],
+[
+144.238,
+148.258,
+"At the end, high tracks pay 4, 9 or 15 Light.",
+""
+],
+[
+150.108,
+153.398,
+"When all have passed, Nightfall. Vows are checked.",
+""
+],
+[
+153.498,
+156.958,
+"Then the Umbra swallows the doomed province, for good.",
+""
+],
+[
+157.558,
+163.718,
+"Every piece there is taken, and its house gains 2, 3 or 4 Light per piece, by Dusk.",
+""
+],
+[
+163.818,
+169.201,
+"Every piece on the Pyre then earns 1 Light, and returns to its reserve.",
+""
+],
+[
+169.451,
+172.295,
+"Every Nightfall, the map grows smaller.",
+""
+],
+[
+172.79,
+178.85,
+"But never by surprise. The game always shows which province is doomed, and which is next.",
+""
+],
+[
+180.7,
+185.44,
+"After the third Nightfall, the house with the most Light wins the game.",
+""
+],
+[
+185.64,
+191.31,
+"To look around: drag to move, scroll to zoom, right-drag or Shift-drag to turn.",
+""
+],
+[
+191.807,
+195.376,
+"Press M to muster, R to march, and A to raid.",
+""
+]
+],
+"said": [
+[
+1.15,
+"The sun is dying."
+],
+[
+3.7,
+"Four houses fight for its last Light, over three Dusks."
+],
+[
+7.87,
+"The house with the most Light at the end wins."
+],
+[
+11.455,
+"This is Solgrave: one player against three computer-played houses."
+],
+[
+17.715,
+"Each house has one rule of its own."
+],
+[
+20.635,
+"Vael, the Sunforged: its Champion has {+1|plus one} strength."
+],
+[
+24.935,
+"Morrow, the Mourners: {+1|plus one} Light for each of its pieces on the Pyre at Nightfall."
+],
+[
+30.631,
+"Thorne, the Reavers: {+1|plus one} strength in raids it declares."
+],
+[
+34.861,
+"Ilex, the Wayfarers: its marches cost no Flame."
+],
+[
+39.201,
+"Every house has one Champion, strength {3|three}, and six Blades, strength {1|one}."
+],
+[
+46.178,
+"Each Dusk, you are dealt six cards."
+],
+[
+49.037,
+"Clash cards add strength in a raid."
+],
+[
+52.067,
+"Vows are secret goals, scored at Nightfall."
+],
+[
+55.627,
+"Rites cost Flame, and give lasting powers, or summon an Eidolon: a great creature."
+],
+[
+62.579,
+"Keep one, pass the rest on, and repeat until you hold five."
+],
+[
+71.345,
+"Then houses take one action at a time, until all have passed."
+],
+[
+75.855,
+"You can muster: pay a piece's Flame to place it in any province with room."
+],
+[
+82.055,
+"A Blade costs {1|one} Flame. A Champion costs {2|two}."
+],
+[
+86.025,
+"March: pay {1|one} Flame to move pieces to a neighbouring province."
+],
+[
+91.809,
+"Play a card: a Rite or a Vow from your hand."
+],
+[
+95.399,
+"Raid: it is free. Pick an unraided province where you have a piece."
+],
+[
+101.866,
+"Or pass: you are out until Nightfall."
+],
+[
+106.576,
+"In a raid, every house with pieces in the province fights."
+],
+[
+110.726,
+"Each may commit one Clash card, face down."
+],
+[
+114.042,
+"The highest total strength wins the province's prize, and Light equal to its Renown."
+],
+[
+120.476,
+"All losing pieces go to the Pyre."
+],
+[
+123.613,
+"A tie for first destroys everyone."
+],
+[
+126.783,
+"Each province can be raided once per Dusk."
+],
+[
+131.913,
+"Flame: what you can spend each Dusk."
+],
+[
+134.503,
+"Renown: Light for each raid you win."
+],
+[
+137.298,
+"Host: how many pieces you may have on the map."
+],
+[
+140.588,
+"Raise them with raid prizes and kept vows."
+],
+[
+144.298,
+"At the end, high tracks pay {4, 9 or 15|four, nine or fifteen} Light."
+],
+[
+150.168,
+"When all have passed, Nightfall. Vows are checked."
+],
+[
+153.558,
+"Then the Umbra swallows the doomed province, for good."
+],
+[
+157.618,
+"Every piece there is taken, and its house gains {2, 3 or 4|two, three or four} Light per piece, by Dusk."
+],
+[
+163.878,
+"Every piece on the Pyre then earns {1|one} Light, and returns to its reserve."
+],
+[
+169.511,
+"Every Nightfall, the map grows smaller."
+],
+[
+172.85,
+"But never by surprise. The game always shows which province is doomed, and which is next."
+],
+[
+180.76,
+"After the third Nightfall, the house with the most Light wins the game."
+],
+[
+185.7,
+"To look around: drag to move, scroll to zoom, right-drag or Shift-drag to turn."
+],
+[
+191.867,
+"Press M to muster, R to march, and A to raid."
+],
+[
+196.836,
+"Solgrave. Get it on GitHub, and play it in your browser."
+]
+]
+}

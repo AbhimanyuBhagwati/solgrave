@@ -19,9 +19,17 @@ __pycache__/
 /tools/art3d/_scratch/*
 !/tools/art3d/_scratch/t_*.py
 
-# Films: frames, caches and big renders. The finished films are attached to the release, not kept in the repository.
+# Films: frames, caches, recorded speech and renders. The finished films are attached to the release, not kept in
+# the repository; everything left out here is made again by the scripts in promo/.
 /promo/**/build/
 /promo/**/_work/
-/promo/footage/clips/
+/promo/**/out/
+/promo/**/voice/
+/promo/**/clips/
+/promo/**/*.mp4
+/promo/**/*.wav
 /promo/render.lock/
 /promo/capture.lock/
+# a render's running log; the films' shared log of milestones stays
+/promo/**/*.log
+!/promo/progress.log

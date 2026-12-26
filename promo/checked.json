@@ -1,0 +1,18 @@
+{
+  "checked": [
+    "The game's own 11 checks all passed on a fresh copy taken from GitHub (26 December, 03:07 to 03:11): the rules by 500 whole games, the land's shape, 77 model files, 23 sounds, the map controls, a whole computer-played game, a whole game by real mouse clicks, the title screen, the world pictures, the animations and the speed. Since then only the README, pictures and the films' scripts were added.",
+    "How it was made (finished): length, picture size and loudness measured; a sheet of 54 still frames from start to end looked at; all 35 spoken lines and the captions file read against the game's code, its README and the tests' logs.",
+    "The teaser and How to play (first drafts for now): the same checks, on the drafts.",
+    "Before every upload to GitHub the files were searched for this Mac's user folder, the account name and e-mail addresses: none found. The copyright line in LICENSE carries your name, as in your other MIT project.",
+    "On GitHub: the README shows with its pictures, GitHub recognises the MIT licence, and the repository is private.",
+    "This page was built and looked at in a hidden browser."
+  ],
+  "not_checked": [
+    "Nobody has listened to any film. The loudness was measured, not heard. A listening program heard the voice's \"Solgrave\" as \"Soulgrave\", so listen to how it says the name.",
+    "Nobody has watched any film move. Only still frames were looked at.",
+    "Nothing was played in Safari, on a phone or on LinkedIn.",
+    "The Copy buttons on this page were not pressed by a person.",
+    "A zip of the project downloaded from GitHub through a browser, and a real double-click on Solgrave.app in it, were not tried.",
+    "The game itself has more limits: see \"What was not tested\" in the README."
+  ]
+}

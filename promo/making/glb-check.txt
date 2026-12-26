@@ -1,0 +1,28 @@
+vael-blade.glb  15719 tris  0.52 MB  height 5.27  box x -1.50..1.50  z -1.50..1.50  materials: dark, house, house_dark, leather, steel, stone, trim, wood
+PASS
+morrow-blade.glb  18710 tris  0.52 MB  height 5.22  box x -1.50..1.71  z -1.50..1.50  materials: bone, cloth, dark, house, house_dark, leather, steel, stone, trim, wood
+PASS
+thorne-blade.glb  22063 tris  0.76 MB  height 5.04  box x -2.05..1.81  z -1.50..2.37  materials: bone, dark, house, house_dark, leather, skin, steel, stone, wood
+PASS
+ilex-blade.glb  23587 tris  0.68 MB  height 5.43  box x -1.50..1.50  z -1.50..1.50  materials: bone, cloth, dark, glow, house, house_dark, leather, skin, steel, stone, trim, wood
+PASS
+vael-champion.glb  19308 tris  0.61 MB  height 6.14  box x -1.90..2.64  z -1.92..2.11  materials: dark, house, house_dark, leather, steel, stone, trim
+PASS
+morrow-champion.glb  25198 tris  0.74 MB  height 7.28  box x -1.90..1.90  z -1.90..1.90  materials: bone, cloth, dark, glow, house, house_dark, leather, steel, stone, trim, wood
+PASS
+thorne-champion.glb  30460 tris  1.05 MB  height 7.00  box x -3.08..2.27  z -1.90..1.91  materials: bone, dark, house, house_dark, leather, skin, steel, stone, wood
+PASS
+ilex-champion.glb  30786 tris  0.89 MB  height 7.26  box x -1.90..1.90  z -1.90..1.90  materials: bone, cloth, dark, glow, house, house_dark, leather, stone, trim, wood
+PASS
+cinder-hound.glb  23529 tris  0.82 MB  height 3.23  box x -2.10..2.10  z -3.46..3.21  materials: bone, cloth, dark, glow, house, stone
+PASS
+glass-seraph.glb  10047 tris  0.52 MB  height 6.39  box x -2.75..3.01  z -2.77..2.60  materials: bone, glow, house, steel, stone
+PASS
+umbral-stag.glb  26897 tris  0.77 MB  height 6.15  box x -2.10..2.10  z -3.10..2.51  materials: bone, dark, glow, house, stone
+PASS
+pyre-wyrm.glb  29267 tris  1.14 MB  height 6.23  box x -2.47..2.10  z -2.10..2.13  materials: bone, dark, glow, house, skin, stone
+PASS
+solar-colossus.glb  19221 tris  0.65 MB  height 8.72  box x -2.63..2.48  z -2.10..2.10  materials: bone, dark, glow, house, stone, trim
+PASS
+eclipse-moth.glb  25131 tris  0.78 MB  height 5.61  box x -2.98..2.98  z -2.10..2.10  materials: bone, cloth, dark, glow, house, stone
+PASS

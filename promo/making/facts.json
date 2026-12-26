@@ -1,0 +1,694 @@
+{
+ "games": {
+  "value": 500,
+  "from": "test/shots/logs/rules-simulation.log, line 1"
+ },
+ "wins": {
+  "value": {
+   "Vael": 113,
+   "Morrow": 143,
+   "Thorne": 132,
+   "Ilex": 112
+  },
+  "from": "test/shots/logs/rules-simulation.log"
+ },
+ "sim_line": {
+  "value": "500 games completed with no rule violations.",
+  "from": "test/shots/logs/rules-simulation.log, line 1"
+ },
+ "engine_lines": {
+  "value": 460,
+  "from": "line count of js/engine.js"
+ },
+ "ai_lines": {
+  "value": 150,
+  "from": "line count of js/ai.js"
+ },
+ "figkit_lines": {
+  "value": 2495,
+  "from": "line count of tools/art3d/figkit.py"
+ },
+ "synth_lines": {
+  "value": 557,
+  "from": "line count of tools/audio/synth.py"
+ },
+ "music_lines": {
+  "value": 541,
+  "from": "line count of tools/audio/music.py"
+ },
+ "sfx_lines": {
+  "value": 237,
+  "from": "line count of tools/audio/sfx.py"
+ },
+ "knight_lines": {
+  "value": 54,
+  "from": "line count of tools/art3d/fig_vael_blade.py"
+ },
+ "js_lines": {
+  "value": 4016,
+  "from": "line count of js/*.js and js/world/*.js"
+ },
+ "figures": {
+  "value": 14,
+  "from": "assets/models/index.json (units/ and eidolons/)"
+ },
+ "figure_tris": {
+  "value": [
+   10047,
+   30786
+  ],
+  "from": "assets/models/index.json"
+ },
+ "lod_tris": {
+  "value": [
+   8799,
+   9805
+  ],
+  "from": "assets/models/index.json (lod/)"
+ },
+ "props": {
+  "value": 63,
+  "from": "assets/models/index.json (props/)"
+ },
+ "tris": {
+  "value": {
+   "cinder-hound": 23529,
+   "eclipse-moth": 25131,
+   "glass-seraph": 10047,
+   "pyre-wyrm": 29267,
+   "solar-colossus": 19221,
+   "umbral-stag": 26897,
+   "ilex-blade": 23587,
+   "ilex-champion": 30786,
+   "morrow-blade": 18710,
+   "morrow-champion": 25198,
+   "thorne-blade": 22063,
+   "thorne-champion": 30460,
+   "vael-blade": 15719,
+   "vael-champion": 19308
+  },
+  "from": "assets/models/index.json"
+ },
+ "heights": {
+  "value": {
+   "cinder-hound": 3.23,
+   "eclipse-moth": 5.61,
+   "glass-seraph": 6.39,
+   "pyre-wyrm": 6.23,
+   "solar-colossus": 8.72,
+   "umbral-stag": 6.15,
+   "ilex-blade": 5.43,
+   "ilex-champion": 7.26,
+   "morrow-blade": 5.22,
+   "morrow-champion": 7.28,
+   "thorne-blade": 5.04,
+   "thorne-champion": 7,
+   "vael-blade": 5.27,
+   "vael-champion": 6.14
+  },
+  "from": "assets/models/index.json"
+ },
+ "sounds": {
+  "value": 23,
+  "from": "files in assets/audio"
+ },
+ "draws": {
+  "value": 494,
+  "from": "test/shots/logs/speed-retina-size.log"
+ },
+ "million_tris": {
+  "value": 3.4,
+  "from": "test/shots/logs/speed-retina-size.log"
+ },
+ "fps": {
+  "value": [
+   58,
+   60
+  ],
+  "from": "README.md, \"What was measured\""
+ },
+ "real_click_games": {
+  "value": 6,
+  "from": "README.md, \"What was measured\""
+ },
+ "log_start": {
+  "value": "2026-12-25 20:58",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_first": {
+  "value": "2026-12-25 21:30 figkit.py core working (rig, skin body, armour, cloth, paint, export, preview); vael-blade first PASS (14.7k tris), iterating on look",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_helpers": {
+  "value": "2026-12-25 21:48 helpers started: Morrow pair, Thorne pair, Ilex pair, four eidolons (hound, stag, wyrm, moth); lead makes glass-seraph and solar-colossus",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_review": {
+  "value": "2026-12-25 22:42 lead: tested eidolons with house tinted to each house colour (_scratch/t_tinted.py): colossus good; glass-seraph reworked so house is accents only (frosted bone + steel glass), PASS 10.0k tris; colossus knees/elbows/sabatons rebuilt, PASS 19.2k tris; previews now fit wings and long weapons; reviews sent to the four helpers",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_hound": {
+  "value": "2026-12-25 23:08 cinder-hound: reworked as the lead asked (head low and forward on a visible neck, legs set apart, fewer larger ash-grey plates over a charred body, fewer bolder seams, house mane + ridge + tail tip); 23.5k tris, height 3.23, CHECK PASS, t_basecheck OK, tinted picture viewed",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_thorne": {
+  "value": "2026-12-25 23:06 thorne-blade: final, CHECK PASS (22.1k tris, tallest 5.04, head top 3.91): lead's review folded in: forged axe a quarter smaller (dark cheek, bright ground edge, barbs, back spike), black thorn-ring device and a briar collar on the torn cloak, thorned arm bands and red wraps on the bare arms, figure turned 20 degrees on its base so axe arm and buckler read from the game camera, steel comb on the helm",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_morrow": {
+  "value": "2026-12-25 23:09 morrow-champion: final, CHECK PASS (25,198 tris, tallest 7.28, head top 5.20): the Bell-Warden; reworked after the lead's review: head lifted on a long dark-wrapped neck with a gold collar, taller crown of seven candles with flames, pale veil from the circlet framing a silver mask with ridge, brow and closed-eye slits, dark violet shroud with gold edge and gold ring-and-bell device from under the bright mantle down the back into a train on the base, bell-staff with pale yoke and great gold bell, hand bell in the left hand; new generators in figx_morrow.py (mourner_mask, crown_veil, candle_crown, shroud, bell_staff, row_band, band_ring)",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "log_final": {
+  "value": "2026-12-25 23:12 lead: FINAL. All 14 figures finished (last model change 23:08). Checked at 23:09 with 'node tools/art3d/glb.mjs check': 14 of 14 PASS; every base sits on the ground (_scratch/t_basecheck.py); head tops: blades 3.91-4.00, champions 5.20-5.28 (_scratch/t_headtop.py). Last lineups rendered 23:10 and viewed: lineup-units.png, lineup-eidolons.png, lineup-eidolons-tinted.png, plus the playing-size strips lineup-units-small.png and lineup-eidolons-small.png. Index refreshed (14 of 14 listed). Scratch folder tidied. Not tested: anything in a browser or the game.",
+  "from": "tools/art3d/_preview/progress-figures.log"
+ },
+ "props_helpers": {
+  "value": "21:48 three helpers started: flora (dusk, dead, ember trees, bushes, reeds), minerals (rocks, crystals, salt, basalt, spires, bones), landmarks (orchards, hollowmere, spires, glasswaste); lead builds sunwell-ring, lm-cinderreach, lm-saltgrave",
+  "from": "tools/art3d/_preview/progress-props.log"
+ },
+ "props_done": {
+  "value": "23:16 DONE: all 63 models of the README's Props and Structures tables are in assets/models/props; glb.mjs check (--kind prop or structure) passes for all 63 and propcheck.py finds 0 problems; mock pictures _scene-map.png and _scene-hamlet.png in _preview (not the game)",
+  "from": "tools/art3d/_preview/progress-props.log"
+ },
+ "first_message": {
+  "value": "19:28",
+  "from": "promo/BRIEF.md (the owner's chat record)"
+ },
+ "change_of_course": {
+  "value": "20:37",
+  "from": "promo/BRIEF.md (the owner's chat record)"
+ },
+ "last_checks": {
+  "value": "23:40",
+  "from": "promo/BRIEF.md; README.md \"What was measured\""
+ },
+ "measured": {
+  "value": {
+   "music-title": {
+    "seconds": 72.0,
+    "lufs": -17.5,
+    "peak": -5.3
+   },
+   "music-play": {
+    "seconds": 186.667,
+    "lufs": -17.5,
+    "peak": -2.5
+   },
+   "music-dusk3": {
+    "seconds": 146.667,
+    "lufs": -17.0,
+    "peak": -4.2
+   },
+   "music-battle": {
+    "seconds": 40.0,
+    "lufs": -16.0,
+    "peak": -4.1
+   },
+   "music-end": {
+    "seconds": 37.227,
+    "lufs": -16.5,
+    "peak": -3.8
+   },
+   "click": {
+    "seconds": 0.085,
+    "lufs": -70.0,
+    "peak": -2.8
+   },
+   "hover": {
+    "seconds": 0.055,
+    "lufs": -70.0,
+    "peak": -14.0
+   },
+   "card": {
+    "seconds": 0.267,
+    "lufs": -70.0,
+    "peak": -2.9
+   },
+   "draft": {
+    "seconds": 0.56,
+    "lufs": -13.9,
+    "peak": -2.9
+   },
+   "muster": {
+    "seconds": 0.44,
+    "lufs": -19.2,
+    "peak": -2.9
+   },
+   "march": {
+    "seconds": 0.64,
+    "lufs": -16.9,
+    "peak": -3.5
+   },
+   "rite": {
+    "seconds": 1.149,
+    "lufs": -14.9,
+    "peak": -3.0
+   },
+   "vow": {
+    "seconds": 0.98,
+    "lufs": -15.7,
+    "peak": -3.0
+   },
+   "horn": {
+    "seconds": 1.621,
+    "lufs": -12.0,
+    "peak": -3.0
+   },
+   "clash": {
+    "seconds": 1.3,
+    "lufs": -17.3,
+    "peak": -2.8
+   },
+   "gain": {
+    "seconds": 0.6,
+    "lufs": -12.8,
+    "peak": -3.0
+   },
+   "track": {
+    "seconds": 0.78,
+    "lufs": -13.1,
+    "peak": -2.8
+   },
+   "pass": {
+    "seconds": 0.56,
+    "lufs": -15.8,
+    "peak": -2.9
+   },
+   "turn": {
+    "seconds": 0.74,
+    "lufs": -13.0,
+    "peak": -3.0
+   },
+   "nightfall": {
+    "seconds": 4.4,
+    "lufs": -15.8,
+    "peak": -3.0
+   },
+   "swallow": {
+    "seconds": 3.7,
+    "lufs": -16.4,
+    "peak": -2.9
+   },
+   "victory": {
+    "seconds": 4.3,
+    "lufs": -12.6,
+    "peak": -3.0
+   },
+   "defeat": {
+    "seconds": 3.3,
+    "lufs": -13.4,
+    "peak": -3.0
+   }
+  },
+  "from": "output of tools/audio/verify.py, run 26 December 2026 (kept in _work/verify-output.txt)"
+ },
+ "theme": {
+  "value": [
+   [
+    0.0,
+    1.5,
+    "D4"
+   ],
+   [
+    1.5,
+    0.5,
+    "G4"
+   ],
+   [
+    2.0,
+    1.0,
+    "F4"
+   ],
+   [
+    3.0,
+    1.0,
+    "A4"
+   ],
+   [
+    4.0,
+    2.5,
+    "Bb4"
+   ],
+   [
+    6.5,
+    0.5,
+    "A4"
+   ],
+   [
+    7.0,
+    1.0,
+    "G4"
+   ],
+   [
+    8.0,
+    1.0,
+    "A4"
+   ],
+   [
+    9.0,
+    1.0,
+    "F4"
+   ],
+   [
+    10.0,
+    2.0,
+    "Eb4"
+   ],
+   [
+    12.0,
+    3.0,
+    "D4"
+   ]
+  ],
+  "from": "tools/audio/music.py, THEME[\"A1\"]: (beat, length, note)"
+ },
+ "pieces": {
+  "value": {
+   "title": {
+    "title": "Title - The Last Light",
+    "bpm": 60,
+    "bars": 18
+   },
+   "play": {
+    "title": "Gameplay - Four Houses",
+    "bpm": 72,
+    "bars": 56
+   },
+   "dusk3": {
+    "title": "Final Age - Totality",
+    "bpm": 72,
+    "bars": 44
+   },
+   "battle": {
+    "title": "Raid - Blades at Dusk",
+    "bpm": 144,
+    "bars": 24
+   },
+   "end": {
+    "title": "Scoreboard - The Shadow Lifts",
+    "bpm": 66,
+    "bars": 9
+   }
+  },
+  "from": "tools/audio/music.py, PIECES"
+ },
+ "preroll": {
+  "value": 0.05,
+  "from": "tools/audio/music.py, PREROLL"
+ },
+ "key": {
+  "value": "D, Phrygian (D Eb F G A Bb C)",
+  "from": "tools/audio/music.py, first lines"
+ },
+ "end_close": {
+  "value": [
+   [
+    16.0,
+    1.5,
+    "D4"
+   ],
+   [
+    17.5,
+    0.5,
+    "G4"
+   ],
+   [
+    18.0,
+    1.0,
+    "F#4"
+   ],
+   [
+    19.0,
+    1.0,
+    "A4"
+   ],
+   [
+    20.0,
+    2.5,
+    "B4"
+   ],
+   [
+    22.5,
+    0.5,
+    "A4"
+   ],
+   [
+    23.0,
+    1.0,
+    "G4"
+   ],
+   [
+    24.0,
+    1.5,
+    "A4"
+   ],
+   [
+    25.5,
+    0.5,
+    "F#4"
+   ],
+   [
+    26.0,
+    2.0,
+    "E4"
+   ],
+   [
+    28.0,
+    6.5,
+    "D4"
+   ]
+  ],
+  "from": "tools/audio/music.py, end(): fin"
+ },
+ "sfx": {
+  "value": [
+   [
+    "click",
+    -3,
+    "UI click"
+   ],
+   [
+    "hover",
+    -14,
+    "very soft tick (kept quiet on purpose)"
+   ],
+   [
+    "card",
+    -3,
+    "card slides, then lands"
+   ],
+   [
+    "draft",
+    -3,
+    "card chosen: soft glass shimmer"
+   ],
+   [
+    "muster",
+    -3,
+    "piece set on stone, small ring"
+   ],
+   [
+    "march",
+    -3,
+    "four steps in sand"
+   ],
+   [
+    "rite",
+    -3,
+    "ritual: rising glass chord"
+   ],
+   [
+    "vow",
+    -3,
+    "secret vow: low bell and whispers"
+   ],
+   [
+    "horn",
+    -3,
+    "raid declared: D-G-A horn call"
+   ],
+   [
+    "clash",
+    -3,
+    "metal clash and boom"
+   ],
+   [
+    "gain",
+    -3,
+    "Light gained: A-D chime"
+   ],
+   [
+    "track",
+    -3,
+    "stat rises: D-F-A plucked"
+   ],
+   [
+    "pass",
+    -3,
+    "player withdraws: thud and breath"
+   ],
+   [
+    "turn",
+    -3,
+    "your turn: one bell"
+   ],
+   [
+    "nightfall",
+    -3,
+    "age ends: deep gong"
+   ],
+   [
+    "swallow",
+    -3,
+    "province swallowed: falling rumble, crumbling stone"
+   ],
+   [
+    "victory",
+    -3,
+    "the theme's head in D major"
+   ],
+   [
+    "defeat",
+    -3,
+    "the theme's falling close F-Eb-D"
+   ]
+  ],
+  "from": "tools/audio/sfx.py, SFX: (name, peak in dB, what it is)"
+ },
+ "synth_words": {
+  "value": "Solgrave synthesis toolkit: every sound is computed here from sines and noise. No samples, no presets.",
+  "from": "tools/audio/synth.py, lines 1 and 3"
+ },
+ "knight_tris_rebuilt": {
+  "value": 15719,
+  "from": "promo/making/stages.py: the knight rebuilt from tools/art3d/fig_vael_blade.py with the kit (build/turn/probe/info.json)"
+ },
+ "head_unit": {
+  "value": 0.515,
+  "from": "the kit's Rig for a blade: body height / 7.5 (build/turn/probe/info.json)"
+ },
+ "base_top": {
+  "value": 0.25,
+  "from": "the kit's KINDS[\"blade\"][\"base\"]: the top of the base (build/turn/probe/info.json)"
+ },
+ "knight_corners": {
+  "value": 8730,
+  "from": "the kit's own paint() on the rebuilt knight: \"PAINT 8730 verts\" (build/turn/rays.log)"
+ },
+ "rays": {
+  "value": 32,
+  "from": "tools/art3d/figkit.py: def paint(o, rays=32, …)"
+ },
+ "ray_reach": {
+  "value": 1.5,
+  "from": "tools/art3d/figkit.py: KINDS[\"blade\"][\"ao\"]"
+ },
+ "checked": {
+  "value": [
+   [
+    "vael-blade",
+    15719,
+    0.52,
+    5.27,
+    "PASS"
+   ],
+   [
+    "morrow-blade",
+    18710,
+    0.52,
+    5.22,
+    "PASS"
+   ],
+   [
+    "thorne-blade",
+    22063,
+    0.76,
+    5.04,
+    "PASS"
+   ],
+   [
+    "ilex-blade",
+    23587,
+    0.68,
+    5.43,
+    "PASS"
+   ],
+   [
+    "vael-champion",
+    19308,
+    0.61,
+    6.14,
+    "PASS"
+   ],
+   [
+    "morrow-champion",
+    25198,
+    0.74,
+    7.28,
+    "PASS"
+   ],
+   [
+    "thorne-champion",
+    30460,
+    1.05,
+    7.0,
+    "PASS"
+   ],
+   [
+    "ilex-champion",
+    30786,
+    0.89,
+    7.26,
+    "PASS"
+   ],
+   [
+    "cinder-hound",
+    23529,
+    0.82,
+    3.23,
+    "PASS"
+   ],
+   [
+    "glass-seraph",
+    10047,
+    0.52,
+    6.39,
+    "PASS"
+   ],
+   [
+    "umbral-stag",
+    26897,
+    0.77,
+    6.15,
+    "PASS"
+   ],
+   [
+    "pyre-wyrm",
+    29267,
+    1.14,
+    6.23,
+    "PASS"
+   ],
+   [
+    "solar-colossus",
+    19221,
+    0.65,
+    8.72,
+    "PASS"
+   ],
+   [
+    "eclipse-moth",
+    25131,
+    0.78,
+    5.61,
+    "PASS"
+   ]
+  ],
+  "from": "output of node tools/art3d/glb.mjs check, run 26 December 2026 (kept in promo/making/glb-check.txt)"
+ },
+ "actions_per_game": {
+  "value": 89.0,
+  "from": "test/shots/logs/rules-simulation.log, last line"
+ }
+}
