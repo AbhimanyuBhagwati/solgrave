@@ -296,6 +296,13 @@ and figures, set out for the picture, with the camera placed closer than the gam
 in the project folder: {e("; ".join(parts))}. They are kept so that a small change to a film needs only a short
 render. Once you are happy with the films they can go; the scripts make them again. The easiest way: tell Claude
 <q>delete the working files of the Solgrave films</q>. They are not on GitHub.</p>''' if gb >= 1 else '')
+    old_drafts = sorted((OUT / 'drafts').glob('*-draft*.mp4')) if (OUT / 'drafts').is_dir() else []
+    if old_drafts:
+        housekeeping = (housekeeping or '\n<h2>Room on the disk</h2>') + f'''
+<p>The folder <b>drafts</b> beside this page holds {len(old_drafts)} half-size first drafts of the films
+({sum(f.stat().st_size for f in old_drafts) / 1e6:.0f} MB) and the sheets of still frames that were looked at. The
+drafts are older than the films above and some of their words were changed afterwards, so do not post them. They
+can go as well.</p>'''
     banner = ''
     if drafts:
         banner += ('<p class="banner">Some films below are <b>first drafts</b>: complete from start to end, '
